@@ -24,6 +24,10 @@ h3 { font-size: 20px; font-weight: 650; line-height: 1.35; letter-spacing: -.025
 p { margin: 0 0 12px; }
 .hero-summary { font-size: 18px; color: var(--muted); max-width: 64ch; }
 .hero-summary p:last-child { margin-bottom: 0; }
+.hero h1:has(+ .profile-links) { margin-bottom: 12px; }
+.profile-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 20px; }
+.profile-links .icon-only { min-width: 28px; min-height: 28px; }
+.profile-links .icon-only svg { width: 24px; height: 24px; }
 .hero-aside { border-left: 2px solid var(--accent); padding-left: 23px; }
 .hero-aside p { color: var(--muted); font-size: 14px; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
@@ -125,7 +129,7 @@ p { margin: 0 0 12px; }
   .nav-links a:not(.button):hover, .detail .back:hover, .footer a:hover, .project-neighbors a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
   .button:hover { background: var(--accent); color: var(--white); text-decoration: none; }
   .button.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
-  .icon-only:not(.button):hover { background: var(--hover-surface); border-radius: 4px; }
+  .icon-only:hover { background: var(--hover-surface); border-radius: 4px; }
   .project-tabs button:not([aria-selected="true"]):hover { color: var(--accent); background: var(--hover-surface); }
   .project-tabs:has(button[aria-selected="true"]:hover)::before { background: var(--accent-dark); }
   .project:hover { border-color: var(--hover-line); box-shadow: 0 4px 16px #1825290d; }

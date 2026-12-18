@@ -48,11 +48,11 @@ const projectAreas = [
     <div>
       {profile.headline && <p class="eyebrow">{profile.headline}</p>}
       <h1>{profile.name}</h1>
+      {profile.links.length > 0 && <div class="profile-links">
+        {profile.links.map(link => <ExternalLink url={link.url} label={link.label} />)}
+      </div>}
       <div class="hero-summary">{intro.map(paragraph => <p>{paragraph}</p>)}</div>
-      <div class="actions">
-        {hasResume && <a class="button primary" href="/resume.pdf">Download résumé <Arrow direction="down" /></a>}
-        {profile.links.map(link => <ExternalLink class="button" url={link.url} label={link.label} />)}
-      </div>
+      {hasResume && <div class="actions"><a class="button primary" href="/resume.pdf">Download résumé <Arrow direction="down" /></a></div>}
     </div>
     {(profile.location || experience.length > 0) && <aside class="hero-aside">
       {profile.location && <p>{profile.location}</p>}
