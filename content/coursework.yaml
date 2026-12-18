@@ -1,6 +1,6 @@
 - id: uw-madison-graduate-coursework
   institution: University of Wisconsin–Madison
-  program: Graduate-level
+  program: Graduate Level
   courses:
     - CS 726 — Nonlinear Optimization I
     - MATH 833 — Modern Discrete Probability
@@ -10,7 +10,7 @@
   review: reviewed
 - id: uw-madison-coursework
   institution: University of Wisconsin–Madison
-  program: Undergraduate & mixed-level
+  program: Undergraduate Level
   courses:
     - CS 577 — Introduction to Algorithms
     - CS 540 — Introduction to Artificial Intelligence
