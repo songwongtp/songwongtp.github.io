@@ -6,6 +6,7 @@ import PublicationCitation from '../components/PublicationCitation.astro';
 const data = loadCareerData();
 const { profile, experience, education, coursework, publications, research, teaching, achievements, skills } = data;
 const intro = profile.summary.split(/\n\s*\n/);
+const courseworkInstitutions = [...new Set(coursework.map(group => group.institution))];
 const projects = portfolioProjects(data);
 const authored = publications.filter(item => item.credit === 'coauthor');
 const acknowledged = publications.filter(item => item.credit === 'acknowledged');
@@ -100,10 +101,12 @@ const projectAreas = [
     </div>}
     {coursework.length > 0 && <div class="coursework" id="coursework">
       <h3>Coursework</h3>
-      <div>{coursework.map(group => <div class="entry">
-        <h4>{group.institution}</h4>
-        {group.program && <p>{group.program}</p>}
-        <ul class="coursework-list">{group.courses.map(course => <li>{course.endsWith(' (Honors)') ? <>{course.slice(0, -'(Honors)'.length)}<strong>(Honors)</strong></> : course}</li>)}</ul>
+      <div>{courseworkInstitutions.map(institution => <div class="entry">
+        <h4>{institution}</h4>
+        {coursework.filter(group => group.institution === institution).map(group => <div class="coursework-group">
+          {group.program && <h5>{group.program}</h5>}
+          <ul class="coursework-list">{group.courses.map(course => <li>{course.endsWith(' (Honors)') ? <>{course.slice(0, -'(Honors)'.length)}<strong>(Honors)</strong></> : course}</li>)}</ul>
+        </div>)}
       </div>)}</div>
     </div>}
   </section>}

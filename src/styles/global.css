@@ -75,6 +75,8 @@ p { margin: 0 0 12px; }
 .coursework { margin-top: 32px; scroll-margin-top: 24px; }
 .coursework > h3 { margin-bottom: 18px; }
 .coursework .entry + .entry { margin-top: 24px; }
+.coursework-group + .coursework-group { margin-top: 20px; }
+.coursework-group h5 { font-size: 14px; font-weight: 650; margin-top: 12px; }
 .coursework-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 32px; margin: 12px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 14px; }
 .research-group + .research-group { margin-top: 34px; }
 .research-group > h3 { margin-bottom: 16px; }
