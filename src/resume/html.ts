@@ -26,9 +26,13 @@ export function renderResumeHtml(resume: ResumeView, draft = false) {
     ...resume.links.map(link => `<a href="${e(link.url)}">${e(link.label)}</a>`),
   ].filter(Boolean);
   const institutions = [...new Set(resume.education.map(item => item.institution))];
-  const education = institutions.map(institution => `<div class="education"><strong>${e(institution)}</strong>${resume.education.filter(item => item.institution === institution).map(item =>
-    `${row(e(item.credential), item.dateLabel)}${item.details.map(detail => `<div>${e(detail)}</div>`).join('')}`
-  ).join('')}</div>`).join('');
+  const education = institutions.map(institution => `<div class="education"><strong>${e(institution)}</strong>${resume.education.filter(item => item.institution === institution).map(item => {
+    const gpa = item.details.find(detail => detail.startsWith('GPA '));
+    const degree = gpa
+      ? `<div class="row"><span>${e(item.credential)}</span><span class="education-date">${e(gpa)}${item.dateLabel ? ` · <time>${e(item.dateLabel)}</time>` : ''}</span></div>`
+      : row(e(item.credential), item.dateLabel);
+    return `${degree}${item.details.filter(detail => detail !== gpa).map(detail => `<div>${e(detail)}</div>`).join('')}`;
+  }).join('')}</div>`).join('');
   const publications = resume.publications.map(item => `<p class="item citation">${citationAuthors(item.authors).map(author => e(author.separator) + (author.name === resume.name ? `<strong>${e(author.label)}</strong>` : e(author.label))).join('')}. “${item.url ? `<a href="${e(item.url)}">${e(item.title)}</a>` : e(item.title)}.” <em>${e(item.venue)}</em>, ${e(citationDetails(item))}</p>`).join('');
   const research = resume.research.map(item => `<div class="item">${row(`<strong>${e(item.title)}</strong>`, item.period ? formatPeriod(item.period) : '')}<div>${e(item.description)}</div></div>`).join('');
   const teaching = [...new Set(resume.teaching.map(item => item.institution))].map(institution => `<div class="education"><strong>${e(institution)} — Teaching Assistant</strong>${resume.teaching.filter(item => item.institution === institution).map(item => row(e(item.course), item.terms.join(', '))).join('')}</div>`).join('');
@@ -59,6 +63,7 @@ h2 { font-size: 10pt; font-weight: 700; letter-spacing: .75pt; text-transform: u
 .row { display: flex; align-items: baseline; justify-content: space-between; gap: 12pt; }
 .row > span { min-width: 0; }
 time { font-size: 9pt; font-weight: 400; color: #3a454c; text-align: right; white-space: nowrap; }
+.education-date { font-size: 9.5pt; color: #3a454c; text-align: right; white-space: nowrap; flex-shrink: 0; }
 .education, .item { margin-bottom: 3pt; break-inside: avoid; }
 .citation { padding-left: 10pt; text-indent: -10pt; }
 article { margin-top: 8pt; }

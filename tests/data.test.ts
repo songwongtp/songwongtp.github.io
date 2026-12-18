@@ -57,6 +57,7 @@ test('repository default content works independently',()=> {
 });
 test('renders coauthored citations and selected research in a résumé', () => {
   const data = example();
+  data.education.push({id:'degree',institution:'University',credential:'Master of Science',date:'2021-05',details:['GPA 3.95/4.00','Honors'],review:'reviewed'});
   const paper = publicationSchema.parse({ id:'paper', title:'Sample paper', authors:['First Author', data.profile.name], venue:'Conference', date:'2022', locator:'pp. 1–5', review:'reviewed' });
   data.publications.push(paper, { ...paper, id:'acknowledged', title:'Acknowledged paper', authors:['First Author'], credit:'acknowledged' });
   data.research.push(researchSchema.parse({ id:'thesis', title:'Sample thesis', institution:'University', kind:'thesis', description:'Research summary.', publications:['paper'], review:'reviewed' }));
@@ -65,6 +66,8 @@ test('renders coauthored citations and selected research in a résumé', () => {
   validateCareerData(data);
   const config = { ...selection(), research:['thesis'], teaching:true };
   const html = renderResumeHtml(composeResume(data, config));
+  assert.match(html, /Master of Science<\/span><span class="education-date">GPA 3\.95\/4\.00 · <time>May 2021<\/time>/);
+  assert.match(html, /<div>Honors<\/div>/);
   assert.match(html, /F\. Author and <strong>E\. Engineer<\/strong>\. “Sample paper\.” <em>Conference<\/em>, 2022, pp\. 1–5\./);
   assert.match(html, /Sample thesis/);
   assert.doesNotMatch(html, /Acknowledged paper/);
