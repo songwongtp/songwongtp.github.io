@@ -1,0 +1,63 @@
+id: multisig
+portfolioArea: frontend
+name: Initia Multisig
+latestContribution: 2026-11-19
+description: A tool for creating and approving blockchain transactions that
+  require multiple signatures.
+technologies:
+  - typescript
+  - react
+  - nestjs
+  - postgresql
+contributions:
+  - id: proposal-workflows
+    summary: Built proposal creation and signing flows with backend integration for
+      a multisig platform that initially supported 9 rollups.
+    roles:
+      - company: initia-labs
+        role: frontend-engineering
+    technologies:
+      - typescript
+      - react
+    tags:
+      - frontend
+      - full-stack
+    references: []
+    review: reviewed
+  - id: event-lifecycle
+    summary: Extended proposal tracking by indexing events, validating and storing
+      them in the backend, and adding paginated history.
+    roles:
+      - company: initia-labs
+        role: backend-lead
+    technologies:
+      - typescript
+      - nestjs
+      - postgresql
+    tags:
+      - backend
+      - full-stack
+    references: []
+    review: reviewed
+review: reviewed
+order: 6
+screenshots:
+  - file: create-account.png
+    alt: Multisig setup form for network selection, signer settings and voting
+      weights
+    caption: Multisig account creation and voting-weight setup
+    source:
+      label: Initia Multisig
+      url: https://multisig.initia.xyz/
+    review: reviewed
+  - file: select-accounts.png
+    section: creating-and-signing-proposals
+    alt: Multisig account selection page with masked addresses
+    caption: Account selection across networks
+    source:
+      label: Initia Multisig
+      url: https://multisig.initia.xyz/
+    review: reviewed
+references:
+  - label: Website
+    url: https://multisig.initia.xyz/

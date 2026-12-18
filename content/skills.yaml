@@ -1,1 +1,84 @@
-[]
+- id: go
+  name: Go
+  category: Languages
+  review: reviewed
+- id: typescript
+  name: TypeScript
+  category: Languages
+  review: reviewed
+- id: sql
+  name: SQL
+  category: Languages
+  review: reviewed
+- id: python
+  name: Python
+  category: Languages
+  review: reviewed
+- id: rust
+  name: Rust
+  category: Languages
+  review: reviewed
+- id: nestjs
+  name: NestJS
+  category: Frameworks & integrations
+  review: reviewed
+- id: react
+  name: React
+  category: Frameworks & integrations
+  review: reviewed
+- id: nextjs
+  name: Next.js
+  category: Frameworks & integrations
+  review: reviewed
+- id: postgresql
+  name: PostgreSQL
+  category: Data & infrastructure
+  review: reviewed
+- id: docker
+  name: Docker
+  category: Data & infrastructure
+  review: reviewed
+- id: kubernetes
+  name: Kubernetes
+  category: Data & infrastructure
+  review: reviewed
+- id: helm
+  name: Helm
+  category: Data & infrastructure
+  review: reviewed
+- id: argo-cd
+  name: Argo CD
+  category: Data & infrastructure
+  review: reviewed
+- id: github-actions
+  name: GitHub Actions
+  category: Data & infrastructure
+  review: reviewed
+- id: prisma
+  name: Prisma
+  category: Data & infrastructure
+  review: reviewed
+- id: kafka
+  name: Kafka
+  category: Data & infrastructure
+  review: reviewed
+- id: cosmos-sdk
+  name: Cosmos SDK
+  category: Distributed systems
+  review: reviewed
+- id: ibc
+  name: IBC
+  category: Distributed systems
+  review: reviewed
+- id: webassembly
+  name: WebAssembly
+  category: Runtimes & smart contracts
+  review: reviewed
+- id: cosmwasm
+  name: CosmWasm
+  category: Runtimes & smart contracts
+  review: reviewed
+- id: stripe
+  name: Stripe
+  category: Frameworks & integrations
+  review: reviewed

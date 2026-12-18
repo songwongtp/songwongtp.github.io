@@ -1,0 +1,42 @@
+id: routing-api
+portfolioArea: backend
+name: Router API
+latestContribution: 2026-12-10
+description: An API that connects to external routing providers to find and
+  build transactions across blockchain networks.
+technologies:
+  - typescript
+  - nestjs
+contributions:
+  - id: route-composition
+    summary: Built and maintained a NestJS API in TypeScript to integrate routing
+      providers, compare route costs and build multi-step transactions.
+    roles:
+      - company: initia-labs
+        role: backend-engineering
+      - &a1
+        company: initia-labs
+        role: backend-lead
+    technologies:
+      - typescript
+      - nestjs
+    tags:
+      - api
+      - integrations
+    references: []
+    review: reviewed
+  - id: provider-resilience
+    summary: Added fallback between providers, kept registry data in sync and set
+      limits on upstream requests.
+    roles:
+      - *a1
+    technologies:
+      - typescript
+      - nestjs
+    tags:
+      - reliability
+      - api
+    references: []
+    review: reviewed
+review: reviewed
+order: 3

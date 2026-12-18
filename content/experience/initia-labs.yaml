@@ -1,0 +1,36 @@
+id: initia-labs
+name: Initia Labs
+period:
+  start: 2024-07
+  approximate: false
+review: reviewed
+roles:
+  - id: backend-lead
+    group: backend
+    title: Backend Lead
+    period:
+      start: 2025-07
+      approximate: false
+    review: reviewed
+    responsibilities:
+      - id: technical-leadership
+        summary: Lead 3–4 backend engineers, make technical decisions, review code and
+          interview candidates.
+        review: reviewed
+  - id: backend-engineering
+    group: backend
+    title: Backend Engineer
+    period:
+      start: 2025-03
+      end: 2025-07
+      approximate: false
+    review: reviewed
+    responsibilities: []
+  - id: frontend-engineering
+    title: Frontend Developer
+    period:
+      start: 2024-07
+      end: 2025-03
+      approximate: false
+    review: reviewed
+    responsibilities: []

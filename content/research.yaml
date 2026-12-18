@@ -1,1 +1,73 @@
-[]
+- id: efficient-transformer-object-detection
+  title: Efficient transformer models for object detection
+  institution: University of Wisconsin–Madison
+  advisor: Vikas Singh
+  period:
+    start: 2019-05
+    end: 2021-05
+  kind: project
+  description: Worked on making transformer models more efficient for object
+    detection during my master's research.
+  review: reviewed
+- id: white-matter-hyperintensities
+  title: 3D medical image segmentation
+  institution: University of Wisconsin–Madison
+  advisor: Vikas Singh
+  period:
+    start: 2019-05
+    end: 2021-05
+  kind: project
+  description: Worked on 3D medical image segmentation to identify white matter
+    hyperintensities.
+  review: reviewed
+- id: lightweight-object-detection-thesis
+  title: Light Weight Object Detection for Small-Form-Factor Devices
+  institution: University of Wisconsin–Madison
+  advisor: Vikas Singh
+  period:
+    start: 2018-03
+    end: 2019-05
+  kind: thesis
+  description: Senior honors thesis on object detection in images and videos on
+    small devices.
+  review: reviewed
+- id: minnie-reading-companion
+  title: Minnie — reading companion robot
+  institution: University of Wisconsin–Madison, Human-Computer Interaction Laboratory
+  advisor: Bilge Mutlu
+  period:
+    start: 2016-12
+    end: 2019-05
+  kind: project
+  description: Refactored Minnie's C++ software on Raspberry Pi, working with JSON
+    and integrating audio recording, speech recognition and text-to-speech using
+    Amazon Polly.
+  publications:
+    - science-robotics-2018-minnie
+  review: reviewed
+- id: thai-named-entity-research
+  title: Summarizing Tuples — Thai named entity recognition
+  institution: Sirindhorn International Institute of Technology, Thammasat University
+  advisor: Virach Sornlertlamvanich
+  period:
+    start: 2017-06
+    end: 2017-08
+  kind: project
+  description: Built deep learning models to identify named entities in Thai text
+    and explore relationships between words.
+  publications:
+    - icaicta-2018-thai-ner
+  review: reviewed
+- id: traffic-anomaly-detection
+  title: Real-time traffic incident detection
+  institution: Mahidol University
+  advisor: Sunsern Cheamanunkul
+  period:
+    start: 2016-06
+    end: 2016-08
+  kind: project
+  description: Built a traffic data visualizer and wrote a Python algorithm to
+    detect unusual traffic conditions in real time.
+  publications:
+    - jcsse-2018-traffic
+  review: reviewed

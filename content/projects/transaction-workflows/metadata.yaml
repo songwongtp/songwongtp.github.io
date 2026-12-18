@@ -1,0 +1,54 @@
+id: transaction-workflows
+portfolioArea: backend
+name: Deposit
+latestContribution: 2026-11-27
+description: A backend service for processing blockchain transactions, tracking
+  their status and recovering interrupted work.
+technologies:
+  - go
+  - postgresql
+  - sql
+contributions:
+  - id: recovery
+    summary: Built Go workers for transaction processing and reconciliation,
+      including recovery from saved state, retries and tests for failure cases.
+    roles: &a1
+      - company: initia-labs
+        role: backend-lead
+    technologies:
+      - go
+      - postgresql
+    tags:
+      - backend
+      - reliability
+    references: []
+    review: reviewed
+  - id: resource-accounting
+    summary: Used PostgreSQL transactions to keep resource accounting consistent
+      across workers and retries. Added schema migrations and persisted retry
+      decisions.
+    roles: *a1
+    technologies:
+      - go
+      - postgresql
+      - sql
+    tags:
+      - data-consistency
+      - backend
+    references: []
+    review: reviewed
+  - id: integration-testing
+    summary: Redesigned PostgreSQL integration-test setup to reduce test runtime and
+      split CI tests while retaining isolation and migration coverage.
+    roles: *a1
+    technologies:
+      - go
+      - postgresql
+      - github-actions
+    tags:
+      - testing
+      - developer-experience
+    references: []
+    review: reviewed
+review: reviewed
+order: 0

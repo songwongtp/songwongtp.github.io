@@ -1,8 +1,61 @@
 id: fullstack
-name: Portfolio résumé
+name: Full-stack Engineer
 review: reviewed
-experience: []
-skills: []
 education: true
-achievements: true
+achievements:
+  - icpc-world-finalist
+  - icpc-regional
+  - mmls-poster-award
+  - trewartha-thesis-award
 publications: true
+research:
+  - lightweight-object-detection-thesis
+  - white-matter-hyperintensities
+skills:
+  - go
+  - typescript
+  - sql
+  - rust
+  - webassembly
+  - cosmwasm
+  - nestjs
+  - react
+  - nextjs
+  - postgresql
+  - prisma
+  - kafka
+  - docker
+  - kubernetes
+  - helm
+  - argo-cd
+  - github-actions
+  - stripe
+experience:
+  - company: initia-labs
+    roles:
+      - backend-lead
+      - backend-engineering
+      - frontend-engineering
+    contributions:
+      - routing-api.route-composition
+      - anvil.billing
+      - data-refresh.refresh-pipeline
+      - multisig.event-lifecycle
+      - multisig.proposal-workflows
+      - celatone.evm-explorer
+      - celatone-core.wasm-verification
+  - company: alles-labs
+    contributions:
+      - celatone.explorer
+      - celatone.aggregation-api
+      - celatone-core.backend-foundation
+      - celatone.contract-tooling
+  - company: terraform-labs
+    contributions:
+      - nebula.contract-compatibility
+      - vertical.protocol-development
+  - company: band-protocol
+    contributions:
+      - bandchain.protocol-compatibility
+      - band-relayer.relay-integration
+      - owasm.execution-telemetry

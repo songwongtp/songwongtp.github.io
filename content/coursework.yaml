@@ -1,0 +1,21 @@
+- id: uw-madison-coursework
+  institution: University of Wisconsin–Madison
+  courses:
+    - CS 726 — Nonlinear Optimization I
+    - MATH 833 — Modern Discrete Probability
+    - MATH 728 — Integer Optimization
+    - STAT 609 — Mathematical Statistics I
+    - BMI 768 — Statistical Methods – Medical Image Analysis
+    - CS 577 — Introduction to Algorithms
+    - CS 540 — Introduction to Artificial Intelligence
+    - MATH 525 — Linear Programming Methods (Honors)
+    - MATH 531 — Probability Theory
+    - ECE 532 — Matrix Methods in Machine Learning
+    - CS 559 — Computer Graphics
+    - CS 520 — Introduction to Theory of Computing
+    - CS 537 — Introduction to Operating Systems
+    - CS 536 — Introduction to Programming Languages and Compilers
+    - MATH 431 — Introduction to Theory of Probability
+    - MATH 475 — Introductory Combinatorics
+    - MATH 421 — Theory of Single Variable Calculus
+  review: reviewed

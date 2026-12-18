@@ -1,0 +1,17 @@
+id: vertical
+portfolioArea: backend
+name: Vertical
+description: A protocol for lending and borrowing digital assets, under
+  development at Terraform Labs during my time there.
+contributions:
+  - id: protocol-development
+    summary: Worked on the development of a lending and borrowing protocol.
+    roles:
+      - company: terraform-labs
+        role: smart-contract-engineer
+    tags:
+      - lending protocol
+      - smart contracts
+    review: reviewed
+review: reviewed
+order: 9

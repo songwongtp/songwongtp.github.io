@@ -1,0 +1,33 @@
+id: band-relayer
+portfolioArea: backend
+name: Band Protocol Relayer
+latestContribution: 2021-08-09
+description: An IBC relayer adapted to transfer messages and oracle results
+  between BandChain and other networks.
+technologies:
+  - go
+  - ibc
+references:
+  - label: GitHub
+    url: https://github.com/bandprotocol/relayer
+contributions:
+  - id: relay-integration
+    summary: Adapted the IBC relayer for BandChain, extracting packet sequences from
+      blockchain events and updating cross-chain integration scripts.
+    details:
+      - Added BandChain configuration and updated the integration examples.
+      - Updated how the relayer reads blocks and extracts packet sequences.
+      - Refactored the two-chain integration script.
+    roles:
+      - company: band-protocol
+        role: senior-software-engineer
+    technologies:
+      - go
+      - ibc
+    tags:
+      - interoperability
+      - event processing
+    references: []
+    review: reviewed
+review: reviewed
+order: 8

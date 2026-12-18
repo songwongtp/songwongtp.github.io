@@ -1,0 +1,20 @@
+id: band-protocol
+name: Band Protocol
+period:
+  start: 2021-05
+  end: 2022-02
+  approximate: true
+review: reviewed
+roles:
+  - id: senior-software-engineer
+    title: Senior Software Engineer
+    period:
+      start: 2021-05
+      end: 2022-02
+      approximate: true
+    review: reviewed
+    responsibilities:
+      - id: technical-coordination
+        summary: Planned work for an engineering subteam and worked with external
+          partners on cross-chain integrations.
+        review: reviewed

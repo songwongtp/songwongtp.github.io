@@ -1,0 +1,47 @@
+id: anvil
+portfolioArea: backend
+name: Anvil
+latestContribution: 2026-12-08
+description: A management platform for deploying and operating Initia's
+  application-specific rollups, with Kubernetes-backed infrastructure and
+  Stripe-backed billing.
+technologies:
+  - go
+  - kubernetes
+  - postgresql
+  - stripe
+contributions:
+  - id: billing
+    summary: Developed Stripe-backed billing in Go for Kubernetes-managed rollups,
+      including usage and cost calculations, PostgreSQL persistence and billing
+      reconciliation.
+    roles:
+      - company: initia-labs
+        role: backend-lead
+    technologies:
+      - go
+      - postgresql
+      - stripe
+    tags:
+      - backend
+      - billing
+      - integrations
+    references: []
+    review: reviewed
+  - id: service-integration
+    summary: Extended the Kubernetes-backed rollup management service with
+      deployment and maintenance-state handling and rollup indexer service
+      integrations.
+    roles:
+      - company: initia-labs
+        role: backend-lead
+    technologies:
+      - go
+      - kubernetes
+    tags:
+      - backend
+      - platform
+    references: []
+    review: reviewed
+review: reviewed
+order: 9

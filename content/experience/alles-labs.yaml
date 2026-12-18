@@ -1,0 +1,25 @@
+id: alles-labs
+name: Alles Labs
+period:
+  start: 2022-12
+  end: 2024-06
+  approximate: true
+review: reviewed
+relationships:
+  - type: spin-off
+    company: terraform-labs
+  - type: acquired-by
+    company: initia-labs
+roles:
+  - id: frontend-lead
+    title: Frontend Lead (Founding Member)
+    period:
+      start: 2022-12
+      end: 2024-06
+      approximate: true
+    review: reviewed
+    responsibilities:
+      - id: team-leadership
+        summary: Led a four-person frontend team, made architecture decisions, assigned
+          tasks, reviewed code and coordinated releases.
+        review: reviewed

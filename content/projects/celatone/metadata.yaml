@@ -1,0 +1,139 @@
+id: celatone
+portfolioArea: frontend
+name: Celatone / Initia Scan
+latestContribution: 2025-06-27
+description: A blockchain explorer for multiple networks, with tools for
+  developers to work with smart contracts.
+technologies:
+  - typescript
+  - react
+  - nextjs
+  - nestjs
+references:
+  - label: Website
+    url: https://scan.initia.xyz/interwoven-1
+  - label: GitHub
+    url: https://github.com/alleslabs/celatone-frontend
+contributions:
+  - id: explorer
+    summary: Built a multi-chain explorer with shared React components and smart
+      contract tools. Celatone served five paying chains and reached 126k
+      combined monthly active users in Jan 2024.
+    details:
+      - Combined monthly active users across non-documentation analytics
+        properties peaked at 126,228 in January 2024 and totaled 73,119 in May
+        2024.
+    roles: &a1
+      - &a2
+        company: alles-labs
+        role: frontend-lead
+    technologies:
+      - typescript
+      - react
+      - nextjs
+    tags:
+      - frontend
+      - architecture
+    references: []
+    review: reviewed
+  - id: aggregation-api
+    summary: Built explorer APIs in NestJS that combine indexed data with live node
+      responses, with support for pagination and network-specific queries.
+    roles: *a1
+    technologies:
+      - typescript
+      - nestjs
+    tags:
+      - backend
+      - api
+    references: []
+    review: reviewed
+  - id: contract-tooling
+    summary: Built tools to inspect, query and interact with smart contracts across
+      different networks.
+    roles:
+      - *a2
+      - &a3
+        company: initia-labs
+        role: frontend-engineering
+    technologies:
+      - typescript
+      - react
+    tags:
+      - developer-tooling
+      - frontend
+    references: []
+    review: reviewed
+  - id: evm-explorer
+    summary: Added support for EVM transactions and contracts in the explorer,
+      including contract verification.
+    roles:
+      - *a3
+    technologies:
+      - typescript
+      - react
+    tags:
+      - full-stack
+    references: []
+    review: reviewed
+review: reviewed
+order: 5
+screenshots:
+  - file: initia-scan-overview.png
+    alt: Initia Scan overview showing network statistics, developer tools and
+      transaction history
+    caption: Initia network overview
+    source:
+      label: Initia Scan
+      url: https://scan.initia.xyz/interwoven-1
+    review: reviewed
+  - file: initia-scan-nfts.png
+    section: expanding-to-more-networks
+    alt: Initia Scan NFT collections with cards for each collection
+    caption: NFT collections
+    source:
+      label: Initia Scan
+      url: https://scan.initia.xyz/interwoven-1/nft-collections
+    review: reviewed
+  - file: initia-scan-publish.png
+    section: continuing-at-initia
+    alt: Initia Scan module publishing interface
+    caption: Move module publishing and republishing interface
+    source:
+      label: Initia Scan
+      url: https://scan.initia.xyz/interwoven-1/publish-module
+    review: reviewed
+  - file: initia-scan-modules.png
+    section: continuing-at-initia
+    alt: Initia Scan listing published Move modules with verification and
+      interaction controls
+    caption: Move module explorer
+    source:
+      label: Initia Scan
+      url: https://scan.initia.xyz/interwoven-1/modules
+    review: reviewed
+  - file: initia-scan-wasm-interactions.png
+    section: developer-tools
+    alt: Inertia network contract query interface with JSON input and response panes
+    caption: CosmWasm contract interactions on Inertia
+    source:
+      label: Initia Scan
+      url: https://scan.initia.xyz/inertia-2/interact-contract
+    review: reviewed
+  - file: initia-scan-wasm-deploy.png
+    section: developer-tools
+    alt: Inertia network contract deployment flow with options to upload Wasm or use
+      an existing code ID
+    caption: CosmWasm contract deployment on Inertia
+    source:
+      label: Initia Scan
+      url: https://scan.initia.xyz/inertia-2/deploy
+    review: reviewed
+  - file: celatone-explorer.png
+    section: building-celatone
+    alt: Early Celatone product image showing contract information and project pages
+    caption: Original Celatone explorer and smart contract tooling
+    source:
+      label: Celatone product website
+      url: https://celat.one/
+    review: reviewed

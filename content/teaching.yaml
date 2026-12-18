@@ -1,1 +1,19 @@
-[]
+- id: stat-371
+  institution: University of Wisconsin–Madison
+  course: STAT 371 — Introductory Applied Statistics for the Life Sciences
+  terms:
+    - Spring 2021
+  review: reviewed
+- id: cs-576
+  institution: University of Wisconsin–Madison
+  course: CS 576 — Introduction to Bioinformatics
+  terms:
+    - Fall 2020
+    - Fall 2019
+  review: reviewed
+- id: cs-400
+  institution: University of Wisconsin–Madison
+  course: CS 400 — Programming III
+  terms:
+    - Spring 2020
+  review: reviewed

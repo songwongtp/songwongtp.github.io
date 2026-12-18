@@ -1,1 +1,93 @@
-[]
+- id: cvpr-2022-uncertainty-maps
+  title: Understanding Uncertainty Maps in Vision With Statistical Testing
+  authors:
+    - Jurijs Nazarovs
+    - Zhichun Huang
+    - Songwong Tasneeyapant
+    - Rudrasis Chakraborty
+    - Vikas Singh
+  venue: CVPR
+  date: "2022"
+  locator: pp. 406–416
+  url: https://doi.org/10.1109/CVPR52688.2022.00050
+  review: reviewed
+- id: uai-2021-panel-data
+  title: A variational approximation for analyzing the dynamics of panel data
+  authors:
+    - Jurijs Nazarovs
+    - Rudrasis Chakraborty
+    - Songwong Tasneeyapant
+    - Sathya Ravi
+    - Vikas Singh
+  venue: UAI (PMLR)
+  date: "2021"
+  locator: vol. 161, pp. 107–117
+  url: https://proceedings.mlr.press/v161/nazarovs21a.html
+  review: reviewed
+- id: cvpr-research
+  title: Generating Accurate Pseudo-Labels in Semi-Supervised Learning and
+    Avoiding Overconfident Predictions via Hermite Polynomial Activations
+  authors:
+    - Vishnu Suresh Lokhande
+    - Songwong Tasneeyapant
+    - Abhay Venkatesh
+    - Sathya N. Ravi
+    - Vikas Singh
+  venue: CVPR
+  date: "2020"
+  locator: pp. 11435–11443
+  url: https://openaccess.thecvf.com/content_CVPR_2020/papers/Lokhande_Generating_Accurate_Pseudo-Labels_in_Semi-Supervised_Learning_and_Avoiding_Overconfident_Predictions_CVPR_2020_paper.pdf
+  review: reviewed
+- id: jcsse-2018-traffic
+  title: A Fast, Scalable, Unsupervised Approach to Real-time Traffic Incident
+    Detection
+  authors:
+    - Majeed Thaika
+    - Songwong Tasneeyapant
+    - Sunsern Cheamanunkul
+  venue: JCSSE
+  date: "2018"
+  locator: pp. 1–6
+  url: https://doi.org/10.1109/JCSSE.2018.8457338
+  review: reviewed
+- id: aaai-2020-regularizers
+  title: Optimizing Nondecomposable Data Dependent Regularizers via Lagrangian
+    Reparameterization Offers Significant Performance and Efficiency Gains
+  authors:
+    - Sathya N. Ravi
+    - Abhay Venkatesh
+    - Glenn M. Fung
+    - Vikas Singh
+  venue: AAAI
+  date: "2020"
+  locator: vol. 34, no. 4, pp. 5487–5494
+  url: https://ojs.aaai.org/index.php/AAAI/article/view/5999
+  credit: acknowledged
+  creditNote: Acknowledged for research discussions and assistance with experiments.
+  review: reviewed
+- id: icaicta-2018-thai-ner
+  title: Named Entity Recognition Modeling for the Thai Language from a
+    Disjointedly Labeled Corpus
+  authors:
+    - Kitiya Suriyachay
+    - Virach Sornlertlamvanich
+  venue: ICAICTA
+  date: "2018"
+  locator: pp. 30–35
+  url: https://www.virach.com/_files/ugd/cdb1d4_cb3879fb6c5c48dea0e6d372c850baa2.pdf
+  credit: acknowledged
+  creditNote: Acknowledged for implementation and research guidance.
+  review: reviewed
+- id: science-robotics-2018-minnie
+  title: "Reading socially: Transforming the in-home reading experience with a
+    learning-companion robot"
+  authors:
+    - Joseph E. Michaelis
+    - Bilge Mutlu
+  venue: Science Robotics
+  date: "2018"
+  locator: vol. 3, no. 21, eaat5999
+  url: https://doi.org/10.1126/scirobotics.aat5999
+  credit: acknowledged
+  creditNote: Acknowledged for contributions to the development of the robot platform.
+  review: reviewed

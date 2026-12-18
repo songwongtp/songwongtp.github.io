@@ -3,7 +3,8 @@
 A static engineering portfolio, structured career data and reusable
 résumé generator.
 
-See [AGENTS.md](AGENTS.md) for development and publication guidelines.
+This repository is public and builds independently. Include approved public
+career information and intended public assets in its Git history.
 
 ## Development
 

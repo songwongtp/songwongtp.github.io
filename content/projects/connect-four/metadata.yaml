@@ -1,0 +1,15 @@
+id: connect-four
+name: Connect Four
+description: A C++ bot for playing Connect Four using minimax search and alpha-beta pruning.
+portfolioVisible: false
+contributions:
+  - id: game-playing-bot
+    summary: Designed and implemented a Connect Four bot for a programming
+      competition, using minimax and alpha-beta pruning to choose moves.
+    roles: []
+    tags:
+      - algorithms
+      - game AI
+      - C++
+    review: reviewed
+review: reviewed

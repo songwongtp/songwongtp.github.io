@@ -1,0 +1,74 @@
+id: nebula
+portfolioArea: backend
+name: Nebula Protocol
+latestContribution: 2022-07-07
+description: A decentralized index protocol designed around asset baskets on
+  Terra, called clusters, with incentives for rebalancing them toward target
+  allocations.
+technologies:
+  - rust
+  - cosmwasm
+references:
+  - label: GitHub
+    url: https://github.com/nebula-protocol/nebula-contracts
+contributions:
+  - id: contract-compatibility
+    summary: Developed Rust/CosmWasm contracts for decentralized asset indices,
+      adding rebalancing penalty queries, fixing reward calculation
+      inconsistencies and writing tests.
+    roles:
+      - company: terraform-labs
+        role: smart-contract-engineer
+    technologies:
+      - rust
+      - cosmwasm
+    tags:
+      - testing
+      - backend
+    references: []
+    review: reviewed
+  - id: penalty-queries
+    summary: Added queries for rebalancing penalties and portfolio imbalances, along
+      with response types and tests.
+    roles:
+      - company: terraform-labs
+        role: smart-contract-engineer
+    technologies:
+      - rust
+      - cosmwasm
+    tags:
+      - API design
+      - financial logic
+      - testing
+    references: []
+    review: reviewed
+  - id: rewards-correctness
+    summary: Fixed inconsistencies between the rewards reported by queries and the
+      amounts users could withdraw, and added regression tests.
+    roles:
+      - company: terraform-labs
+        role: smart-contract-engineer
+    technologies:
+      - rust
+      - cosmwasm
+    tags:
+      - correctness
+      - testing
+    references: []
+    review: reviewed
+  - id: interface-documentation
+    summary: Documented the public interfaces for cluster, governance, staking,
+      incentive, custody and oracle contracts.
+    roles:
+      - company: terraform-labs
+        role: smart-contract-engineer
+    technologies:
+      - rust
+      - cosmwasm
+    tags:
+      - developer-experience
+      - contract interfaces
+    references: []
+    review: reviewed
+review: reviewed
+order: 8

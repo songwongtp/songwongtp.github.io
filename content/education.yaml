@@ -1,1 +1,14 @@
-[]
+- id: ms
+  institution: University of Wisconsin–Madison
+  credential: M.S. in Biomedical Data Science
+  date: 2021-05
+  details:
+    - GPA 3.955/4.000
+  review: reviewed
+- id: bs
+  institution: University of Wisconsin–Madison
+  credential: B.S. in Computer Science (Honors in Major) and Mathematics
+  date: 2019-05
+  details:
+    - GPA 3.975/4.000
+  review: reviewed

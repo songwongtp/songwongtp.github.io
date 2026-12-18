@@ -1,1 +1,55 @@
-[]
+- id: icpc-world-finalist
+  title: ICPC World Finalist
+  detail: Phuket, Thailand (2016) and Rapid City, South Dakota (2017)
+  description: Represented UW–Madison in two consecutive World Finals and finished
+    56th among 133 finalist teams in 2017.
+  reference:
+    label: UW–Madison ICPC results
+    url: https://pages.cs.wisc.edu/~dieter/ICPC/hall-of-fame.html
+  review: reviewed
+- id: icpc-regional
+  title: ICPC Regional Champion
+  detail: North Central North America Regional, first place in 2015 and 2016
+  description: Won first place among 223 teams in 2015 and 231 teams in 2016 as a
+    member of UW–Madison's three-person team. Our team was the only one to solve
+    nine problems in the 2016 regional.
+  reference:
+    label: UW–Madison ICPC results
+    url: https://pages.cs.wisc.edu/~dieter/ICPC/hall-of-fame.html
+  review: reviewed
+- id: mmls-poster-award
+  title: Student Poster Award, Midwest Machine Learning Symposium
+  date: 2019-06
+  detail: Research on Hermite polynomial activations for semi-supervised learning
+  description: Recognition for collaborative research presented at the Midwest ML
+    Symposium at UW–Madison. The work explored improving pseudo-label quality
+    and reducing overconfident model predictions, and was subsequently published
+    at CVPR 2020.
+  reference:
+    label: CVPR 2020 paper
+    url: https://openaccess.thecvf.com/content_CVPR_2020/papers/Lokhande_Generating_Accurate_Pseudo-Labels_in_Semi-Supervised_Learning_and_Avoiding_Overconfident_Predictions_via_Hermite_Polynomial_Activations_CVPR_2020_paper.pdf
+  review: reviewed
+- id: trewartha-thesis-award
+  title: Trewartha Senior Honors Thesis Award
+  date: "2018"
+  detail: Undergraduate honors research, UW–Madison
+  description: Research grant from the College of Letters & Science Honors Program
+    supporting my senior thesis on lightweight object detection in images and
+    videos for small devices.
+  reference:
+    label: Honors thesis research grant
+    url: https://honors.ls.wisc.edu/grants/trewartha/
+  review: reviewed
+- id: deans-list
+  title: Dean’s List, University of Wisconsin–Madison
+  detail: Fall 2015 – Spring 2018
+  description: Recognized for academic performance across six consecutive fall and
+    spring semesters during my undergraduate studies in computer science and
+    mathematics.
+  review: reviewed
+- id: informatics-olympiad
+  title: Silver Medal, Thailand Olympiad in Informatics
+  date: "2009"
+  description: Silver medal in Thailand's national informatics competition, which
+    tests algorithmic problem-solving and programming skills.
+  review: reviewed

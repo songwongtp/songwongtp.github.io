@@ -1,0 +1,33 @@
+id: owasm
+portfolioArea: backend
+name: OWASM
+latestContribution: 2021-08-30
+description: A WebAssembly runtime that runs BandChain oracle scripts, with Go
+  and Rust interfaces.
+technologies:
+  - rust
+  - go
+  - webassembly
+references:
+  - label: GitHub
+    url: https://github.com/bandprotocol/owasm
+contributions:
+  - id: execution-telemetry
+    summary: Instrumented oracle scripts to measure preparation and execution time
+      separately and exposed the timing results to BandChain through the Go and
+      Rust runtime interfaces.
+    roles:
+      - company: band-protocol
+        role: senior-software-engineer
+    technologies:
+      - rust
+      - go
+      - webassembly
+    tags:
+      - observability
+      - runtime engineering
+      - testing
+    references: []
+    review: reviewed
+review: reviewed
+order: 9

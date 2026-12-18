@@ -1,0 +1,47 @@
+id: core-indexer
+portfolioArea: backend
+name: Core Indexer
+latestContribution: 2026-11-18
+description: A Go service that indexes blockchain events in PostgreSQL and
+  serves historical data through APIs.
+technologies:
+  - go
+  - postgresql
+  - sql
+references:
+  - label: GitHub
+    url: https://github.com/initia-labs/core-indexer
+contributions:
+  - id: event-processing
+    summary: Added Go processors for block, account, validator and governance data.
+      Refactored event processing, added retries and updated database schemas.
+    roles:
+      - company: initia-labs
+        role: backend-engineering
+      - &a1
+        company: initia-labs
+        role: backend-lead
+    technologies:
+      - go
+      - postgresql
+    tags:
+      - backend
+      - event-processing
+    references: []
+    review: reviewed
+  - id: cache-and-pagination
+    summary: Added a byte-bounded cache for transaction responses, capped concurrent
+      upstream requests and implemented SQL pagination with stable ordering.
+    roles:
+      - *a1
+    technologies:
+      - go
+      - sql
+      - postgresql
+    tags:
+      - performance
+      - api
+    references: []
+    review: reviewed
+review: reviewed
+order: 1

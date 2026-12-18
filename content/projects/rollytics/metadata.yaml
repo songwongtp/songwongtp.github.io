@@ -1,0 +1,29 @@
+id: rollytics
+portfolioArea: backend
+name: Rollytics
+latestContribution: 2026-10-25
+description: An indexer and API for querying rollup network data.
+technologies:
+  - go
+  - postgresql
+references:
+  - label: GitHub
+    url: https://github.com/initia-labs/rollytics
+contributions:
+  - id: health-aware-rotation
+    summary: Added endpoint failover based on shared, thread-safe health tracking,
+      tested failure and recovery cases, and added indexes for transaction
+      sequence queries.
+    roles:
+      - company: initia-labs
+        role: backend-lead
+    technologies:
+      - go
+      - postgresql
+    tags:
+      - reliability
+      - data
+    references: []
+    review: reviewed
+review: reviewed
+order: 4

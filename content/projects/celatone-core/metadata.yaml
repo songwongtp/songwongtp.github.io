@@ -1,0 +1,63 @@
+id: celatone-core
+portfolioArea: backend
+name: Celatone Core
+latestContribution: 2026-02-24
+description: Backend services for Celatone, including its smart contract
+  verification service.
+technologies:
+  - typescript
+  - nestjs
+  - prisma
+  - sql
+  - kafka
+contributions:
+  - id: backend-foundation
+    summary: Set up the NestJS backend, defined the database schema in Prisma and
+      implemented migration tooling.
+    roles:
+      - company: alles-labs
+        role: frontend-lead
+    technologies:
+      - typescript
+      - nestjs
+      - prisma
+      - sql
+    tags:
+      - backend
+      - architecture
+    references: []
+    review: reviewed
+  - id: wasm-verification
+    summary: Built the Wasm contract verification service, including APIs for
+      submitting and looking up verifications, schema handling and verifier
+      execution.
+    roles:
+      - company: initia-labs
+        role: frontend-engineering
+    technologies:
+      - typescript
+      - nestjs
+      - prisma
+      - cosmwasm
+    tags:
+      - backend
+      - developer-tooling
+    references: []
+    review: reviewed
+  - id: kafka-integration
+    summary: Added a Kafka producer for contract verification requests and updated
+      the API client library.
+    roles:
+      - company: alles-labs
+        role: frontend-lead
+    technologies:
+      - typescript
+      - nestjs
+      - kafka
+    tags:
+      - integration
+      - backend
+    references: []
+    review: reviewed
+review: reviewed
+order: 5

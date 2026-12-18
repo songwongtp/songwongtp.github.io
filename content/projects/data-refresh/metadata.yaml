@@ -1,0 +1,28 @@
+id: data-refresh
+portfolioArea: backend
+name: Initia API
+latestContribution: 2026-11-18
+description: An API that regularly fetches registry and pricing data from external services.
+technologies:
+  - typescript
+  - postgresql
+  - sql
+contributions:
+  - id: refresh-pipeline
+    summary: Improved scheduled data refreshes by batching requests, limiting
+      concurrency, keeping the last valid snapshot on failure and writing
+      updates in database transactions.
+    roles:
+      - company: initia-labs
+        role: backend-lead
+    technologies:
+      - typescript
+      - postgresql
+      - sql
+    tags:
+      - data
+      - backend
+    references: []
+    review: reviewed
+review: reviewed
+order: 2

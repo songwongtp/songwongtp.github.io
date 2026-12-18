@@ -1,0 +1,45 @@
+id: airdrop
+portfolioArea: frontend
+name: Initia Airdrop
+description: A website for checking eligibility and claiming Initia's community
+  airdrop in 2025.
+contributions:
+  - id: frontend
+    summary: Contributed to the frontend of Initia's airdrop website.
+    roles:
+      - company: initia-labs
+        role: frontend-engineering
+    tags:
+      - frontend
+    review: reviewed
+references:
+  - label: Initia whitepaper (airdrop program)
+    url: https://initiafoundation.com/documents/initia-whitepaper-20250619.pdf
+screenshots:
+  - file: eligibility-and-claim.jpg
+    alt: Initia airdrop participant categories with the testnet Jennie claim entry
+      point
+    caption: Airdrop eligibility and Jennie claim options
+    source:
+      label: DAIC Capital
+      url: https://daic.capital/blog/initia-init-airdrop-eligibility-claim-guide
+    review: reviewed
+  - file: participant-flow.webp
+    section: eligibility-and-claiming
+    alt: Initia testnet participant eligibility-check page
+    caption: Testnet participant account connection screen
+    source:
+      label: Coinbay's archived airdrop guide
+      url: https://coinbay.io/en/how-to-claim-the-initia-airdrop-50-million-init-tokens-available-32130
+    review: reviewed
+  - file: partner-eligibility.jpg
+    section: eligibility-and-claiming
+    alt: Eligibility form for Interwoven Stack partners with wallet address entry
+      and EVM or Cosmos wallet connection
+    caption: Interwoven Stack partner eligibility check
+    source:
+      label: DAIC Capital
+      url: https://daic.capital/blog/initia-init-airdrop-eligibility-claim-guide
+    review: reviewed
+review: reviewed
+order: 10

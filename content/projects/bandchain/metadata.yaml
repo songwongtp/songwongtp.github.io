@@ -1,0 +1,39 @@
+id: bandchain
+portfolioArea: backend
+name: BandChain
+latestContribution: 2022-01-27
+description: A Go-based blockchain that processes oracle data requests and
+  delivers the results to other networks.
+technologies:
+  - go
+  - cosmos-sdk
+  - ibc
+references:
+  - label: GitHub
+    url: https://github.com/bandprotocol/chain
+contributions:
+  - id: protocol-compatibility
+    summary: Developed BandChain’s Go components, including IBC packet and message
+      validation, EVM-compatible oracle proofs, the RPC client and regression
+      tests.
+    details:
+      - Added tests for invalid messages and failed cross-chain oracle requests.
+      - Implemented and tested proof generation for sharing oracle results with
+        EVM networks.
+      - Worked on the BandChain RPC client and shared IBC packet types.
+      - Updated application and module integration during the Cosmos SDK upgrade.
+    roles:
+      - company: band-protocol
+        role: senior-software-engineer
+    technologies:
+      - go
+      - cosmos-sdk
+      - ibc
+    tags:
+      - distributed systems
+      - protocol engineering
+      - testing
+    references: []
+    review: reviewed
+review: reviewed
+order: 7
