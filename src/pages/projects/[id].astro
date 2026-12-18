@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { loadCareerData, hasResumeDownload, portfolioProjects, projectCompanies, formatPeriod } from '../../data/load.ts';
 import { renderMarkdownSections } from '../../data/markdown.ts';
 import ProjectFigure from '../../components/ProjectFigure.astro';
+import ExternalLink from '../../components/ExternalLink.astro';
 export function getStaticPaths() {
   const data = loadCareerData();
   return portfolioProjects(data).map(project => ({ params: { id: project.id }, props: { project, data } }));
@@ -28,7 +29,7 @@ const next = projects[projectIndex + 1];
       {(companies.length > 0 || project.period) && <p class="project-byline">{companies.map(company => company.name).join(' → ')}{companies.length > 0 && project.period && ' · '}{project.period && formatPeriod(project.period)}</p>}
       <p class="hero-summary">{project.description}</p>
       {project.technologies.length > 0 && <p class="project-tech">{project.technologies.map(id => skills.get(id)).join(' · ')}</p>}
-      {project.references.length > 0 && <div class="project-external">{project.references.map(link => <a href={link.url}>{link.label} ↗</a>)}</div>}
+      {project.references.length > 0 && <div class="project-external">{project.references.map(link => <ExternalLink url={link.url} label={link.label} />)}</div>}
     </header>
     {cover && <div class="project-cover"><ProjectFigure project={project.id} image={cover} /></div>}
     {story.length > 0 ? <div id="case-study" class="project-story">

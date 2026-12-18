@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { loadCareerData, formatPeriod, formatDate, projectCompanies, groupRoles, screenshotUrl, hasResumeDownload, portfolioProjects } from '../data/load.ts';
 import type { Project, Role } from '../data/schema.ts';
 import PublicationCitation from '../components/PublicationCitation.astro';
+import ExternalLink from '../components/ExternalLink.astro';
 const data = loadCareerData();
 const { profile, experience, education, coursework, publications, research, teaching, achievements, skills } = data;
 const intro = profile.summary.split(/\n\s*\n/);
@@ -49,7 +50,7 @@ const projectAreas = [
       <div class="hero-summary">{intro.map(paragraph => <p>{paragraph}</p>)}</div>
       <div class="actions">
         {hasResume && <a class="button primary" href="/resume.pdf">Download résumé ↓</a>}
-        {profile.links.map(link => <a class="button" href={link.url}>{link.label} ↗</a>)}
+        {profile.links.map(link => <ExternalLink class="button" url={link.url} label={link.label} />)}
       </div>
     </div>
     {(profile.location || experience.length > 0) && <aside class="hero-aside">
