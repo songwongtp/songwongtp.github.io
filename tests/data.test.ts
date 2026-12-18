@@ -61,6 +61,7 @@ test('renders coauthored citations and selected research in a résumé', () => {
   data.publications.push(paper, { ...paper, id:'acknowledged', title:'Acknowledged paper', authors:['First Author'], credit:'acknowledged' });
   data.research.push(researchSchema.parse({ id:'thesis', title:'Sample thesis', institution:'University', kind:'thesis', description:'Research summary.', publications:['paper'], review:'reviewed' }));
   data.teaching.push({id:'course',institution:'University',course:'Sample course',terms:['Spring 2021'],review:'reviewed'});
+  data.achievements.push({id:'award',title:'Sample award',review:'reviewed'});
   validateCareerData(data);
   const config = { ...selection(), research:['thesis'], teaching:true };
   const html = renderResumeHtml(composeResume(data, config));
@@ -71,6 +72,7 @@ test('renders coauthored citations and selected research in a résumé', () => {
   const reordered = renderResumeHtml(composeResume(data, { ...config, academicSectionsAfterExperience:true }));
   for (const heading of ['Publications', 'Research', 'Teaching']) {
     assert.ok(reordered.indexOf('<h2>Experience</h2>') < reordered.indexOf(`<h2>${heading}</h2>`));
+    assert.ok(reordered.indexOf('<h2>Honors and achievements</h2>') < reordered.indexOf(`<h2>${heading}</h2>`));
   }
   assert.throws(() => validateResume(data, { ...config, research:['missing'] }), /résumé research/);
 });

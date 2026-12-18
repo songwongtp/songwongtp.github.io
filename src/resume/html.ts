@@ -40,8 +40,9 @@ export function renderResumeHtml(resume: ResumeView, draft = false) {
   const skills = [...categories].map(([category, names]) => `<div class="item"><strong>${e(category)}</strong> · ${e(names.join(', '))}</div>`).join('');
   const academicSections = [section('Publications', publications), section('Research', research), section('Teaching', teaching)].join('\n');
   const experienceSection = section('Experience', experience);
+  const honorsSection = section('Honors and achievements', achievements);
   const orderedSections = resume.academicSectionsAfterExperience
-    ? [experienceSection, academicSections] : [academicSections, experienceSection];
+    ? [experienceSection, honorsSection, academicSections] : [academicSections, experienceSection, honorsSection];
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${e(resume.name)} — Résumé</title>
 <style>
 @page { size: A4; margin: 14mm 15mm; }
@@ -74,7 +75,6 @@ p { margin: 0; }
 <div class="contacts">${contacts.map(value => `<span>${value}</span>`).join('')}</div></header>
 ${section('Education', education)}
 ${orderedSections.join('\n')}
-${section('Honors and achievements', achievements)}
 ${section('Technical skills', skills)}
 </body></html>`;
 }
