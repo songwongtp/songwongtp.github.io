@@ -73,6 +73,8 @@ The role references in a contribution are ordered with the principal role
 first. A résumé configuration in `resumes/<variant>.yaml` selects companies,
 roles, contributions, responsibilities and skills using IDs. To tailor text,
 use `wording` keyed by selected contribution IDs.
+Set `academicSectionsAfterExperience: true` to place publications, research
+and teaching after professional experience in a role-specific résumé.
 
 Experience summaries show named projects within each role. Linked project
 pages present the case study when one exists, with project-level website and

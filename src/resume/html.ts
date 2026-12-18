@@ -38,6 +38,10 @@ export function renderResumeHtml(resume: ResumeView, draft = false) {
   const categories = new Map<string, string[]>();
   for (const skill of resume.skills) categories.set(skill.category, [...(categories.get(skill.category) ?? []), skill.name]);
   const skills = [...categories].map(([category, names]) => `<div class="item"><strong>${e(category)}</strong> · ${e(names.join(', '))}</div>`).join('');
+  const academicSections = [section('Publications', publications), section('Research', research), section('Teaching', teaching)].join('\n');
+  const experienceSection = section('Experience', experience);
+  const orderedSections = resume.academicSectionsAfterExperience
+    ? [experienceSection, academicSections] : [academicSections, experienceSection];
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${e(resume.name)} — Résumé</title>
 <style>
 @page { size: A4; margin: 14mm 15mm; }
@@ -69,10 +73,7 @@ p { margin: 0; }
 </style></head><body><header>${draft ? '<div class="draft">REVIEW DRAFT</div>' : ''}<h1>${e(resume.name)}</h1>
 <div class="contacts">${contacts.map(value => `<span>${value}</span>`).join('')}</div></header>
 ${section('Education', education)}
-${section('Publications', publications)}
-${section('Research', research)}
-${section('Teaching', teaching)}
-${section('Experience', experience)}
+${orderedSections.join('\n')}
 ${section('Honors and achievements', achievements)}
 ${section('Technical skills', skills)}
 </body></html>`;

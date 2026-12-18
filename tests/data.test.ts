@@ -60,12 +60,18 @@ test('renders coauthored citations and selected research in a résumé', () => {
   const paper = publicationSchema.parse({ id:'paper', title:'Sample paper', authors:['First Author', data.profile.name], venue:'Conference', date:'2022', locator:'pp. 1–5', review:'reviewed' });
   data.publications.push(paper, { ...paper, id:'acknowledged', title:'Acknowledged paper', authors:['First Author'], credit:'acknowledged' });
   data.research.push(researchSchema.parse({ id:'thesis', title:'Sample thesis', institution:'University', kind:'thesis', description:'Research summary.', publications:['paper'], review:'reviewed' }));
+  data.teaching.push({id:'course',institution:'University',course:'Sample course',terms:['Spring 2021'],review:'reviewed'});
   validateCareerData(data);
-  const config = { ...selection(), research:['thesis'] };
+  const config = { ...selection(), research:['thesis'], teaching:true };
   const html = renderResumeHtml(composeResume(data, config));
   assert.match(html, /F\. Author and <strong>E\. Engineer<\/strong>\. “Sample paper\.” <em>Conference<\/em>, 2022, pp\. 1–5\./);
   assert.match(html, /Sample thesis/);
   assert.doesNotMatch(html, /Acknowledged paper/);
+  assert.ok(html.indexOf('<h2>Publications</h2>') < html.indexOf('<h2>Experience</h2>'));
+  const reordered = renderResumeHtml(composeResume(data, { ...config, academicSectionsAfterExperience:true }));
+  for (const heading of ['Publications', 'Research', 'Teaching']) {
+    assert.ok(reordered.indexOf('<h2>Experience</h2>') < reordered.indexOf(`<h2>${heading}</h2>`));
+  }
   assert.throws(() => validateResume(data, { ...config, research:['missing'] }), /résumé research/);
 });
 test('rejects broken case-study routes and heading anchors', () => {

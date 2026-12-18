@@ -17,6 +17,7 @@ export const resumeSchema = z.strictObject({
   publications: z.boolean().default(true),
   research: z.array(id).default([]),
   teaching: z.boolean().default(false),
+  academicSectionsAfterExperience: z.boolean().default(false),
   wording: z.record(reference, z.string().trim().min(1)).default({}),
 });
 export const contactSchema = z.strictObject({

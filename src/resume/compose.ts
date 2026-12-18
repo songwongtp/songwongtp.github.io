@@ -40,6 +40,7 @@ export function composeResume(data: CareerData, config: ResumeConfig, contact?: 
     publications: config.publications ? data.publications.filter(item => item.credit === 'coauthor') : [],
     research: config.research.map(key => data.research.find(item => item.id === key)!),
     teaching: config.teaching ? data.teaching : [],
+    academicSectionsAfterExperience: config.academicSectionsAfterExperience,
     achievements: Array.isArray(config.achievements) ? config.achievements.map(key => data.achievements.find(item => item.id === key)!) : config.achievements ? data.achievements : [],
     experience,
     skills: config.skills.map(key => data.skills.find(skill => skill.id === key)!),
