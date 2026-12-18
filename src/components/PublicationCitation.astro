@@ -1,0 +1,7 @@
+---
+import { citationAuthors, citationDetails } from '../data/citation.ts';
+import type { Publication } from '../data/schema.ts';
+interface Props { publication: Publication; name: string }
+const { publication, name } = Astro.props;
+---
+{citationAuthors(publication.authors).map(author => <>{author.separator}{author.name === name ? <strong>{author.label}</strong> : author.label}</>)}. “{publication.url ? <a href={publication.url}>{publication.title}</a> : publication.title}.” <em>{publication.venue}</em>, {citationDetails(publication)}

@@ -1,0 +1,11 @@
+---
+import { screenshotUrl } from '../data/load.ts';
+import type { Project } from '../data/schema.ts';
+interface Props { project: string; image: Project['screenshots'][number] }
+const { project, image } = Astro.props;
+const url = screenshotUrl(project, image.file);
+---
+<figure class="project-figure">
+  <a href={url}><img src={url} alt={image.alt} loading="lazy" decoding="async" /></a>
+  <figcaption>{image.caption} · <a href={image.source.url}>{image.source.label}</a></figcaption>
+</figure>

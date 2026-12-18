@@ -1,0 +1,7 @@
+/node_modules/
+/.astro/
+/dist/
+/public/resume.pdf
+/public/resumes/
+/playwright-report/
+/test-results/

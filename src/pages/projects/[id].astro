@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import { loadCareerData, hasResumeDownload, portfolioProjects, projectCompanies, formatPeriod } from '../../data/load.ts';
+import { renderMarkdownSections } from '../../data/markdown.ts';
+import ProjectFigure from '../../components/ProjectFigure.astro';
+export function getStaticPaths() {
+  const data = loadCareerData();
+  return portfolioProjects(data).map(project => ({ params: { id: project.id }, props: { project, data } }));
+}
+const { project, data } = Astro.props;
+const skills = new Map(data.skills.map(skill => [skill.id, skill.name]));
+const companies = projectCompanies(data, project);
+const cover = project.screenshots.find(image => !image.section);
+const remainingImages = project.screenshots.filter(image => !image.section && image !== cover);
+const story = project.caseStudy ? renderMarkdownSections(project.caseStudy) : [];
+const projects = portfolioProjects(data).filter(item => (item.portfolioArea ?? 'other') === (project.portfolioArea ?? 'other'));
+const projectIndex = projects.findIndex(item => item.id === project.id);
+const previous = projects[projectIndex - 1];
+const next = projects[projectIndex + 1];
+---
+<Base title={project.name + ' | ' + data.profile.name} description={project.description}
+  name={data.profile.name} hasExperience={data.experience.length > 0} hasProjects={true} hasEducation={data.education.length + data.coursework.length > 0} hasResearch={data.publications.length + data.research.length > 0} hasSkills={data.skills.length > 0}
+  hasResume={hasResumeDownload(data.profile)}>
+  <article class="detail">
+    <a class="back" href={'/#projects-' + (project.portfolioArea ?? 'other')}>← Projects</a>
+    <header class="project-heading">
+      <h1>{project.name}</h1>
+      {(companies.length > 0 || project.period) && <p class="project-byline">{companies.map(company => company.name).join(' → ')}{companies.length > 0 && project.period && ' · '}{project.period && formatPeriod(project.period)}</p>}
+      <p class="hero-summary">{project.description}</p>
+      {project.technologies.length > 0 && <p class="project-tech">{project.technologies.map(id => skills.get(id)).join(' · ')}</p>}
+      {project.references.length > 0 && <div class="project-external">{project.references.map(link => <a href={link.url}>{link.label} ↗</a>)}</div>}
+    </header>
+    {cover && <div class="project-cover"><ProjectFigure project={project.id} image={cover} /></div>}
+    {story.length > 0 ? <div id="case-study" class="project-story">
+      {story.map(section => <section class:list={['story-section', { 'story-intro': !section.heading }]}>
+        {section.heading && <div class="story-heading" set:html={section.heading} />}
+        <div class="story-content">
+          <div set:html={section.body} />
+          {section.anchor && project.screenshots.filter(image => image.section === section.anchor).map(image => <ProjectFigure project={project.id} image={image} />)}
+        </div>
+      </section>)}
+    </div> : project.contributions.length > 0 && <section class="story-section">
+      <div class="story-heading"><h2>My work</h2></div>
+      <div class="story-content">{project.contributions.map(item => <div class="contribution-paragraph"><p>{item.summary}</p>{item.details.map(detail => <p>{detail}</p>)}{item.outcome && <p>{item.outcome}</p>}</div>)}</div>
+    </section>}
+    {remainingImages.length > 0 && <div class="project-gallery">{remainingImages.map(image => <ProjectFigure project={project.id} image={image} />)}</div>}
+    {(previous || next) && <nav class="project-neighbors" aria-label="Project navigation">
+      {previous && <a href={'/projects/' + previous.id + '/'}><span>← Previous project</span><strong>{previous.name}</strong></a>}
+      {next && <a class="next-project" href={'/projects/' + next.id + '/'}><span>Next project →</span><strong>{next.name}</strong></a>}
+    </nav>}
+  </article>
+</Base>

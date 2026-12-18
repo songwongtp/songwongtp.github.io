@@ -1,0 +1,194 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadCareerData, formatPeriod, formatDate, projectCompanies, groupRoles, screenshotUrl, hasResumeDownload, portfolioProjects } from '../data/load.ts';
+import type { Project, Role } from '../data/schema.ts';
+import PublicationCitation from '../components/PublicationCitation.astro';
+const data = loadCareerData();
+const { profile, experience, education, coursework, publications, research, teaching, achievements, skills } = data;
+const projects = portfolioProjects(data);
+const authored = publications.filter(item => item.credit === 'coauthor');
+const acknowledged = publications.filter(item => item.credit === 'acknowledged');
+const researchProjects = research.filter(item => item.kind !== 'manuscript');
+const manuscripts = research.filter(item => item.kind === 'manuscript');
+const hasResume = hasResumeDownload(profile);
+const skillNames = new Map(skills.map(skill => [skill.id, skill.name]));
+const groups = new Map<string, string[]>();
+for (const skill of skills) groups.set(skill.category, [...(groups.get(skill.category) ?? []), skill.name]);
+const roleHighlights = (companyId: string, roles: Role[]) => projects.flatMap(project => {
+  const contributions = roles.flatMap(role => {
+    const contribution = project.contributions.find(item => item.roles.find(ref => ref.company === companyId)?.role === role.id);
+    return contribution ? [contribution] : [];
+  });
+  return contributions.length ? [{ project, contributions }] : [];
+});
+const orderedExperience = [...experience].sort((a,b) => b.period.start.localeCompare(a.period.start));
+const projectAreas = [
+  { id: 'backend', name: 'Backend & systems' },
+  { id: 'frontend', name: 'Frontend & full-stack' },
+  { id: 'other', name: 'Other projects' },
+].map(area => {
+  const groups = new Map<string, { name: string; projects: Project[] }>();
+  for (const project of projects.filter(project => (project.portfolioArea ?? 'other') === area.id)) {
+    const primary = projectCompanies(data, project)[0];
+    const id = primary?.id ?? 'independent';
+    if (!groups.has(id)) groups.set(id, { name: primary?.name ?? 'Independent projects', projects: [] });
+    groups.get(id)!.projects.push(project);
+  }
+  return { ...area, groups: [...groups.values()] };
+}).filter(area => area.groups.length > 0);
+---
+<Base title={profile.name + ' | Engineering Portfolio'} description={profile.summary} name={profile.name}
+  hasExperience={experience.length > 0} hasProjects={projects.length > 0} hasEducation={education.length + coursework.length > 0} hasResearch={publications.length + research.length > 0}
+  hasSkills={skills.length > 0} hasResume={hasResume}>
+  <section class="hero">
+    <div>
+      {profile.headline && <p class="eyebrow">{profile.headline}</p>}
+      <h1>{profile.name}</h1>
+      <p class="hero-summary">{profile.summary}</p>
+      <div class="actions">
+        {hasResume && <a class="button primary" href="/resume.pdf">Download résumé ↓</a>}
+        {profile.links.map(link => <a class="button" href={link.url}>{link.label} ↗</a>)}
+      </div>
+    </div>
+    {(profile.location || experience.length > 0) && <aside class="hero-aside">
+      {profile.location && <p>{profile.location}</p>}
+      {experience.length > 0 && <><h3>{orderedExperience[0].roles[0].title}</h3><p>{orderedExperience[0].name}</p></>}
+    </aside>}
+  </section>
+  {experience.length > 0 && <section class="section" id="experience">
+    <div class="section-head"><h2>Experience</h2></div>
+    {orderedExperience.map(company => <article class="company">
+      <div><h3>{company.name}</h3><p class="date">{formatPeriod(company.period)}</p>
+        {company.relationships.map(relation => <p class="date">{relation.type === 'spin-off' ? 'Spin-off from' : 'Acquired by'} {experience.find(c => c.id === relation.company)?.name}</p>)}
+      </div>
+      <div>{groupRoles([...company.roles].sort((a,b)=>b.period.start.localeCompare(a.period.start))).map(group => <div class="role">
+        <h4>{group.title}</h4><p class="date">{group.period}</p>{group.note && <p class="date">{group.note}</p>}{group.roles.map(role => role.summary && <p>{role.summary}</p>)}
+        <ul>{group.roles.flatMap(role => role.responsibilities).map(item => <li>{item.summary}</li>)}{roleHighlights(company.id, group.roles).map(({ project, contributions }) => <li><a class="role-project" href={'/projects/' + project.id + '/'}>{project.name}</a> — {contributions[0].summary}{contributions.length > 1 && <ul>{contributions.slice(1).map(item => <li>{item.summary}</li>)}</ul>}</li>)}</ul>
+      </div>)}</div>
+    </article>)}
+  </section>}
+  {projects.length > 0 && <section class="section" id="projects">
+    <div class="section-head"><h2>Projects</h2></div>
+    {projectAreas.length > 1 && <div class="project-tabs" role="tablist" aria-label="Project areas" data-project-tabs hidden>
+      {projectAreas.map(area => <button type="button" role="tab" id={'tab-' + area.id} aria-controls={'projects-' + area.id}>{area.name}</button>)}
+    </div>}
+    {projectAreas.map(area => <section id={'projects-' + area.id} class="project-area">
+      <h3 class="project-area-title">{area.name}</h3>
+      {area.groups.map(group => <div class="project-group">
+      <h4 class="project-group-title">{group.name}</h4>
+      <div class="project-grid">
+        {group.projects.map(project => <article class="project">
+          <h5>{project.name}</h5>
+          {project.latestContribution && <p class="project-date">Recent work · {formatDate(project.latestContribution.slice(0, 7))}</p>}
+          {projectCompanies(data, project).length > 1 && <p class="project-date">Continued at {projectCompanies(data, project).slice(1).map(company => company.name).join(', ')}</p>}
+          <p>{project.description}</p>
+          {project.screenshots[0] && <a class="project-preview" href={'/projects/' + project.id + '/'} aria-label={'View ' + project.name + ' screenshots'}><img src={screenshotUrl(project.id, project.screenshots[0].file)} alt={project.screenshots[0].alt} loading="lazy" decoding="async" /></a>}
+          <ul>{project.technologies.map(id => <li class="tag">{skillNames.get(id)}</li>)}</ul>
+          <a class="project-link" href={'/projects/' + project.id + '/'}>View project →</a>
+        </article>)}
+      </div>
+      </div>)}
+    </section>)}
+  </section>}
+  {education.length + coursework.length > 0 && <section class="section" id="education">
+    <div class="section-head"><h2>Education</h2></div>
+    {education.length > 0 && <div class="secondary-grid">
+      {[...education].sort((a,b)=>(b.date??'').localeCompare(a.date??'')).map(item => <div class="entry">
+        <h3>{item.credential}</h3><p>{item.institution}{item.date && ' · ' + formatDate(item.date)}</p>{item.details.map(detail => <p>{detail}</p>)}
+      </div>)}
+    </div>}
+    {coursework.length > 0 && <div class="coursework" id="coursework">
+      <h3>Coursework</h3>
+      <div>{coursework.map(group => <div class="entry">
+        <h4>{group.institution}</h4>
+        {group.program && <p>{group.program}</p>}
+        <ul class="coursework-list">{group.courses.map(course => <li>{course.endsWith(' (Honors)') ? <>{course.slice(0, -'(Honors)'.length)}<strong>(Honors)</strong></> : course}</li>)}</ul>
+      </div>)}</div>
+    </div>}
+  </section>}
+  {publications.length + research.length > 0 && <section class="section" id="research">
+    <div class="section-head"><h2>Research & publications</h2></div>
+    {authored.length > 0 && <div class="research-group"><h3>Publications</h3>
+      <ul class="publication-list">{authored.map(item => <li><PublicationCitation publication={item} name={profile.name} /></li>)}</ul>
+    </div>}
+    {researchProjects.length > 0 && <div class="research-group"><h3>Research projects & thesis</h3>
+      <div class="secondary-grid">{researchProjects.map(item => <article class="entry">
+        <h4>{item.title}</h4><p>{item.institution}{item.period && ' · ' + formatPeriod(item.period)}</p>
+        {item.advisor && <p>Advisor: {item.advisor}</p>}
+        <p>{item.description}</p>
+        {item.publications.map(id => { const paper = publications.find(p => p.id === id)!; return paper.url && <p><a href={paper.url}>{paper.credit === 'acknowledged' ? 'Acknowledged in' : 'Published in'} {paper.venue} {paper.date.slice(0, 4)} ↗</a></p>; })}
+      </article>)}</div>
+    </div>}
+    {manuscripts.length > 0 && <div class="research-group"><h3>Manuscripts</h3>
+      <ul class="publication-list">{manuscripts.map(item => <li>{item.authors && item.authors.join(', ') + '. '}“{item.title}.”<p class="credit-note">{item.description}</p></li>)}</ul>
+    </div>}
+    {acknowledged.length > 0 && <div class="research-group"><h3>Acknowledged research contributions</h3>
+      <ul class="publication-list">{acknowledged.map(item => <li><PublicationCitation publication={item} name={profile.name} />{item.creditNote && <p class="credit-note">{item.creditNote}</p>}</li>)}</ul>
+    </div>}
+  </section>}
+  {teaching.length > 0 && <section class="section" id="teaching">
+    <div class="section-head"><h2>Teaching</h2></div>
+    <div class="secondary-grid">{teaching.map(item => <div class="entry"><h3>{item.course}</h3><p>Teaching Assistant · {item.institution}</p><p>{item.terms.join(' · ')}</p></div>)}</div>
+  </section>}
+  {achievements.length > 0 && <section class="section" id="achievements">
+    <div class="section-head"><h2>Honors & achievements</h2></div>
+    <div class="secondary-grid">{achievements.map(item => <div class="entry achievement">
+      <h3>{item.title}</h3>
+      {(item.date || item.detail) && <p class="achievement-meta">{item.date && formatDate(item.date)}{item.date && item.detail && ' · '}{item.detail}</p>}
+      {item.description && <p class="achievement-description">{item.description}</p>}
+      {item.reference && <p><a href={item.reference.url}>{item.reference.label} ↗</a></p>}
+    </div>)}</div>
+  </section>}
+  {skills.length > 0 && <section class="section" id="skills">
+    <div class="section-head"><h2>Technical skills</h2></div>
+    <div class="skills-grid">{[...groups].map(([category, list]) => <div class="skill-group"><h3>{category}</h3><p>{list.join(' · ')}</p></div>)}</div>
+  </section>}
+</Base>
+<script>
+  const tablist = document.querySelector<HTMLElement>('[data-project-tabs]');
+  if (tablist) {
+    const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')!)!);
+    const selectTab = (index: number, focus = false) => {
+      tabs.forEach((tab, i) => {
+        const active = i === index;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        panels[i].hidden = !active;
+      });
+      if (focus) tabs[index].focus();
+    };
+    const selectFromHash = () => {
+      const index = panels.findIndex(panel => '#' + panel.id === location.hash);
+      if (index !== -1 || location.hash === '#projects') selectTab(Math.max(0, index));
+    };
+    panels.forEach((panel, i) => {
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tabs[i].id);
+      panel.querySelector('.project-area-title')?.setAttribute('hidden', '');
+    });
+    const activate = (index: number) => {
+      selectTab(index, true);
+      history.replaceState(null, '', '#' + panels[index].id);
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activate(index));
+      tab.addEventListener('keydown', event => {
+        let next = index;
+        switch (event.key) {
+          case 'ArrowRight': next = (index + 1) % tabs.length; break;
+          case 'ArrowLeft': next = (index + tabs.length - 1) % tabs.length; break;
+          case 'Home': next = 0; break;
+          case 'End': next = tabs.length - 1; break;
+          default: return;
+        }
+        event.preventDefault();
+        activate(next);
+      });
+    });
+    selectTab(0);
+    selectFromHash();
+    tablist.hidden = false;
+    window.addEventListener('hashchange', selectFromHash);
+  }
+</script>

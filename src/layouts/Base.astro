@@ -1,0 +1,35 @@
+---
+import '../styles/global.css';
+import { preview } from '../data/load.ts';
+interface Props { title: string; description: string; name: string; hasExperience?: boolean; hasProjects?: boolean; hasEducation?: boolean; hasResearch?: boolean; hasSkills?: boolean; hasResume?: boolean }
+const {title, description, name, hasExperience, hasProjects, hasEducation, hasResearch, hasSkills, hasResume} = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  {preview() && <meta name="robots" content="noindex,nofollow" />}
+  <title>{title}</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  {preview() && <div class="preview-banner"><div class="shell">Private preview · Awaiting review</div></div>}
+  <header class="site-header">
+    <nav class="shell nav" aria-label="Main navigation">
+      <a class="brand" href="/">{name}</a>
+      <div class="nav-links">
+        {hasExperience && <a href="/#experience">Experience</a>}
+        {hasProjects && <a href="/#projects">Projects</a>}
+        {hasEducation && <a href="/#education">Education</a>}
+        {hasResearch && <a href="/#research">Research</a>}
+        {hasSkills && <a href="/#skills">Skills</a>}
+        {hasResume && <a class="button" href="/resume.pdf">Résumé ↓</a>}
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="shell"><slot /></main>
+  <footer class="shell footer"><span>{name}</span><a href="#main">Back to top ↑</a></footer>
+</body>
+</html>

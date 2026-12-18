@@ -1,0 +1,7 @@
+id: portfolio
+name: Engineering Portfolio
+headline: Career data preview
+summary: A static portfolio and reusable résumé renderer. Reviewed career information will be added before publication.
+review: reviewed
+resumeDownload: false
+links: []
