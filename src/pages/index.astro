@@ -5,6 +5,7 @@ import type { Project, Role } from '../data/schema.ts';
 import PublicationCitation from '../components/PublicationCitation.astro';
 const data = loadCareerData();
 const { profile, experience, education, coursework, publications, research, teaching, achievements, skills } = data;
+const intro = profile.summary.split(/\n\s*\n/);
 const projects = portfolioProjects(data);
 const authored = publications.filter(item => item.credit === 'coauthor');
 const acknowledged = publications.filter(item => item.credit === 'acknowledged');
@@ -37,14 +38,14 @@ const projectAreas = [
   return { ...area, groups: [...groups.values()] };
 }).filter(area => area.groups.length > 0);
 ---
-<Base title={profile.name + ' | Engineering Portfolio'} description={profile.summary} name={profile.name}
+<Base title={profile.name + ' | Engineering Portfolio'} description={intro.join(' ')} name={profile.name}
   hasExperience={experience.length > 0} hasProjects={projects.length > 0} hasEducation={education.length + coursework.length > 0} hasResearch={publications.length + research.length > 0}
   hasSkills={skills.length > 0} hasResume={hasResume}>
   <section class="hero">
     <div>
       {profile.headline && <p class="eyebrow">{profile.headline}</p>}
       <h1>{profile.name}</h1>
-      <p class="hero-summary">{profile.summary}</p>
+      <div class="hero-summary">{intro.map(paragraph => <p>{paragraph}</p>)}</div>
       <div class="actions">
         {hasResume && <a class="button primary" href="/resume.pdf">Download résumé ↓</a>}
         {profile.links.map(link => <a class="button" href={link.url}>{link.label} ↗</a>)}

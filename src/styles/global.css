@@ -24,6 +24,7 @@ h2 { font-size: clamp(27px, 3.5vw, 38px); letter-spacing: -.03em; line-height: 1
 h3 { font-size: 20px; font-weight: 650; line-height: 1.35; letter-spacing: -.025em; margin: 0; }
 p { margin: 0 0 12px; }
 .hero-summary { font-size: 18px; color: var(--muted); max-width: 64ch; }
+.hero-summary p:last-child { margin-bottom: 0; }
 .hero-aside { border-left: 2px solid var(--accent); padding-left: 23px; }
 .hero-aside p { color: var(--muted); font-size: 14px; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }

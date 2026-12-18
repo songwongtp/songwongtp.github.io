@@ -1,11 +1,10 @@
 id: songwong-tasneeyapant
 name: Songwong Tasneeyapant
 headline: Backend engineer and technical lead
-summary: I lead the backend team at Initia Labs and work mostly in Go and
-  TypeScript on blockchain indexing, APIs and transaction processing. Before
-  that, I led the frontend team at Alles Labs. I studied computer science,
-  mathematics and biomedical data science at UW–Madison, where I also worked on
-  machine learning research.
+summary: |-
+  I’m a software engineer based in Thailand, naturally curious about how things work and how to make them better.
+
+  My journey has taken me from competitive programming and machine learning research at UW–Madison to building products at a startup and leading both frontend and backend teams. I currently lead the backend team at Initia Labs, with a growing interest in distributed systems, reliability, and AI.
 location: Thailand
 website: https://songwongtp.github.io/
 resumeDownload: false
