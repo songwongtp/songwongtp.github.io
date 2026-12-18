@@ -4,6 +4,7 @@ import { loadCareerData, formatPeriod, formatDate, projectCompanies, groupRoles,
 import type { Project, Role } from '../data/schema.ts';
 import PublicationCitation from '../components/PublicationCitation.astro';
 import ExternalLink from '../components/ExternalLink.astro';
+import Arrow from '../components/Arrow.astro';
 const data = loadCareerData();
 const { profile, experience, education, coursework, publications, research, teaching, achievements, skills } = data;
 const intro = profile.summary.split(/\n\s*\n/);
@@ -49,7 +50,7 @@ const projectAreas = [
       <h1>{profile.name}</h1>
       <div class="hero-summary">{intro.map(paragraph => <p>{paragraph}</p>)}</div>
       <div class="actions">
-        {hasResume && <a class="button primary" href="/resume.pdf">Download résumé ↓</a>}
+        {hasResume && <a class="button primary" href="/resume.pdf">Download résumé <Arrow direction="down" /></a>}
         {profile.links.map(link => <ExternalLink class="button" url={link.url} label={link.label} />)}
       </div>
     </div>
@@ -75,23 +76,25 @@ const projectAreas = [
     {projectAreas.length > 1 && <div class="project-tabs" role="tablist" aria-label="Project areas" data-project-tabs hidden>
       {projectAreas.map(area => <button type="button" role="tab" id={'tab-' + area.id} aria-controls={'projects-' + area.id}>{area.name}</button>)}
     </div>}
-    {projectAreas.map(area => <section id={'projects-' + area.id} class="project-area">
-      <h3 class="project-area-title">{area.name}</h3>
-      {area.groups.map(group => <div class="project-group">
-      <h4 class="project-group-title">{group.name}</h4>
-      <div class="project-grid">
-        {group.projects.map(project => <article class="project">
-          <h5>{project.name}</h5>
-          {project.latestContribution && <p class="project-date">Recent work · {formatDate(project.latestContribution.slice(0, 7))}</p>}
-          {projectCompanies(data, project).length > 1 && <p class="project-date">Continued at {projectCompanies(data, project).slice(1).map(company => company.name).join(', ')}</p>}
-          <p>{project.description}</p>
-          {project.screenshots[0] && <a class="project-preview" href={'/projects/' + project.id + '/'} aria-label={'View ' + project.name + ' screenshots'}><img src={screenshotUrl(project.id, project.screenshots[0].file)} alt={project.screenshots[0].alt} loading="lazy" decoding="async" /></a>}
-          <ul>{project.technologies.map(id => <li class="tag">{skillNames.get(id)}</li>)}</ul>
-          <a class="project-link" href={'/projects/' + project.id + '/'}>View project →</a>
-        </article>)}
-      </div>
-      </div>)}
-    </section>)}
+    <div class="project-panels">
+      {projectAreas.map(area => <section id={'projects-' + area.id} class="project-area">
+        <h3 class="project-area-title">{area.name}</h3>
+        {area.groups.map(group => <div class="project-group">
+          <h4 class="project-group-title">{group.name}</h4>
+          <div class="project-grid">
+            {group.projects.map(project => <article class="project">
+              <h5>{project.name}</h5>
+              {project.latestContribution && <p class="project-date">Recent work · {formatDate(project.latestContribution.slice(0, 7))}</p>}
+              {projectCompanies(data, project).length > 1 && <p class="project-date">Continued at {projectCompanies(data, project).slice(1).map(company => company.name).join(', ')}</p>}
+              <p>{project.description}</p>
+              {project.screenshots[0] && <a class="project-preview" href={'/projects/' + project.id + '/'} aria-label={'View ' + project.name + ' screenshots'}><img src={screenshotUrl(project.id, project.screenshots[0].file)} alt={project.screenshots[0].alt} loading="lazy" decoding="async" /></a>}
+              <ul>{project.technologies.map(id => <li class="tag">{skillNames.get(id)}</li>)}</ul>
+              <a class="project-link" href={'/projects/' + project.id + '/'}>View project <Arrow direction="right" /></a>
+            </article>)}
+          </div>
+        </div>)}
+      </section>)}
+    </div>
   </section>}
   {education.length + coursework.length > 0 && <section class="section" id="education">
     <div class="section-head"><h2>Education</h2></div>
@@ -121,7 +124,7 @@ const projectAreas = [
         <h4>{item.title}</h4><p>{item.institution}{item.period && ' · ' + formatPeriod(item.period)}</p>
         {item.advisor && <p>Advisor: {item.advisor}</p>}
         <p>{item.description}</p>
-        {item.publications.map(id => { const paper = publications.find(p => p.id === id)!; return paper.url && <p><a href={paper.url}>{paper.credit === 'acknowledged' ? 'Acknowledged in' : 'Published in'} {paper.venue} {paper.date.slice(0, 4)} ↗</a></p>; })}
+        {item.publications.map(id => { const paper = publications.find(p => p.id === id)!; return paper.url && <p><a href={paper.url}>{paper.credit === 'acknowledged' ? 'Acknowledged in' : 'Published in'} {paper.venue} {paper.date.slice(0, 4)} <Arrow direction="up-right" /></a></p>; })}
       </article>)}</div>
     </div>}
     {manuscripts.length > 0 && <div class="research-group"><h3>Manuscripts</h3>
@@ -141,7 +144,7 @@ const projectAreas = [
       <h3>{item.title}</h3>
       {(item.date || item.detail) && <p class="achievement-meta">{item.date && formatDate(item.date)}{item.date && item.detail && ' · '}{item.detail}</p>}
       {item.description && <p class="achievement-description">{item.description}</p>}
-      {item.reference && <p><a href={item.reference.url}>{item.reference.label} ↗</a></p>}
+      {item.reference && <p><a href={item.reference.url}>{item.reference.label} <Arrow direction="up-right" /></a></p>}
     </div>)}</div>
   </section>}
   {skills.length > 0 && <section class="section" id="skills">
@@ -154,14 +157,34 @@ const projectAreas = [
   if (tablist) {
     const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
     const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')!)!);
-    const selectTab = (index: number, focus = false) => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let selectedIndex = -1;
+    let panelAnimation: Animation | undefined;
+    const positionIndicator = () => {
+      const tab = tabs[selectedIndex];
+      tablist.style.setProperty('--tab-offset', `${tab.offsetLeft}px`);
+      tablist.style.setProperty('--tab-width', `${tab.offsetWidth}px`);
+    };
+    const selectTab = (index: number, interactive = false) => {
+      const previousIndex = selectedIndex;
+      if (index !== previousIndex) panelAnimation?.cancel();
       tabs.forEach((tab, i) => {
         const active = i === index;
         tab.setAttribute('aria-selected', String(active));
         tab.tabIndex = active ? 0 : -1;
         panels[i].hidden = !active;
       });
-      if (focus) tabs[index].focus();
+      selectedIndex = index;
+      tablist.toggleAttribute('data-animated', interactive);
+      positionIndicator();
+      if (interactive && previousIndex !== -1 && previousIndex !== index && !reducedMotion.matches) {
+        const offset = index > previousIndex ? 24 : -24;
+        panelAnimation = panels[index].animate([
+          { opacity: 0.4, transform: `translateX(${offset}px)` },
+          { opacity: 1, transform: 'translateX(0)' },
+        ], { duration: 240, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+      }
+      if (interactive) tabs[index].focus();
     };
     const selectFromHash = () => {
       const index = panels.findIndex(panel => '#' + panel.id === location.hash);
@@ -194,6 +217,9 @@ const projectAreas = [
     selectTab(0);
     selectFromHash();
     tablist.hidden = false;
+    positionIndicator();
+    const resizeObserver = new ResizeObserver(positionIndicator);
+    for (const tab of tabs) resizeObserver.observe(tab);
     window.addEventListener('hashchange', selectFromHash);
   }
 </script>

@@ -3,6 +3,7 @@
 html { scroll-behavior: smooth; }
 body { background: var(--canvas); color: var(--ink); font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 16px; line-height: 1.65; margin: 0; }
 a { color: var(--accent); }
+.arrow { display: inline-block; }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 .skip { position: absolute; top: -80px; left: 12px; padding: 10px; background: var(--white); z-index: 20; }
 .skip:focus { top: 10px; }
@@ -38,10 +39,15 @@ p { margin: 0 0 12px; }
 .role ul { list-style: disc; padding-left: 20px; font-size: 15px; margin: 9px 0 0; }
 .role li { margin-bottom: 4px; }
 .role-project { font-weight: 650; color: var(--ink); text-decoration: underline; text-decoration-color: #a9c1b9; text-underline-offset: 3px; }
-.project-tabs { display: flex; gap: 8px; padding: 4px; margin-bottom: 26px; border: 1px solid var(--line); border-radius: 6px; width: fit-content; background: var(--white); }
+.project-tabs { position: relative; display: flex; gap: 8px; padding: 4px; margin-bottom: 26px; border: 1px solid var(--line); border-radius: 6px; width: fit-content; background: var(--white); }
 .project-tabs[hidden], .project-area[hidden], .project-area-title[hidden] { display: none; }
-.project-tabs button { padding: 10px 16px; border: 0; border-radius: 3px; color: var(--muted); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
-.project-tabs button[aria-selected="true"] { background: var(--accent); color: var(--white); }
+.project-tabs::before { content: ''; position: absolute; inset: 4px auto 4px 0; width: var(--tab-width, 0px); transform: translateX(var(--tab-offset, 0px)); background: var(--accent); border-radius: 3px; pointer-events: none; }
+.project-tabs button { position: relative; padding: 10px 16px; border: 0; border-radius: 3px; color: var(--muted); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.project-tabs button[aria-selected="true"] { color: var(--white); }
+.project-panels { overflow-x: clip; overflow-clip-margin: 8px; }
+@media (prefers-reduced-motion: no-preference) {
+  .project-tabs[data-animated]::before { transition: transform 240ms cubic-bezier(.2, .8, .2, 1), width 240ms cubic-bezier(.2, .8, .2, 1); }
+}
 .project-area:not([hidden]) + .project-area:not([hidden]) { margin-top: 35px; }
 .project-area-title { margin-bottom: 24px; }
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -109,6 +115,10 @@ p { margin: 0 0 12px; }
 .project-neighbors strong { color: var(--ink); font-size: 17px; font-weight: 600; }
 .next-project { grid-column: 2; text-align: right; }
 .project:focus-within { border-color: var(--hover-line); box-shadow: 0 4px 16px #1825290d; }
+@keyframes arrow-nudge {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(var(--arrow-x), var(--arrow-y)); }
+}
 @media (hover: hover) and (pointer: fine) {
   a:hover { color: var(--accent-dark); text-decoration-color: currentColor; }
   .brand:hover, .nav-links a:not(.button):hover, .role-project:hover, .project-neighbors a:hover strong { color: var(--accent); }
@@ -117,7 +127,7 @@ p { margin: 0 0 12px; }
   .button.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
   .icon-only:not(.button):hover { background: var(--hover-surface); border-radius: 4px; }
   .project-tabs button:not([aria-selected="true"]):hover { color: var(--accent); background: var(--hover-surface); }
-  .project-tabs button[aria-selected="true"]:hover { background: var(--accent-dark); }
+  .project-tabs:has(button[aria-selected="true"]:hover)::before { background: var(--accent-dark); }
   .project:hover { border-color: var(--hover-line); box-shadow: 0 4px 16px #1825290d; }
   .project-link:hover { border-color: var(--accent); }
   .project-preview:hover img { border-color: var(--hover-line); }
@@ -126,6 +136,7 @@ p { margin: 0 0 12px; }
   .hero-aside:hover h3, .company:hover > div:first-child h3, .role:hover h4, .story-section:hover .story-heading h2 { color: var(--accent); }
   @media (prefers-reduced-motion: no-preference) {
     a, button { transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease; }
+    a:hover .arrow, .project-byline:hover .arrow { animation: arrow-nudge 700ms ease-in-out infinite; }
     .project { transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease; }
     .project:hover { transform: translateY(-2px); }
     .project-preview img { transition: border-color 160ms ease; }

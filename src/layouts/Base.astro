@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { preview } from '../data/load.ts';
+import Arrow from '../components/Arrow.astro';
 interface Props { title: string; description: string; name: string; hasExperience?: boolean; hasProjects?: boolean; hasEducation?: boolean; hasResearch?: boolean; hasSkills?: boolean; hasResume?: boolean }
 const {title, description, name, hasExperience, hasProjects, hasEducation, hasResearch, hasSkills, hasResume} = Astro.props;
 ---
@@ -25,11 +26,11 @@ const {title, description, name, hasExperience, hasProjects, hasEducation, hasRe
         {hasEducation && <a href="/#education">Education</a>}
         {hasResearch && <a href="/#research">Research</a>}
         {hasSkills && <a href="/#skills">Skills</a>}
-        {hasResume && <a class="button" href="/resume.pdf">Résumé ↓</a>}
+        {hasResume && <a class="button" href="/resume.pdf">Résumé <Arrow direction="down" /></a>}
       </div>
     </nav>
   </header>
   <main id="main" class="shell"><slot /></main>
-  <footer class="shell footer"><span>{name}</span><a href="#main">Back to top ↑</a></footer>
+  <footer class="shell footer"><span>{name}</span><a href="#main">Back to top <Arrow direction="up" /></a></footer>
 </body>
 </html>

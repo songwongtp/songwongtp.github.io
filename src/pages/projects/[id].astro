@@ -4,6 +4,7 @@ import { loadCareerData, hasResumeDownload, portfolioProjects, projectCompanies,
 import { renderMarkdownSections } from '../../data/markdown.ts';
 import ProjectFigure from '../../components/ProjectFigure.astro';
 import ExternalLink from '../../components/ExternalLink.astro';
+import Arrow from '../../components/Arrow.astro';
 export function getStaticPaths() {
   const data = loadCareerData();
   return portfolioProjects(data).map(project => ({ params: { id: project.id }, props: { project, data } }));
@@ -23,10 +24,10 @@ const next = projects[projectIndex + 1];
   name={data.profile.name} hasExperience={data.experience.length > 0} hasProjects={true} hasEducation={data.education.length + data.coursework.length > 0} hasResearch={data.publications.length + data.research.length > 0} hasSkills={data.skills.length > 0}
   hasResume={hasResumeDownload(data.profile)}>
   <article class="detail">
-    <a class="back" href={'/#projects-' + (project.portfolioArea ?? 'other')}>← Projects</a>
+    <a class="back" href={'/#projects-' + (project.portfolioArea ?? 'other')}><Arrow direction="left" /> Projects</a>
     <header class="project-heading">
       <h1>{project.name}</h1>
-      {(companies.length > 0 || project.period) && <p class="project-byline">{companies.map(company => company.name).join(' → ')}{companies.length > 0 && project.period && ' · '}{project.period && formatPeriod(project.period)}</p>}
+      {(companies.length > 0 || project.period) && <p class="project-byline">{companies.map((company, i) => <>{i > 0 && <>{' '}<Arrow direction="right" />{' '}</>}{company.name}</>)}{companies.length > 0 && project.period && ' · '}{project.period && formatPeriod(project.period)}</p>}
       <p class="hero-summary">{project.description}</p>
       {project.technologies.length > 0 && <p class="project-tech">{project.technologies.map(id => skills.get(id)).join(' · ')}</p>}
       {project.references.length > 0 && <div class="project-external">{project.references.map(link => <ExternalLink url={link.url} label={link.label} />)}</div>}
@@ -46,8 +47,8 @@ const next = projects[projectIndex + 1];
     </section>}
     {remainingImages.length > 0 && <div class="project-gallery">{remainingImages.map(image => <ProjectFigure project={project.id} image={image} />)}</div>}
     {(previous || next) && <nav class="project-neighbors" aria-label="Project navigation">
-      {previous && <a href={'/projects/' + previous.id + '/'}><span>← Previous project</span><strong>{previous.name}</strong></a>}
-      {next && <a class="next-project" href={'/projects/' + next.id + '/'}><span>Next project →</span><strong>{next.name}</strong></a>}
+      {previous && <a href={'/projects/' + previous.id + '/'}><span><Arrow direction="left" /> Previous project</span><strong>{previous.name}</strong></a>}
+      {next && <a class="next-project" href={'/projects/' + next.id + '/'}><span>Next project <Arrow direction="right" /></span><strong>{next.name}</strong></a>}
     </nav>}
   </article>
 </Base>

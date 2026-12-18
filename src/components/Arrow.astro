@@ -1,0 +1,16 @@
+---
+const directions = {
+  right: ['→', 5, 0],
+  left: ['←', -5, 0],
+  up: ['↑', 0, -5],
+  down: ['↓', 0, 5],
+  'up-right': ['↗', 4, -4],
+} as const;
+
+interface Props {
+  direction: keyof typeof directions;
+}
+
+const [glyph, x, y] = directions[Astro.props.direction];
+---
+<span class="arrow" aria-hidden="true" style={`--arrow-x: ${x}px; --arrow-y: ${y}px`}>{glyph + '\uFE0E'}</span>
