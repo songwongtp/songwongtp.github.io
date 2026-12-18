@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { dateBounds, period, publicationSchema, researchSchema, type CareerData } from '../src/data/schema.ts';
+import { dateBounds, period, publicationSchema, researchSchema, teachingSchema, type CareerData } from '../src/data/schema.ts';
 import { validateCareerData, loadCareerData, root, orderProjectsByCareer, formatPeriod, hasResumeDownload, portfolioProjects, contributions } from '../src/data/load.ts';
 import { resumeSchema, validateResume } from '../src/resume/config.ts';
 import { composeResume } from '../src/resume/compose.ts';
@@ -61,7 +61,8 @@ test('renders coauthored citations and selected research in a résumé', () => {
   const paper = publicationSchema.parse({ id:'paper', title:'Sample paper', authors:['First Author', data.profile.name], venue:'Conference', date:'2022', locator:'pp. 1–5', review:'reviewed' });
   data.publications.push(paper, { ...paper, id:'acknowledged', title:'Acknowledged paper', authors:['First Author'], credit:'acknowledged' });
   data.research.push(researchSchema.parse({ id:'thesis', title:'Sample thesis', institution:'University', kind:'thesis', description:'Research summary.', publications:['paper'], review:'reviewed' }));
-  data.teaching.push({id:'course',institution:'University',course:'Sample course',terms:['Spring 2021'],review:'reviewed'});
+  data.teaching.push(teachingSchema.parse({id:'course',institution:'University',course:'Sample course',terms:['Spring 2021'],review:'reviewed'}),
+    teachingSchema.parse({id:'lab',institution:'University',course:'Sample lab',role:'Lab Assistant',terms:['Fall 2020'],review:'reviewed'}));
   data.achievements.push({id:'award',title:'Sample award',review:'reviewed'});
   validateCareerData(data);
   const config = { ...selection(), research:['thesis'], teaching:true };
@@ -70,6 +71,8 @@ test('renders coauthored citations and selected research in a résumé', () => {
   assert.match(html, /<div>Honors<\/div>/);
   assert.match(html, /F\. Author and <strong>E\. Engineer<\/strong>\. “Sample paper\.” <em>Conference<\/em>, 2022, pp\. 1–5\./);
   assert.match(html, /Sample thesis/);
+  assert.match(html, /<strong>University — Teaching Assistant<\/strong><div class="row"><span>Sample course<\/span>/);
+  assert.match(html, /<strong>University — Lab Assistant<\/strong><div class="row"><span>Sample lab<\/span>/);
   assert.doesNotMatch(html, /Acknowledged paper/);
   assert.ok(html.indexOf('<h2>Publications</h2>') < html.indexOf('<h2>Experience</h2>'));
   const reordered = renderResumeHtml(composeResume(data, { ...config, academicSectionsAfterExperience:true }));

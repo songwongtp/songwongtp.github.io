@@ -98,7 +98,7 @@ export const researchSchema = z.strictObject({
   kind: z.enum(['project', 'thesis', 'manuscript']), description: text, authors: z.array(text).optional(),
   publications: z.array(id).default([]), review,
 });
-export const teachingSchema = z.strictObject({ id, institution: text, course: text, terms: z.array(text).min(1), review });
+export const teachingSchema = z.strictObject({ id, institution: text, course: text, role: text.default('Teaching Assistant'), terms: z.array(text).min(1), review });
 export const skillSchema = z.strictObject({ id, name: text, category: text, review });
 
 export type Profile = z.infer<typeof profileSchema>;

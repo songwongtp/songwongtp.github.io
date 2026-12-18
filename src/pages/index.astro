@@ -132,7 +132,7 @@ const projectAreas = [
   </section>}
   {teaching.length > 0 && <section class="section" id="teaching">
     <div class="section-head"><h2>Teaching</h2></div>
-    <div class="secondary-grid">{teaching.map(item => <div class="entry"><h3>{item.course}</h3><p>Teaching Assistant · {item.institution}</p><p>{item.terms.join(' · ')}</p></div>)}</div>
+    <div class="secondary-grid">{teaching.map(item => <div class="entry"><h3>{item.course}</h3><p>{item.role} · {item.institution}</p><p>{item.terms.join(' · ')}</p></div>)}</div>
   </section>}
   {achievements.length > 0 && <section class="section" id="achievements">
     <div class="section-head"><h2>Honors & achievements</h2></div>

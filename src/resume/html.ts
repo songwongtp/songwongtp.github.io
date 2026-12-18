@@ -35,7 +35,12 @@ export function renderResumeHtml(resume: ResumeView, draft = false) {
   }).join('')}</div>`).join('');
   const publications = resume.publications.map(item => `<p class="item citation">${citationAuthors(item.authors).map(author => e(author.separator) + (author.name === resume.name ? `<strong>${e(author.label)}</strong>` : e(author.label))).join('')}. “${item.url ? `<a href="${e(item.url)}">${e(item.title)}</a>` : e(item.title)}.” <em>${e(item.venue)}</em>, ${e(citationDetails(item))}</p>`).join('');
   const research = resume.research.map(item => `<div class="item">${row(`<strong>${e(item.title)}</strong>`, item.period ? formatPeriod(item.period) : '')}<div>${e(item.description)}</div></div>`).join('');
-  const teaching = [...new Set(resume.teaching.map(item => item.institution))].map(institution => `<div class="education"><strong>${e(institution)} — Teaching Assistant</strong>${resume.teaching.filter(item => item.institution === institution).map(item => row(e(item.course), item.terms.join(', '))).join('')}</div>`).join('');
+  const teachingGroups = new Map<string, typeof resume.teaching>();
+  for (const item of resume.teaching) {
+    const heading = `${item.institution} — ${item.role}`;
+    teachingGroups.set(heading, [...(teachingGroups.get(heading) ?? []), item]);
+  }
+  const teaching = [...teachingGroups].map(([heading, items]) => `<div class="education"><strong>${e(heading)}</strong>${items.map(item => row(e(item.course), item.terms.join(', '))).join('')}</div>`).join('');
   const achievements = resume.achievements.map(item => `<div class="item">${row(`<strong>${e(item.title)}</strong>${item.detail ? ' · ' + e(item.detail) : ''}`, item.date ? formatDate(item.date) : '')}</div>`).join('');
   const experience = resume.experience.map(company => `<article><h3>${row(e(company.name), company.period)}</h3>${company.roles.map(role =>
     `<div class="role"><h4>${row(e(role.title), role.period === company.period ? '' : role.period)}</h4>${role.note ? `<p class="role-note">${e(role.note)}</p>` : ''}${roleList(role)}</div>`).join('')}</article>`).join('');
