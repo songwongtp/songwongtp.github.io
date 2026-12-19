@@ -47,6 +47,19 @@
     spring semesters during my undergraduate studies in computer science and
     mathematics.
   review: reviewed
+- id: informatics-olympiad-finalist
+  title: Finalist, Thailand Olympiad in Informatics Team Selection
+  date: "2013"
+  detail: Final 10 candidates
+  description: Reached the final national selection camp as one of ten candidates
+    competing for four places on Thailand's International Olympiad in Informatics
+    (IOI) team.
+  review: reviewed
+- id: olympiad-scholarship
+  title: Olympiad Scholarship
+  description: Awarded a scholarship through the Olympiad program to pursue studies
+    in the United States.
+  review: reviewed
 - id: informatics-olympiad
   title: Silver Medal, Thailand Olympiad in Informatics
   date: "2009"
