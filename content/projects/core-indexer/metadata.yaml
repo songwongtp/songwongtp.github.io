@@ -2,6 +2,13 @@ id: core-indexer
 portfolioArea: backend
 name: Core Indexer
 latestContribution: 2026-11-18
+feature:
+  order: 2
+  title: Keeping cache memory predictable
+  summary: >-
+    Transaction responses vary in size, so counting entries was a poor way to
+    limit memory use. I capped the cache by bytes and limited concurrent
+    requests.
 description: A Go service that indexes blockchain events in PostgreSQL and
   serves historical data through APIs.
 technologies:

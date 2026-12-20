@@ -20,6 +20,11 @@ roles:
     review: reviewed
     responsibilities:
       - id: team-leadership
-        summary: Led a four-person frontend team, made architecture decisions, assigned
-          tasks, reviewed code and coordinated releases.
+        summary: Led a four-person frontend team, estimated and negotiated delivery
+          timelines, prioritized and delegated tasks, reviewed PRs and coordinated releases.
+        review: reviewed
+      - id: technical-direction
+        summary: Designed Celatone's frontend repository structure, chose technologies
+          based on team experience and long-term maintainability, and personally
+          refactored shared React components and tables.
         review: reviewed

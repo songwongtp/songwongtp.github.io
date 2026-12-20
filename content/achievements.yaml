@@ -50,7 +50,7 @@
 - id: olympiad-scholarship
   title: IPST International Olympiad Scholarships
   date: "2014"
-  description: Awarded a scholarship to pursue studies in the United States.
+  detail: Scholarship for study in the United States
   review: reviewed
 - id: informatics-olympiad-finalist
   title: Finalist, Thailand's IOI National Team Selection

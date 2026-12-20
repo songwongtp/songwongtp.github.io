@@ -105,6 +105,28 @@ test('retains hidden independent projects in career data but excludes them from 
   project.caseStudy = '[Hidden project](/projects/independent/)';
   assert.throws(() => validateCareerData(data), /Invalid internal link/);
 });
+test('validates featured project order and visibility', () => {
+  const data = example();
+  const project = data.projects[0];
+  project.feature = { order: 1, title: 'Selected work', summary: 'Summary' };
+  project.caseStudy = '[Selected projects](/#projects-selected)';
+  validateCareerData(data);
+  data.projects.push({ ...project, id: 'second' });
+  assert.throws(() => validateCareerData(data), /Duplicate featured project order/);
+  data.projects[1].portfolioVisible = false;
+  assert.throws(() => validateCareerData(data), /Hidden project cannot be featured/);
+});
+test('validates links to teaching and research disclosures', () => {
+  const data = example();
+  data.teaching.push(teachingSchema.parse({ id: 'course', institution: 'University', course: 'Sample course', terms: ['Spring 2021'], review: 'reviewed' }));
+  data.projects[0].caseStudy = '[Education](/#education) [Teaching](/#teaching)';
+  validateCareerData(data);
+  data.projects[0].caseStudy += ' [Research](/#research)';
+  assert.throws(() => validateCareerData(data), /Invalid internal link/);
+  data.research.push(researchSchema.parse({ id: 'thesis', title: 'Sample thesis', institution: 'University', kind: 'thesis', description: 'Research summary.', review: 'reviewed' }));
+  data.projects[0].caseStudy += ' [Research projects](/#research-projects)';
+  validateCareerData(data);
+});
 test('assigns a shared contribution to its principal selected role only', () => {
   const data = example();
   data.experience[0].roles.push({ ...data.experience[0].roles[0], id: 'lead', title: 'Lead' });

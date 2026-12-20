@@ -1,6 +1,6 @@
 ## Recovering interrupted transactions
 
-External transactions may finish even when the service that submitted them has restarted or lost its connection. I built Go workers for processing transactions and reconciling their status, including recovery from saved state, retries and tests for failure cases.
+As Backend Lead, I directly own the Deposit repository. External transactions may finish even when the service that submitted them has restarted or lost its connection. I built Go workers for processing transactions and reconciling their status, including recovery from saved state, retries and tests for failure cases.
 
 ## Keeping state consistent
 
@@ -8,6 +8,6 @@ Multiple workers can compete for the same resources, and retrying an operation a
 
 ## Faster integration tests
 
-Repeated database migrations made the integration suite expensive to run. I changed test setup to reuse migrated PostgreSQL templates while preserving isolation between tests and coverage of the migration paths.
+Repeated database migrations made the integration suite expensive to run. I initiated a discussion with the backend team about improving test performance, and we worked together on database setup and CI parallelization.
 
-The revised setup reduced local test runtime. I also split CI tests into separate groups and verified complete test coverage.
+I introduced reusable migrated PostgreSQL templates, preserving test isolation and migration checks while shortening local test runs. I also refined the team's CI partitioning, including splitting the store tests into separate shards.

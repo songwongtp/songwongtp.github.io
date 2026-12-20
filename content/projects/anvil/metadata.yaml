@@ -2,6 +2,12 @@ id: anvil
 portfolioArea: backend
 name: Anvil
 latestContribution: 2026-12-08
+feature:
+  order: 3
+  title: Billing for infrastructure usage
+  summary: >-
+    I integrated usage-based billing with Stripe in Go. I also worked on
+    reconciling usage across each billing period and testing the calculations.
 description: A management platform for deploying and operating Initia's
   application-specific rollups, with Kubernetes-backed infrastructure and
   Stripe-backed billing.

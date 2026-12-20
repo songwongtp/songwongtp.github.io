@@ -56,7 +56,7 @@ export function renderResumeHtml(resume: ResumeView, draft = false) {
 <style>
 @page { size: A4; margin: 14mm 15mm; }
 * { box-sizing: border-box; }
-body { font-family: Arial, Helvetica, sans-serif; font-size: 11pt; color: #171b20; line-height: 1.3; margin: 0; }
+body { font-family: Arial, Helvetica, sans-serif; font-size: 11pt; color: #171b20; line-height: 1.25; margin: 0; }
 header { margin-bottom: 12pt; }
 h1 { font-size: 23pt; font-weight: 700; margin: 0 0 4pt; letter-spacing: -.5pt; }
 .contacts { font-size: 9.5pt; }
@@ -78,7 +78,7 @@ h4 { font-size: 10.5pt; margin: 0 0 2pt; font-weight: 600; break-after: avoid; }
 .role-note { font-size: 9.5pt; color: #3a454c; break-after: avoid; }
 ul { margin: 2pt 0 3pt; padding-left: 15pt; }
 ul ul { margin: 3pt 0 0; padding-left: 13pt; }
-li { margin: 0 0 3pt; padding-left: 1pt; break-inside: avoid; }
+li { margin: 0 0 2.5pt; padding-left: 1pt; break-inside: avoid; }
 p { margin: 0; }
 @media screen { body { max-width: 180mm; margin: 24px auto; padding: 12mm; } }
 </style></head><body><header>${draft ? '<div class="draft">REVIEW DRAFT</div>' : ''}<h1>${e(resume.name)}</h1>

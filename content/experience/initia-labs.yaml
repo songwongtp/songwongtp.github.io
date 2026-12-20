@@ -14,8 +14,16 @@ roles:
     review: reviewed
     responsibilities:
       - id: technical-leadership
-        summary: Lead 3–4 backend engineers, make technical decisions, review code and
-          interview candidates.
+        summary: Lead 3–4 backend engineers, estimate and negotiate backend delivery
+          timelines, prioritize and delegate work, review and discuss specifications,
+          and make technical decisions.
+        review: reviewed
+      - id: engineering-review
+        summary: Review PRs across all backend services, review team-member feedback
+          and interview candidates.
+        review: reviewed
+      - id: service-ownership
+        summary: Directly own Deposit, Router API and Anvil billing.
         review: reviewed
   - id: backend-engineering
     group: backend
@@ -28,6 +36,11 @@ roles:
     responsibilities: []
   - id: frontend-engineering
     title: Frontend Developer
+    summary: Continued leading the former Alles frontend team during the initial
+      post-acquisition period. Set technical direction for Celatone and Initia Multisig,
+      including repository design, technology selection, delivery estimates, task
+      prioritization and delegation, and PR reviews. Built proposal and signing flows,
+      and worked on the airdrop site and smart contract tools in Initia Scan.
     period:
       start: 2024-07
       end: 2025-03

@@ -7,6 +7,7 @@ achievements:
   - icpc-regional
   - mmls-poster-award
   - trewartha-thesis-award
+  - olympiad-scholarship
 publications: true
 research:
   - lightweight-object-detection-thesis
@@ -15,6 +16,7 @@ skills:
   - go
   - typescript
   - sql
+  - python
   - rust
   - webassembly
   - cosmwasm
@@ -35,15 +37,21 @@ experience:
     roles:
       - backend-lead
       - backend-engineering
+      - frontend-engineering
     contributions:
       - transaction-workflows.recovery
       - transaction-workflows.integration-testing
       - core-indexer.event-processing
+      - core-indexer.cache-and-pagination
       - routing-api.route-composition
       - anvil.billing
+      - multisig.proposal-workflows
   - company: alles-labs
+    responsibilities:
+      - frontend-lead.team-leadership
     contributions:
       - celatone-core.backend-foundation
+      - celatone.frontend-leadership
       - celatone.explorer
       - celatone.aggregation-api
   - company: terraform-labs
@@ -55,3 +63,20 @@ experience:
       - bandchain.protocol-compatibility
       - band-relayer.relay-integration
       - owasm.execution-telemetry
+wording:
+  transaction-workflows.recovery: Developed shared Go worker behavior for recovery from interrupted transactions, reconciling uncertain outcomes and preserving retry state.
+  transaction-workflows.integration-testing: Initiated a team effort to improve test performance, introducing migrated PostgreSQL templates and refining CI partitioning while retaining isolation and migration checks.
+  core-indexer.event-processing: Extended and refactored Go event processing, with retries and schema changes for indexed blockchain records.
+  core-indexer.cache-and-pagination: Implemented byte-based cache limits for variable-size responses, bounded concurrent requests and moved pagination into SQL with stable ordering.
+  routing-api.route-composition: Built and evolved the NestJS API integrating external routing providers and constructing multi-step transactions from comparable route costs.
+  anvil.billing: Developed usage-based Stripe billing in Go with PostgreSQL persistence and reconciliation across billing periods for managed rollups.
+  multisig.proposal-workflows: Led the former Alles frontend team at Initia, designed the Multisig repository structure, negotiated timelines, delegated tasks and built proposal and signing flows.
+  celatone-core.backend-foundation: Established a shared NestJS backend, defined its Prisma database schema and implemented migration tooling.
+  celatone.explorer: Built reusable React components and network-specific theming. Celatone served five paying networks and reached 126k combined monthly active users in January 2024.
+  celatone.frontend-leadership: Designed the frontend repository structure, chose technologies based on team experience and maintainability, personally refactored shared React components and tables, and delegated work across Alles Labs and Initia.
+  celatone.aggregation-api: Built API abstractions combining indexed and live node data with network-specific queries and pagination.
+  nebula.contract-compatibility: Extended financial contract query behavior and aligned reported rewards with withdrawal amounts through regression tests in Rust/CosmWasm.
+  vertical.protocol-development: Contributed to development of a digital-asset lending and borrowing protocol.
+  bandchain.protocol-compatibility: Implemented Go cross-chain protocol validation, EVM-compatible oracle proofs and RPC client changes, with regression tests.
+  band-relayer.relay-integration: Adapted the IBC relayer for BandChain event data and maintained cross-chain integration scripts.
+  owasm.execution-telemetry: Instrumented oracle-script execution and exposed separate preparation and execution timings across Go and Rust runtime interfaces.

@@ -2,7 +2,7 @@
 
 Multisig accounts allow a group of people to approve transactions together. Initia Multisig initially supported nine rollups, with workflows for creating accounts, configuring signers and approving proposals.
 
-I worked on the React frontend and its backend integration, implementing proposal creation and signing flows.
+I led the React frontend's technical direction at Initia during the initial post-acquisition period, when I continued leading the former Alles frontend team. I designed the repository structure and selected technologies with team experience and maintainability in mind, estimated and negotiated delivery timelines, prioritized and delegated tasks, and reviewed PRs. I implemented proposal creation and signing flows with backend integration myself and later delegated ongoing frontend work to other engineers.
 
 ## Extending proposal history
 

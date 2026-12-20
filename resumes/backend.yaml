@@ -7,6 +7,7 @@ achievements:
   - icpc-regional
   - mmls-poster-award
   - trewartha-thesis-award
+  - olympiad-scholarship
 publications: true
 research:
   - lightweight-object-detection-thesis
@@ -15,6 +16,7 @@ skills:
   - go
   - typescript
   - sql
+  - python
   - rust
   - webassembly
   - cosmwasm
@@ -45,15 +47,19 @@ experience:
       - routing-api.route-composition
       - anvil.billing
       - data-refresh.refresh-pipeline
-      - rollytics.health-aware-rotation
       - celatone-core.wasm-verification
     responsibilities:
       - backend-lead.technical-leadership
+      - backend-lead.engineering-review
+      - backend-lead.service-ownership
   - company: alles-labs
+    responsibilities:
+      - frontend-lead.team-leadership
     contributions:
       - celatone-core.backend-foundation
       - celatone.aggregation-api
       - celatone.explorer
+      - celatone.frontend-leadership
   - company: terraform-labs
     contributions:
       - nebula.contract-compatibility
@@ -63,3 +69,22 @@ experience:
       - bandchain.protocol-compatibility
       - band-relayer.relay-integration
       - owasm.execution-telemetry
+wording:
+  transaction-workflows.recovery: Built Go workers to reconcile transaction outcomes after interrupted connections, resume from saved state and handle retries.
+  transaction-workflows.resource-accounting: Kept resource accounting consistent across concurrent workers and retries using PostgreSQL transactions, schema migrations and persisted retry decisions.
+  transaction-workflows.integration-testing: Initiated team test optimization, introducing migrated PostgreSQL templates to shorten local tests and refining CI partitions while preserving isolation and migration checks.
+  core-indexer.event-processing: Built Go event processors with retries and schema updates for blockchain records.
+  core-indexer.cache-and-pagination: Limited cache memory by bytes for variable-size responses, capped concurrent upstream requests and implemented stable SQL pagination.
+  routing-api.route-composition: Integrated routing providers in NestJS to compare costs and compose transactions.
+  anvil.billing: Implemented usage-based billing in Go for Kubernetes-managed rollups, with PostgreSQL persistence, Stripe integration and billing-period reconciliation.
+  data-refresh.refresh-pipeline: Batched external reads, bounded refresh concurrency and retained the last valid snapshot on failure, with transactional database writes.
+  celatone-core.wasm-verification: Built Wasm contract verification submission, lookup and execution APIs.
+  celatone-core.backend-foundation: Established the NestJS backend with a Prisma database schema and migration tooling.
+  celatone.aggregation-api: Combined indexed records and live node responses in NestJS APIs, with pagination and network-specific queries.
+  celatone.explorer: Developed shared React components and smart contract tools for Celatone, which served five paying networks.
+  celatone.frontend-leadership: Designed the frontend repository structure, chose maintainable technologies and refactored shared React components and tables.
+  nebula.contract-compatibility: Extended Rust/CosmWasm contract queries for rebalancing penalties and aligned reported rewards with withdrawal amounts using regression tests.
+  vertical.protocol-development: Contributed to development of a digital-asset lending and borrowing protocol.
+  bandchain.protocol-compatibility: Implemented and tested Go components for cross-chain packet and message validation, EVM-compatible oracle proofs and the RPC client.
+  band-relayer.relay-integration: Adapted the IBC relayer to derive packet sequences from blockchain events and updated cross-chain integration scripts.
+  owasm.execution-telemetry: Measured script preparation and execution separately and exposed timing through Go and Rust runtime interfaces.

@@ -2,6 +2,13 @@ id: celatone
 portfolioArea: frontend
 name: Celatone / Initia Scan
 latestContribution: 2025-06-27
+feature:
+  order: 4
+  title: One explorer across networks
+  summary: >-
+    I led a four-person frontend team, designed the repository structure and
+    built shared React components we could adapt to each network. By June 2024,
+    Celatone served five paying chains.
 description: A blockchain explorer for multiple networks, with tools for
   developers to work with smart contracts.
 technologies:
@@ -46,6 +53,27 @@ contributions:
     tags:
       - backend
       - api
+    references: []
+    review: reviewed
+  - id: frontend-leadership
+    summary: Designed the Celatone frontend repository structure, personally refactored
+      shared React components and tables, and planned and delegated frontend work across
+      Alles Labs and Initia until transitioning to backend engineering.
+    details:
+      - Estimated and negotiated delivery timelines, prioritized work and reviewed PRs.
+      - Chose technologies based on team experience and long-term maintainability.
+    roles:
+      - *a2
+      - company: initia-labs
+        role: frontend-engineering
+    technologies:
+      - typescript
+      - react
+      - nextjs
+    tags:
+      - frontend
+      - architecture
+      - leadership
     references: []
     review: reviewed
   - id: contract-tooling

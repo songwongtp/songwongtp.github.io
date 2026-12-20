@@ -1,6 +1,6 @@
 ## Connecting routing providers
 
-Router API was one of the first services I worked on after moving into backend engineering. Its job is to bring together routes from external providers so applications can compare costs and construct transactions across blockchain networks.
+Router API was one of the first services I worked on after moving into backend engineering, and I now directly own it as Backend Lead. Its job is to bring together routes from external providers so applications can compare costs and construct transactions across blockchain networks.
 
 I built and maintained the NestJS service in TypeScript, integrated routing providers and worked on turning provider responses into multi-step transactions.
 

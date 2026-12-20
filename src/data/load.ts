@@ -140,9 +140,14 @@ export function validateCareerData(data: CareerData, allowUnreviewed = false) {
     }
   }
   const visibleProjects = portfolioProjects(data);
+  const features = data.projects.filter(project => project.feature);
+  if (features.some(project => project.portfolioVisible === false)) throw new Error('Hidden project cannot be featured');
+  if (new Set(features.map(project => project.feature!.order)).size !== features.length) throw new Error('Duplicate featured project order');
   const homeAnchors = new Set(['main', ...(data.experience.length ? ['experience'] : []), ...(visibleProjects.length ? ['projects'] : []),
+    ...data.experience.map(company => 'experience-' + company.id), ...(features.length ? ['projects-selected'] : []),
     ...visibleProjects.map(project => 'projects-' + (project.portfolioArea ?? 'other')),
-    ...(data.education.length + data.coursework.length ? ['education'] : []), ...(data.coursework.length ? ['coursework'] : []), ...(data.publications.length + data.research.length ? ['research'] : []),
+    ...(data.education.length + data.coursework.length + data.teaching.length ? ['education'] : []), ...(data.coursework.length ? ['coursework'] : []), ...(data.publications.length + data.research.length ? ['research'] : []),
+    ...(data.research.some(item => item.kind !== 'manuscript') ? ['research-projects'] : []),
     ...(data.achievements.length ? ['achievements'] : []), ...(data.teaching.length ? ['teaching'] : []), ...(data.skills.length ? ['skills'] : [])]);
   const projectAnchors = new Map(visibleProjects.map(project => [project.id, new Set(['main', ...(project.caseStudy ? ['case-study', ...markdownTargets(project.caseStudy).anchors] : [])])]));
   for (const project of data.projects) {

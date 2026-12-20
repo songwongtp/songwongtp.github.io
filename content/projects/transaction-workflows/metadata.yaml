@@ -2,6 +2,13 @@ id: transaction-workflows
 portfolioArea: backend
 name: Deposit
 latestContribution: 2026-11-27
+feature:
+  order: 1
+  title: Recovering interrupted transactions
+  summary: >-
+    A transaction can go through even if the connection drops. I built Go
+    workers to resume interrupted work, check transaction status, and
+    handle retries.
 description: A backend service for processing blockchain transactions, tracking
   their status and recovering interrupted work.
 technologies:
@@ -38,8 +45,9 @@ contributions:
     references: []
     review: reviewed
   - id: integration-testing
-    summary: Redesigned PostgreSQL integration-test setup to reduce test runtime and
-      split CI tests while retaining isolation and migration coverage.
+    summary: Initiated a team effort to improve test performance, introducing migrated
+      PostgreSQL templates and refining CI partitioning while preserving isolation and
+      migration checks.
     roles: *a1
     technologies:
       - go
