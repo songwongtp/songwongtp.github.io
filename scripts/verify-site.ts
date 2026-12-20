@@ -44,6 +44,56 @@ try {
         anchors: [...document.querySelectorAll('[id]')].map(element => element.id),
       }));
       if (!result.heading || result.overflow) throw new Error('Invalid page layout at ' + url + ' (' + viewport.width + 'px)');
+      if (url === origin + '/') {
+        const tabs = page.getByRole('tab');
+        const count = await tabs.count();
+        const panelIds = await tabs.evaluateAll(items => items.map(tab => tab.getAttribute('aria-controls')!));
+        for (let i = 0; i < count; i++) {
+          const tab = tabs.nth(i);
+          const panel = page.locator('#' + await tab.getAttribute('aria-controls'));
+          if (await tab.getAttribute('aria-selected') !== 'true' || !await panel.isVisible()) {
+            throw new Error('Project tab did not activate at ' + viewport.width + 'px');
+          }
+          if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) {
+            throw new Error('Project panel overflows at ' + viewport.width + 'px');
+          }
+          await tab.press('ArrowRight');
+        }
+        if (count && await tabs.first().getAttribute('aria-selected') !== 'true') {
+          throw new Error('Project tab keyboard navigation did not wrap');
+        }
+        if (count > 1) {
+          // Navigate by hash, switch tabs, then restore the prior selection with Back.
+          await page.goto(origin + '/#' + panelIds[0]);
+          await tabs.nth(1).click();
+          await page.goBack();
+          await tabs.first().and(page.locator('[aria-selected="true"]')).waitFor();
+          for (let i = 0; i < count; i++) {
+            await page.goto(origin + '/#' + panelIds[i]);
+            await tabs.nth(i).and(page.locator('[aria-selected="true"]')).waitFor();
+            if (!await page.locator('#' + panelIds[i]).isVisible()) throw new Error('Direct project tab link is hidden');
+          }
+          await page.goto(origin + '/#' + panelIds[0]);
+          await page.locator('#' + panelIds[0]).getByRole('link').first().click();
+          await page.goBack();
+          await tabs.first().and(page.locator('[aria-selected="true"]')).waitFor();
+        }
+        for (const id of ['coursework', 'teaching']) {
+          const details = page.locator('details#' + id);
+          if (await details.count()) {
+            await page.goto(origin + '/#' + id);
+            await page.locator('details#' + id + '[open]').waitFor();
+          }
+        }
+        await page.goto(origin + '/');
+        for (const details of await page.locator('main details').all()) {
+          if (await details.getAttribute('open') === null) await details.locator('summary').click();
+          if (await details.getAttribute('open') === null) throw new Error('Career details did not open');
+        }
+        if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) {
+          throw new Error('Expanded career details overflow at ' + viewport.width + 'px');
+        }
+      }
       for (const link of result.links) links.add(link);
       anchors.set(await localPath(new URL(url)), new Set(result.anchors));
     }

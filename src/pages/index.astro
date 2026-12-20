@@ -1,4 +1,5 @@
 ---
+import AchievementList from '../components/AchievementList.astro';
 import Base from '../layouts/Base.astro';
 import { loadCareerData, formatPeriod, formatDate, projectCompanies, groupRoles, screenshotUrl, hasResumeDownload, portfolioProjects } from '../data/load.ts';
 import type { Project, Role } from '../data/schema.ts';
@@ -14,35 +15,48 @@ const authored = publications.filter(item => item.credit === 'coauthor');
 const acknowledged = publications.filter(item => item.credit === 'acknowledged');
 const researchProjects = research.filter(item => item.kind !== 'manuscript');
 const manuscripts = research.filter(item => item.kind === 'manuscript');
+const hasBothResearchTypes = manuscripts.length > 0 && acknowledged.length > 0;
 const hasResume = hasResumeDownload(profile);
 const skillNames = new Map(skills.map(skill => [skill.id, skill.name]));
 const groups = new Map<string, string[]>();
 for (const skill of skills) groups.set(skill.category, [...(groups.get(skill.category) ?? []), skill.name]);
 const roleHighlights = (companyId: string, roles: Role[]) => projects.flatMap(project => {
-  const contributions = roles.flatMap(role => {
-    const contribution = project.contributions.find(item => item.roles.find(ref => ref.company === companyId)?.role === role.id);
-    return contribution ? [contribution] : [];
-  });
+  const contributions = project.contributions.filter(item => roles.some(role =>
+    item.roles.find(ref => ref.company === companyId)?.role === role.id));
   return contributions.length ? [{ project, contributions }] : [];
 });
 const orderedExperience = [...experience].sort((a,b) => b.period.start.localeCompare(a.period.start));
-const projectAreas = [
-  { id: 'backend', name: 'Backend & systems' },
-  { id: 'frontend', name: 'Frontend & full-stack' },
-  { id: 'other', name: 'Other projects' },
-].map(area => {
+const featured = projects.filter(project => project.feature)
+  .sort((a, b) => a.feature!.order - b.feature!.order);
+const otherHonors = achievements.filter(item => !item.id.startsWith('icpc-'));
+const finals = achievements.find(item => item.id === 'icpc-world-finalist');
+const cvprYears = authored.filter(item => item.venue === 'CVPR').map(item => item.date.slice(0, 4)).sort();
+const alles = experience.find(company => company.id === 'alles-labs');
+const acquisition = alles?.relationships.find(relation => relation.type === 'acquired-by');
+const acquirer = experience.find(company => company.id === acquisition?.company);
+function groupProjectsByCompany(items: Project[]) {
   const groups = new Map<string, { name: string; projects: Project[] }>();
-  for (const project of projects.filter(project => (project.portfolioArea ?? 'other') === area.id)) {
+  for (const project of items) {
     const primary = projectCompanies(data, project)[0];
     const id = primary?.id ?? 'independent';
     if (!groups.has(id)) groups.set(id, { name: primary?.name ?? 'Independent projects', projects: [] });
     groups.get(id)!.projects.push(project);
   }
-  return { ...area, groups: [...groups.values()] };
-}).filter(area => area.groups.length > 0);
+  return [...groups.values()];
+}
+const featuredGroups = groupProjectsByCompany(featured);
+const projectAreas = [
+  { id: 'backend', name: 'Backend & systems' },
+  { id: 'frontend', name: 'Frontend & full-stack' },
+  { id: 'other', name: 'Other' },
+].map(area => ({
+  ...area,
+  groups: groupProjectsByCompany(projects.filter(project => (project.portfolioArea ?? 'other') === area.id)),
+})).filter(area => area.groups.length > 0);
+const tabs = featured.length ? [{ id: 'selected', name: 'Selected' }, ...projectAreas] : projectAreas;
 ---
 <Base title={profile.name + ' | Engineering Portfolio'} description={intro.join(' ')} name={profile.name}
-  hasExperience={experience.length > 0} hasProjects={projects.length > 0} hasEducation={education.length + coursework.length > 0} hasResearch={publications.length + research.length > 0}
+  hasExperience={experience.length > 0} hasProjects={projects.length > 0} hasEducation={education.length + coursework.length + teaching.length > 0} hasResearch={publications.length + research.length > 0}
   hasSkills={skills.length > 0} hasResume={hasResume}>
   <section class="hero">
     <div>
@@ -52,31 +66,47 @@ const projectAreas = [
         {profile.links.map(link => <ExternalLink url={link.url} label={link.label} />)}
       </div>}
       <div class="hero-summary">{intro.map(paragraph => <p>{paragraph}</p>)}</div>
-      {hasResume && <div class="actions"><a class="button primary" href="/resume.pdf">Download résumé <Arrow direction="down" /></a></div>}
+      {(projects.length > 0 || hasResume) && <div class="actions">
+        {projects.length > 0 && <a class="button primary" href="#projects">View projects <Arrow direction="down" /></a>}
+        {hasResume && <a class="button" href="/resume.pdf">Download résumé <Arrow direction="down" /></a>}
+      </div>}
     </div>
-    {(profile.location || experience.length > 0) && <aside class="hero-aside">
-      {profile.location && <p>{profile.location}</p>}
-      {experience.length > 0 && <><h3>{orderedExperience[0].roles[0].title}</h3><p>{orderedExperience[0].name}</p></>}
+    {(finals || cvprYears.length > 0 || alles) && <aside class="hero-aside" aria-label="Highlights">
+      {alles && <a href="#experience-alles-labs">
+        <strong>Founding member, {alles.name}</strong>
+        {acquirer && <span>Acquired by {acquirer.name}</span>}
+      </a>}
+      {cvprYears.length > 0 && <a href="#research">
+        <strong>CVPR co-author</strong>
+        <span>{cvprYears.length} {cvprYears.length === 1 ? 'paper' : 'papers'} · {cvprYears.join(' · ')}</span>
+      </a>}
+      {finals && <a href="#achievements">
+        <strong>Two-time {finals.title}</strong>
+        <span>{finals.detail}</span>
+      </a>}
     </aside>}
   </section>
-  {experience.length > 0 && <section class="section" id="experience">
-    <div class="section-head"><h2>Experience</h2></div>
-    {orderedExperience.map(company => <article class="company">
-      <div><h3>{company.name}</h3><p class="date">{formatPeriod(company.period)}</p>
-        {company.relationships.map(relation => <p class="date">{relation.type === 'spin-off' ? 'Spin-off from' : 'Acquired by'} {experience.find(c => c.id === relation.company)?.name}</p>)}
-      </div>
-      <div>{groupRoles([...company.roles].sort((a,b)=>b.period.start.localeCompare(a.period.start))).map(group => <div class="role">
-        <h4>{group.title}</h4><p class="date">{group.period}</p>{group.note && <p class="date">{group.note}</p>}{group.roles.map(role => role.summary && <p>{role.summary}</p>)}
-        <ul>{group.roles.flatMap(role => role.responsibilities).map(item => <li>{item.summary}</li>)}{roleHighlights(company.id, group.roles).map(({ project, contributions }) => <li><a class="role-project" href={'/projects/' + project.id + '/'}>{project.name}</a> — {contributions[0].summary}{contributions.length > 1 && <ul>{contributions.slice(1).map(item => <li>{item.summary}</li>)}</ul>}</li>)}</ul>
-      </div>)}</div>
-    </article>)}
-  </section>}
   {projects.length > 0 && <section class="section" id="projects">
     <div class="section-head"><h2>Projects</h2></div>
-    {projectAreas.length > 1 && <div class="project-tabs" role="tablist" aria-label="Project areas" data-project-tabs hidden>
-      {projectAreas.map(area => <button type="button" role="tab" id={'tab-' + area.id} aria-controls={'projects-' + area.id}>{area.name}</button>)}
+    {tabs.length > 1 && <div class="project-tabs" role="tablist" aria-label="Project areas" data-project-tabs hidden>
+      {tabs.map(area => <button type="button" role="tab" id={'tab-' + area.id} aria-controls={'projects-' + area.id}>{area.name}</button>)}
     </div>}
     <div class="project-panels">
+      {featured.length > 0 && <section id="projects-selected" class="project-area">
+        <h3 class="project-area-title">Selected projects</h3>
+        {featuredGroups.map(group => <div class="project-group">
+          <h4 class="project-group-title">{group.name}</h4>
+          <div class="project-grid">
+            {group.projects.map(project => <article class="project feature">
+              <a href={'/projects/' + project.id + '/'}>
+                <span>{project.name} <Arrow direction="right" /></span>
+                <h5>{project.feature!.title}</h5>
+                <p>{project.feature!.summary}</p>
+              </a>
+            </article>)}
+          </div>
+        </div>)}
+      </section>}
       {projectAreas.map(area => <section id={'projects-' + area.id} class="project-area">
         <h3 class="project-area-title">{area.name}</h3>
         {area.groups.map(group => <div class="project-group">
@@ -96,15 +126,40 @@ const projectAreas = [
       </section>)}
     </div>
   </section>}
-  {education.length + coursework.length > 0 && <section class="section" id="education">
+  {experience.length > 0 && <section class="section" id="experience">
+    <div class="section-head"><h2>Experience</h2></div>
+    {orderedExperience.map(company => <article class="company" id={'experience-' + company.id}>
+      <div><h3>{company.name}</h3><p class="date">{formatPeriod(company.period)}</p>
+        {company.relationships.map(relation => <p class="date">{relation.type === 'spin-off' ? 'Spin-off from' : 'Acquired by'} {experience.find(c => c.id === relation.company)?.name}</p>)}
+      </div>
+      <div>{groupRoles([...company.roles].sort((a,b)=>b.period.start.localeCompare(a.period.start))).map(group => {
+        const highlights = roleHighlights(company.id, group.roles);
+        const responsibilities = group.roles.flatMap(role => role.responsibilities);
+        return <div class="role">
+          <h4>{group.title}</h4>
+          {(company.roles.length > 1 || group.period !== formatPeriod(company.period)) && <p class="date">{group.period} {group.note}</p>}
+          {group.roles.map(role => role.summary && <p>{role.summary}</p>)}
+          {responsibilities.map(item => <p>{item.summary}</p>)}
+          {highlights.length > 0 && <details class="role-details">
+            <summary>Project contributions ({highlights.length})</summary>
+            <ul>{highlights.map(({ project, contributions }) => <li>
+              <a class="role-project" href={'/projects/' + project.id + '/'}>{project.name}</a> — {contributions[0].summary}
+              {contributions.length > 1 && <ul>{contributions.slice(1).map(item => <li>{item.summary}</li>)}</ul>}
+            </li>)}</ul>
+          </details>}
+        </div>;
+      })}</div>
+    </article>)}
+  </section>}
+  {education.length + coursework.length + teaching.length > 0 && <section class="section" id="education">
     <div class="section-head"><h2>Education</h2></div>
     {education.length > 0 && <div class="secondary-grid">
       {[...education].sort((a,b)=>(b.date??'').localeCompare(a.date??'')).map(item => <div class="entry">
         <h3>{item.credential}</h3><p>{item.institution}{item.date && ' · ' + formatDate(item.date)}</p>{item.details.map(detail => <p>{detail}</p>)}
       </div>)}
     </div>}
-    {coursework.length > 0 && <div class="coursework" id="coursework">
-      <h3>Coursework</h3>
+    {coursework.length > 0 && <details class="coursework" id="coursework">
+      <summary>Coursework</summary>
       <div>{courseworkInstitutions.map(institution => <div class="entry">
         <h4>{institution}</h4>
         {coursework.filter(group => group.institution === institution).map(group => <div class="coursework-group">
@@ -112,40 +167,42 @@ const projectAreas = [
           <ul class="coursework-list">{group.courses.map(course => <li>{course.endsWith(' (Honors)') ? <>{course.slice(0, -'(Honors)'.length)}<strong>(Honors)</strong></> : course}</li>)}</ul>
         </div>)}
       </div>)}</div>
-    </div>}
+    </details>}
+    {teaching.length > 0 && <details class="more" id="teaching">
+      <summary>Teaching</summary>
+      <div class="secondary-grid">{teaching.map(item => <div class="entry"><h3>{item.course}</h3><p>{item.role} · {item.institution}</p><p>{item.terms.join(' · ')}</p></div>)}</div>
+    </details>}
   </section>}
   {publications.length + research.length > 0 && <section class="section" id="research">
     <div class="section-head"><h2>Research & publications</h2></div>
     {authored.length > 0 && <div class="research-group"><h3>Publications</h3>
       <ul class="publication-list">{authored.map(item => <li><PublicationCitation publication={item} name={profile.name} /></li>)}</ul>
     </div>}
-    {researchProjects.length > 0 && <div class="research-group"><h3>Research projects & thesis</h3>
+    {(manuscripts.length > 0 || acknowledged.length > 0) && <details class="more">
+      <summary>{hasBothResearchTypes ? 'Manuscripts and acknowledgments' : manuscripts.length ? 'Manuscripts' : 'Acknowledged research contributions'}</summary>
+      {manuscripts.length > 0 && <div class="research-group">{hasBothResearchTypes && <h3>Manuscripts</h3>}
+        <ul class="publication-list">{manuscripts.map(item => <li>{item.authors && item.authors.join(', ') + '. '}“{item.title}.”<p class="credit-note">{item.description}</p></li>)}</ul>
+      </div>}
+      {acknowledged.length > 0 && <div class="research-group">{hasBothResearchTypes && <h3>Acknowledged research contributions</h3>}
+        <ul class="publication-list">{acknowledged.map(item => <li><PublicationCitation publication={item} name={profile.name} />{item.creditNote && <p class="credit-note">{item.creditNote}</p>}</li>)}</ul>
+      </div>}
+    </details>}
+    {researchProjects.length > 0 && <details class="more" id="research-projects"><summary>Research projects & thesis</summary>
       <div class="secondary-grid">{researchProjects.map(item => <article class="entry">
         <h4>{item.title}</h4><p>{item.institution}{item.period && ' · ' + formatPeriod(item.period)}</p>
         {item.advisor && <p>Advisor: {item.advisor}</p>}
         <p>{item.description}</p>
         {item.publications.map(id => { const paper = publications.find(p => p.id === id)!; return paper.url && <p><a href={paper.url}>{paper.credit === 'acknowledged' ? 'Acknowledged in' : 'Published in'} {paper.venue} {paper.date.slice(0, 4)} <Arrow direction="up-right" /></a></p>; })}
       </article>)}</div>
-    </div>}
-    {manuscripts.length > 0 && <div class="research-group"><h3>Manuscripts</h3>
-      <ul class="publication-list">{manuscripts.map(item => <li>{item.authors && item.authors.join(', ') + '. '}“{item.title}.”<p class="credit-note">{item.description}</p></li>)}</ul>
-    </div>}
-    {acknowledged.length > 0 && <div class="research-group"><h3>Acknowledged research contributions</h3>
-      <ul class="publication-list">{acknowledged.map(item => <li><PublicationCitation publication={item} name={profile.name} />{item.creditNote && <p class="credit-note">{item.creditNote}</p>}</li>)}</ul>
-    </div>}
-  </section>}
-  {teaching.length > 0 && <section class="section" id="teaching">
-    <div class="section-head"><h2>Teaching</h2></div>
-    <div class="secondary-grid">{teaching.map(item => <div class="entry"><h3>{item.course}</h3><p>{item.role} · {item.institution}</p><p>{item.terms.join(' · ')}</p></div>)}</div>
+    </details>}
   </section>}
   {achievements.length > 0 && <section class="section" id="achievements">
     <div class="section-head"><h2>Honors & achievements</h2></div>
-    <div class="secondary-grid">{achievements.map(item => <div class="entry achievement">
-      <h3>{item.title}</h3>
-      {(item.date || item.detail) && <p class="achievement-meta">{item.date && formatDate(item.date)}{item.date && item.detail && ' · '}{item.detail}</p>}
-      {item.description && <p class="achievement-description">{item.description}</p>}
-      {item.reference && <p><a href={item.reference.url}>{item.reference.label} <Arrow direction="up-right" /></a></p>}
-    </div>)}</div>
+    <AchievementList items={achievements.filter(item => item.id.startsWith('icpc-'))} />
+    {otherHonors.length > 0 && <details class="more">
+      <summary>More honors and awards</summary>
+      <AchievementList items={otherHonors} />
+    </details>}
   </section>}
   {skills.length > 0 && <section class="section" id="skills">
     <div class="section-head"><h2>Technical skills</h2></div>
@@ -153,6 +210,49 @@ const projectAreas = [
   </section>}
 </Base>
 <script>
+  const openSection = () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target instanceof HTMLDetailsElement) target.open = true;
+  };
+  openSection();
+  window.addEventListener('hashchange', openSection);
+
+  if (!CSS.supports('interpolate-size: allow-keywords') || !CSS.supports('selector(details::details-content)')) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    for (const details of document.querySelectorAll<HTMLDetailsElement>('main details')) {
+      let animation: Animation | undefined;
+      let expanded = details.open;
+      details.querySelector('summary')?.addEventListener('click', event => {
+        if (reducedMotion.matches && !animation) return;
+        event.preventDefault();
+        const start = details.getBoundingClientRect().height;
+        expanded = animation ? !expanded : !details.open;
+        animation?.cancel();
+        details.open = expanded;
+        const end = details.getBoundingClientRect().height;
+        if (reducedMotion.matches) {
+          details.style.removeProperty('overflow-y');
+          details.removeAttribute('data-closing');
+          animation = undefined;
+          return;
+        }
+        // Keep the contents visible while the closing animation runs.
+        details.toggleAttribute('data-closing', !expanded);
+        details.open = true;
+        details.style.overflowY = 'clip';
+        animation = details.animate([{ height: `${start}px` }, { height: `${end}px` }], {
+          duration: 260, easing: 'ease-in-out',
+        });
+        animation.onfinish = () => {
+          details.open = expanded;
+          details.style.removeProperty('overflow-y');
+          details.removeAttribute('data-closing');
+          animation = undefined;
+        };
+      });
+    }
+  }
+
   const tablist = document.querySelector<HTMLElement>('[data-project-tabs]');
   if (tablist) {
     const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
@@ -188,7 +288,7 @@ const projectAreas = [
     };
     const selectFromHash = () => {
       const index = panels.findIndex(panel => '#' + panel.id === location.hash);
-      if (index !== -1 || location.hash === '#projects') selectTab(Math.max(0, index));
+      if (index !== -1 || !location.hash || location.hash === '#projects') selectTab(Math.max(0, index));
     };
     panels.forEach((panel, i) => {
       panel.setAttribute('role', 'tabpanel');
@@ -197,7 +297,8 @@ const projectAreas = [
     });
     const activate = (index: number) => {
       selectTab(index, true);
-      history.replaceState(null, '', '#' + panels[index].id);
+      const hash = '#' + panels[index].id;
+      if (location.hash !== hash) history.pushState(null, '', hash);
     };
     tabs.forEach((tab, index) => {
       tab.addEventListener('click', () => activate(index));

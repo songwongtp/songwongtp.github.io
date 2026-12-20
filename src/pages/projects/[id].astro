@@ -21,7 +21,7 @@ const previous = projects[projectIndex - 1];
 const next = projects[projectIndex + 1];
 ---
 <Base title={project.name + ' | ' + data.profile.name} description={project.description}
-  name={data.profile.name} hasExperience={data.experience.length > 0} hasProjects={true} hasEducation={data.education.length + data.coursework.length > 0} hasResearch={data.publications.length + data.research.length > 0} hasSkills={data.skills.length > 0}
+  name={data.profile.name} hasExperience={data.experience.length > 0} hasProjects={true} hasEducation={data.education.length + data.coursework.length + data.teaching.length > 0} hasResearch={data.publications.length + data.research.length > 0} hasSkills={data.skills.length > 0}
   hasResume={hasResumeDownload(data.profile)}>
   <article class="detail">
     <a class="back" href={'/#projects-' + (project.portfolioArea ?? 'other')}><Arrow direction="left" /> Projects</a>

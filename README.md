@@ -64,6 +64,12 @@ The career data loader validates structured YAML in `content/`.
   the latest observed authored work when it is known. Projects shared across
   companies retain their later affiliations. Set `portfolioArea` to `backend`
   or `frontend` to group projects in the corresponding project tab.
+- For a card in the homepage Selected tab, add an optional `feature` object
+  to a visible project's metadata with `order` (a unique nonnegative integer),
+  `title`, and `summary`. The selected cards are grouped by career origin, with
+  groups and their cards ordered by the feature order. Visible projects
+  remain in their area tabs and keep their existing page URLs. Role summaries
+  and responsibilities stay visible above expandable contribution lists.
 - Achievements support a concise résumé `detail`, an optional longer website
   `description`, and a public `reference` link.
 - Choose `review: reviewed` only once the record is accurate and suitable
@@ -76,7 +82,8 @@ use `wording` keyed by selected contribution IDs.
 Set `academicSectionsAfterExperience: true` to place publications, research
 and teaching after professional experience and honors in a role-specific résumé.
 
-Experience summaries show named projects within each role. Linked project
+Experience summaries keep role responsibilities visible and make named project
+contributions expandable within each role. Linked project
 pages present the case study when one exists, with project-level website and
 repository links. Résumés group selected contribution bullets by project
 and keep role-level responsibilities separate.

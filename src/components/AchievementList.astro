@@ -1,0 +1,13 @@
+---
+import type { CareerData } from '../data/schema.ts';
+import { formatDate } from '../data/load.ts';
+import Arrow from './Arrow.astro';
+interface Props { items: CareerData['achievements'] }
+const { items } = Astro.props;
+---
+<div class="secondary-grid">{items.map(item => <div class="entry achievement">
+  <h3>{item.title}</h3>
+  {(item.date || item.detail) && <p class="achievement-meta">{item.date && formatDate(item.date)}{item.date && item.detail && ' · '}{item.detail}</p>}
+  {item.description && <p class="achievement-description">{item.description}</p>}
+  {item.reference && <p><a href={item.reference.url}>{item.reference.label} <Arrow direction="up-right" /></a></p>}
+</div>)}</div>
