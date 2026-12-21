@@ -47,7 +47,11 @@ contributions:
   - id: integration-testing
     summary: Initiated a team effort to improve test performance, introducing migrated
       PostgreSQL templates and refining CI partitioning while preserving isolation and
-      migration checks.
+      migration checks. Observed median main-branch full-suite test feedback fell 52%
+      and changed-package PR workflow turnaround fell 71%.
+    details:
+      - A local benchmark of the migrated templates reported 55% lower full-suite
+        race-test runtime and 75% lower store-suite runtime.
     roles: *a1
     technologies:
       - go

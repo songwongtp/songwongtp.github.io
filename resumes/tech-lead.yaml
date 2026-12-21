@@ -65,7 +65,7 @@ experience:
       - owasm.execution-telemetry
 wording:
   transaction-workflows.recovery: Developed shared Go worker behavior for recovery from interrupted transactions, reconciling uncertain outcomes and preserving retry state.
-  transaction-workflows.integration-testing: Initiated a team effort to improve test performance, introducing migrated PostgreSQL templates and refining CI partitioning while retaining isolation and migration checks.
+  transaction-workflows.integration-testing: Led a team effort to improve test performance with migrated PostgreSQL templates and CI partitioning. Observed median full-suite CI feedback fell 52% and changed-package PR turnaround fell 71%.
   core-indexer.event-processing: Extended and refactored Go event processing, with retries and schema changes for indexed blockchain records.
   core-indexer.cache-and-pagination: Implemented byte-based cache limits for variable-size responses, bounded concurrent requests and moved pagination into SQL with stable ordering.
   routing-api.route-composition: Built and evolved the NestJS API integrating external routing providers and constructing multi-step transactions from comparable route costs.

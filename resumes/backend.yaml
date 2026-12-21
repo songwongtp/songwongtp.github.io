@@ -72,7 +72,7 @@ experience:
 wording:
   transaction-workflows.recovery: Built Go workers to reconcile transaction outcomes after interrupted connections, resume from saved state and handle retries.
   transaction-workflows.resource-accounting: Kept resource accounting consistent across concurrent workers and retries using PostgreSQL transactions, schema migrations and persisted retry decisions.
-  transaction-workflows.integration-testing: Initiated team test optimization, introducing migrated PostgreSQL templates to shorten local tests and refining CI partitions while preserving isolation and migration checks.
+  transaction-workflows.integration-testing: Initiated a team effort to improve integration tests through migrated PostgreSQL templates and CI partitioning. Observed median full-suite CI feedback fell 52% and changed-package PR turnaround fell 71%.
   core-indexer.event-processing: Built Go event processors with retries and schema updates for blockchain records.
   core-indexer.cache-and-pagination: Limited cache memory by bytes for variable-size responses, capped concurrent upstream requests and implemented stable SQL pagination.
   routing-api.route-composition: Integrated routing providers in NestJS to compare costs and compose transactions.
