@@ -1,7 +1,7 @@
 ---
 import AchievementList from '../components/AchievementList.astro';
 import Base from '../layouts/Base.astro';
-import { loadCareerData, formatPeriod, formatDate, projectCompanies, groupRoles, screenshotUrl, hasResumeDownload, portfolioProjects } from '../data/load.ts';
+import { loadCareerData, formatPeriod, formatDate, projectCompanies, groupRoles, screenshotUrl, hasResumeDownload, portfolioProjects, featuredProjects } from '../data/load.ts';
 import type { Project, Role } from '../data/schema.ts';
 import PublicationCitation from '../components/PublicationCitation.astro';
 import ExternalLink from '../components/ExternalLink.astro';
@@ -26,8 +26,7 @@ const roleHighlights = (companyId: string, roles: Role[]) => projects.flatMap(pr
   return contributions.length ? [{ project, contributions }] : [];
 });
 const orderedExperience = [...experience].sort((a,b) => b.period.start.localeCompare(a.period.start));
-const featured = projects.filter(project => project.feature)
-  .sort((a, b) => a.feature!.order - b.feature!.order);
+const featured = featuredProjects(data);
 const otherHonors = achievements.filter(item => !item.id.startsWith('icpc-'));
 const finals = achievements.find(item => item.id === 'icpc-world-finalist');
 const cvprYears = authored.filter(item => item.venue === 'CVPR').map(item => item.date.slice(0, 4)).sort();
@@ -44,7 +43,6 @@ function groupProjectsByCompany(items: Project[]) {
   }
   return [...groups.values()];
 }
-const featuredGroups = groupProjectsByCompany(featured);
 const projectAreas = [
   { id: 'backend', name: 'Backend & systems' },
   { id: 'frontend', name: 'Frontend & full-stack' },
@@ -94,18 +92,20 @@ const tabs = featured.length ? [{ id: 'selected', name: 'Selected' }, ...project
     <div class="project-panels">
       {featured.length > 0 && <section id="projects-selected" class="project-area">
         <h3 class="project-area-title">Selected projects</h3>
-        {featuredGroups.map(group => <div class="project-group">
-          <h4 class="project-group-title">{group.name}</h4>
-          <div class="project-grid">
-            {group.projects.map(project => <article class="project feature">
-              <a href={'/projects/' + project.id + '/'}>
-                <span>{project.name} <Arrow direction="right" /></span>
-                <h5>{project.feature!.title}</h5>
+        <div class="project-grid">
+          {featured.map(project => {
+            const company = projectCompanies(data, project)[0];
+            const outcome = project.contributions.find(item => item.id === project.feature!.outcomeContribution)?.outcome;
+            return <article class="project feature">
+              <a href={'/projects/' + project.id + '/?from=selected'}>
+                <span><span>{project.name}{company && <small> · {company.name}</small>}</span> <Arrow direction="right" /></span>
+                <h4>{project.feature!.title}</h4>
                 <p>{project.feature!.summary}</p>
+                {outcome && <p class="feature-outcome">{outcome}</p>}
               </a>
-            </article>)}
-          </div>
-        </div>)}
+            </article>;
+          })}
+        </div>
       </section>}
       {projectAreas.map(area => <section id={'projects-' + area.id} class="project-area">
         <h3 class="project-area-title">{area.name}</h3>
@@ -117,9 +117,9 @@ const tabs = featured.length ? [{ id: 'selected', name: 'Selected' }, ...project
               {project.latestContribution && <p class="project-date">Recent work · {formatDate(project.latestContribution.slice(0, 7))}</p>}
               {projectCompanies(data, project).length > 1 && <p class="project-date">Continued at {projectCompanies(data, project).slice(1).map(company => company.name).join(', ')}</p>}
               <p>{project.description}</p>
-              {project.screenshots[0] && <a class="project-preview" href={'/projects/' + project.id + '/'} aria-label={'View ' + project.name + ' screenshots'}><img src={screenshotUrl(project.id, project.screenshots[0].file)} alt={project.screenshots[0].alt} loading="lazy" decoding="async" /></a>}
+              {project.screenshots[0] && <a class="project-preview" href={'/projects/' + project.id + '/?from=' + area.id} aria-label={'View ' + project.name + ' screenshots'}><img src={screenshotUrl(project.id, project.screenshots[0].file)} alt={project.screenshots[0].alt} loading="lazy" decoding="async" /></a>}
               <ul>{project.technologies.map(id => <li class="tag">{skillNames.get(id)}</li>)}</ul>
-              <a class="project-link" href={'/projects/' + project.id + '/'}>View project <Arrow direction="right" /></a>
+              <a class="project-link" href={'/projects/' + project.id + '/?from=' + area.id}>View project <Arrow direction="right" /></a>
             </article>)}
           </div>
         </div>)}
@@ -134,12 +134,11 @@ const tabs = featured.length ? [{ id: 'selected', name: 'Selected' }, ...project
       </div>
       <div>{groupRoles([...company.roles].sort((a,b)=>b.period.start.localeCompare(a.period.start))).map(group => {
         const highlights = roleHighlights(company.id, group.roles);
-        const responsibilities = group.roles.flatMap(role => role.responsibilities);
+        const descriptions = group.roles.flatMap(role => role.summary ? role.summary.split(/\n\s*\n/) : role.responsibilities.map(item => item.summary));
         return <div class="role">
           <h4>{group.title}</h4>
           {(company.roles.length > 1 || group.period !== formatPeriod(company.period)) && <p class="date">{group.period} {group.note}</p>}
-          {group.roles.map(role => role.summary && <p>{role.summary}</p>)}
-          {responsibilities.map(item => <p>{item.summary}</p>)}
+          {descriptions.map(description => <p>{description}</p>)}
           {highlights.length > 0 && <details class="role-details">
             <summary>Project contributions ({highlights.length})</summary>
             <ul>{highlights.map(({ project, contributions }) => <li>
@@ -288,7 +287,11 @@ const tabs = featured.length ? [{ id: 'selected', name: 'Selected' }, ...project
     };
     const selectFromHash = () => {
       const index = panels.findIndex(panel => '#' + panel.id === location.hash);
-      if (index !== -1 || !location.hash || location.hash === '#projects') selectTab(Math.max(0, index));
+      if (index !== -1) selectTab(index);
+      else if (!location.hash || location.hash === '#projects') {
+        const area = new URLSearchParams(location.search).get('tab');
+        selectTab(Math.max(0, panels.findIndex(panel => panel.id === 'projects-' + area)));
+      }
     };
     panels.forEach((panel, i) => {
       panel.setAttribute('role', 'tabpanel');
@@ -322,5 +325,6 @@ const tabs = featured.length ? [{ id: 'selected', name: 'Selected' }, ...project
     const resizeObserver = new ResizeObserver(positionIndicator);
     for (const tab of tabs) resizeObserver.observe(tab);
     window.addEventListener('hashchange', selectFromHash);
+    window.addEventListener('popstate', selectFromHash);
   }
 </script>

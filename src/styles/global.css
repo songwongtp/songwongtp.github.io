@@ -81,7 +81,7 @@ details + .more { margin-top: 4px; }
 .project-tabs { position: relative; display: flex; gap: 8px; padding: 4px; margin-bottom: 20px; border: 1px solid var(--line); border-radius: 6px; width: fit-content; background: var(--white); }
 .project-tabs[hidden], .project-area[hidden], .project-area-title[hidden] { display: none; }
 .project-tabs::before { content: ''; position: absolute; inset: 4px auto 4px 0; width: var(--tab-width, 0px); transform: translateX(var(--tab-offset, 0px)); background: var(--accent); border-radius: 3px; pointer-events: none; }
-.project-tabs button { position: relative; padding: 10px 16px; border: 0; border-radius: 3px; color: var(--muted); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.project-tabs button { position: relative; min-height: 44px; padding: 10px 16px; border: 0; border-radius: 3px; color: var(--muted); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 .project-tabs button[aria-selected="true"] { color: var(--white); }
 .project-panels { overflow-x: clip; overflow-clip-margin: 8px; }
 @media (prefers-reduced-motion: no-preference) {
@@ -94,11 +94,13 @@ details + .more { margin-top: 4px; }
 .project-group-title { margin-bottom: 12px; font-size: 17px; font-weight: 650; }
 .project { display: flex; flex-direction: column; padding: 24px; background: var(--white); border: 1px solid var(--line); border-radius: 6px; }
 .project.feature { padding: 0; }
-.feature a { padding: 24px; flex: 1; }
-.feature a > span { display: flex; justify-content: space-between; font-size: 14px; font-weight: 650; margin-bottom: 10px; }
+.feature a { display: flex; flex-direction: column; padding: 24px; flex: 1; }
+.feature a > span { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 650; margin-bottom: 10px; }
+.feature a > span small { font-size: 12px; font-weight: 500; color: var(--muted); }
 .feature a p { margin-bottom: 0; }
-.project h5 { margin: 0; color: var(--ink); font-size: 20px; font-weight: 650; line-height: 1.35; letter-spacing: -.025em; }
+.project h4, .project h5 { margin: 0; color: var(--ink); font-size: 20px; font-weight: 650; line-height: 1.35; letter-spacing: -.025em; }
 .project p { color: var(--muted); margin: 8px 0 14px; font-size: 15px; }
+.feature p.feature-outcome { margin: auto 0 0; padding-top: 14px; color: var(--ink); font-size: 14px; font-weight: 600; }
 .project .project-date { font-size: 12px; margin: 4px 0 0; }
 .project ul { display: flex; flex-wrap: wrap; gap: 5px; list-style: none; padding: 0; margin: auto 0 16px; }
 .tag { display: inline-block; font-size: 12px; color: #344e4d; border: 1px solid #d7e2df; border-radius: 3px; padding: 2px 7px; background: #f4f7f5; }
@@ -159,6 +161,7 @@ details > .secondary-grid { margin-inline-start: calc(-1 * var(--entry-inset)); 
 .story-content li { margin-bottom: 6px; }
 .contribution-paragraph + .contribution-paragraph { margin-top: 18px; }
 .project-neighbors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 32px 0 0; padding: 24px 0; border-top: 1px solid var(--line); }
+.project-neighbors[hidden] { display: none; }
 .project-neighbors a { display: grid; gap: 4px; text-decoration: none; }
 .project-neighbors span { font-size: 13px; color: var(--muted); }
 .project-neighbors strong { color: var(--ink); font-size: 17px; font-weight: 600; }
@@ -182,7 +185,7 @@ details > .secondary-grid { margin-inline-start: calc(-1 * var(--entry-inset)); 
   .project-preview:hover img { border-color: var(--hover-line); }
   .project-figure > a:hover { background: #e4ebe5; }
   .secondary-grid .entry:hover, .publication-list li:hover, .coursework-list li:hover, .skill-group:hover { background: var(--hover-surface); }
-  .hero-aside a:hover strong, .feature a:hover h5, .company:hover > div:first-child h3, .role:hover h4, .story-section:hover .story-heading h2 { color: var(--accent); }
+  .hero-aside a:hover strong, .feature a:hover h4, .company:hover > div:first-child h3, .role:hover h4, .story-section:hover .story-heading h2 { color: var(--accent); }
   @media (prefers-reduced-motion: no-preference) {
     a, button { transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease; }
     a:hover .arrow, .project-byline:hover .arrow { animation: arrow-nudge 700ms ease-in-out infinite; }

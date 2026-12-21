@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { loadCareerData, hasResumeDownload, portfolioProjects, projectCompanies, formatPeriod } from '../../data/load.ts';
+import { loadCareerData, hasResumeDownload, portfolioProjects, featuredProjects, projectCompanies, formatPeriod } from '../../data/load.ts';
 import { renderMarkdownSections } from '../../data/markdown.ts';
 import ProjectFigure from '../../components/ProjectFigure.astro';
 import ExternalLink from '../../components/ExternalLink.astro';
@@ -15,16 +15,17 @@ const companies = projectCompanies(data, project);
 const cover = project.screenshots.find(image => !image.section);
 const remainingImages = project.screenshots.filter(image => !image.section && image !== cover);
 const story = project.caseStudy ? renderMarkdownSections(project.caseStudy) : [];
-const projects = portfolioProjects(data).filter(item => (item.portfolioArea ?? 'other') === (project.portfolioArea ?? 'other'));
-const projectIndex = projects.findIndex(item => item.id === project.id);
-const previous = projects[projectIndex - 1];
-const next = projects[projectIndex + 1];
+const area = project.portfolioArea ?? 'other';
+const collections = [
+  { id: area, projects: portfolioProjects(data).filter(item => (item.portfolioArea ?? 'other') === area) },
+  ...(project.feature ? [{ id: 'selected', projects: featuredProjects(data) }] : []),
+];
 ---
 <Base title={project.name + ' | ' + data.profile.name} description={project.description}
   name={data.profile.name} hasExperience={data.experience.length > 0} hasProjects={true} hasEducation={data.education.length + data.coursework.length + data.teaching.length > 0} hasResearch={data.publications.length + data.research.length > 0} hasSkills={data.skills.length > 0}
   hasResume={hasResumeDownload(data.profile)}>
   <article class="detail">
-    <a class="back" href={'/#projects-' + (project.portfolioArea ?? 'other')}><Arrow direction="left" /> Projects</a>
+    <a class="back" data-project-back data-featured={String(!!project.feature)} href={'/?tab=' + area + '#projects'}><Arrow direction="left" /> Projects</a>
     <header class="project-heading">
       <h1>{project.name}</h1>
       {(companies.length > 0 || project.period) && <p class="project-byline">{companies.map((company, i) => <>{i > 0 && <>{' '}<Arrow direction="right" />{' '}</>}{company.name}</>)}{companies.length > 0 && project.period && ' · '}{project.period && formatPeriod(project.period)}</p>}
@@ -46,9 +47,23 @@ const next = projects[projectIndex + 1];
       <div class="story-content">{project.contributions.map(item => <div class="contribution-paragraph"><p>{item.summary}</p>{item.details.map(detail => <p>{detail}</p>)}{item.outcome && <p>{item.outcome}</p>}</div>)}</div>
     </section>}
     {remainingImages.length > 0 && <div class="project-gallery">{remainingImages.map(image => <ProjectFigure project={project.id} image={image} />)}</div>}
-    {(previous || next) && <nav class="project-neighbors" aria-label="Project navigation">
-      {previous && <a href={'/projects/' + previous.id + '/'}><span><Arrow direction="left" /> Previous project</span><strong>{previous.name}</strong></a>}
-      {next && <a class="next-project" href={'/projects/' + next.id + '/'}><span>Next project <Arrow direction="right" /></span><strong>{next.name}</strong></a>}
-    </nav>}
+    {collections.map(collection => {
+      const index = collection.projects.findIndex(item => item.id === project.id);
+      const previous = collection.projects[index - 1];
+      const next = collection.projects[index + 1];
+      return (previous || next) && <nav class="project-neighbors" aria-label="Project navigation" data-project-collection={collection.id} hidden={collection.id !== area}>
+        {previous && <a href={'/projects/' + previous.id + '/?from=' + collection.id}><span><Arrow direction="left" /> Previous project</span><strong>{previous.name}</strong></a>}
+        {next && <a class="next-project" href={'/projects/' + next.id + '/?from=' + collection.id}><span>Next project <Arrow direction="right" /></span><strong>{next.name}</strong></a>}
+      </nav>;
+    })}
   </article>
 </Base>
+<script>
+  const back = document.querySelector<HTMLAnchorElement>('[data-project-back]');
+  if (back?.dataset.featured === 'true' && new URLSearchParams(location.search).get('from') === 'selected') {
+    back.href = '/?tab=selected#projects';
+    for (const nav of document.querySelectorAll<HTMLElement>('[data-project-collection]')) {
+      nav.hidden = nav.dataset.projectCollection !== 'selected';
+    }
+  }
+</script>

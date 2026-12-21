@@ -72,13 +72,35 @@ try {
             await page.goto(origin + '/#' + panelIds[i]);
             await tabs.nth(i).and(page.locator('[aria-selected="true"]')).waitFor();
             if (!await page.locator('#' + panelIds[i]).isVisible()) throw new Error('Direct project tab link is hidden');
+            const area = panelIds[i].replace('projects-', '');
+            const link = page.locator('#' + panelIds[i]).getByRole('link').first();
+            await link.click();
+            const projectUrl = page.url();
+            if (new URL(projectUrl).searchParams.get('from') !== area) throw new Error('Project link lost collection');
+            await page.locator(`[data-project-back][href="/?tab=${area}#projects"]`).waitFor();
+            const neighbors = await page.locator('.project-neighbors:visible a').evaluateAll(items => items.map(item => (item as HTMLAnchorElement).href));
+            if (neighbors.some(href => new URL(href).searchParams.get('from') !== area)) throw new Error('Neighbor link lost collection');
+            await page.goBack();
+            await tabs.nth(i).and(page.locator('[aria-selected="true"]')).waitFor();
+            await page.goForward();
+            await page.waitForURL(projectUrl);
+            await page.locator('[data-project-back]').click();
+            await tabs.nth(i).and(page.locator('[aria-selected="true"]')).waitFor();
+            await page.waitForFunction(() => {
+              const heading = document.querySelector('#projects h2')!.getBoundingClientRect();
+              const tabs = document.querySelector('[data-project-tabs]')!.getBoundingClientRect();
+              return heading.top >= 0 && tabs.bottom <= innerHeight;
+            });
+            // A same-page shortcut can clear the return query without reloading.
+            if (i > 0) {
+              await page.locator('.nav-links a[href="/#projects"]').click();
+              await tabs.first().and(page.locator('[aria-selected="true"]')).waitFor();
+              await page.goBack();
+              await tabs.nth(i).and(page.locator('[aria-selected="true"]')).waitFor();
+            }
           }
-          await page.goto(origin + '/#' + panelIds[0]);
-          await page.locator('#' + panelIds[0]).getByRole('link').first().click();
-          await page.goBack();
-          await tabs.first().and(page.locator('[aria-selected="true"]')).waitFor();
         }
-        for (const id of ['coursework', 'teaching']) {
+        for (const id of ['coursework', 'teaching', 'research-projects']) {
           const details = page.locator('details#' + id);
           if (await details.count()) {
             await page.goto(origin + '/#' + id);
