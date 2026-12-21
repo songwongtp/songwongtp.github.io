@@ -50,7 +50,7 @@ contributions:
       PostgreSQL templates and refining CI partitioning while preserving isolation and
       migration checks. Observed median main-branch full-suite test feedback fell 52%
       and changed-package PR workflow turnaround fell 71%.
-    outcome: Helped reduce observed median full-suite CI feedback on main by 52%.
+    outcome: Helped cut median main-branch full-suite CI feedback time by 52%.
     details:
       - A local benchmark of the migrated templates reported 55% lower full-suite
         race-test runtime and 75% lower store-suite runtime.

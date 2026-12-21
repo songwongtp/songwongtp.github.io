@@ -6,9 +6,8 @@ feature:
   order: 3
   title: Billing for infrastructure usage
   summary: >-
-    I developed Go billing for Kubernetes-managed rollups, integrated Stripe
-    and persisted usage and cost records in PostgreSQL.
-  outcomeContribution: billing
+    I built usage-based billing in Go for Kubernetes-managed infrastructure,
+    with Stripe integration, PostgreSQL-backed usage records and billing reconciliation.
 description: A management platform for deploying and operating Initia's
   application-specific rollups, with Kubernetes-backed infrastructure and
   Stripe-backed billing.
