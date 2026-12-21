@@ -63,6 +63,11 @@ export function portfolioProjects(data: CareerData) {
   return data.projects.filter(project => project.portfolioVisible !== false);
 }
 
+export function featuredProjects(data: CareerData) {
+  return portfolioProjects(data).filter(project => project.feature)
+    .sort((a, b) => a.feature!.order - b.feature!.order);
+}
+
 export function orderProjectsByCareer(data: CareerData): Project[] {
   const careers = new Map(data.projects.map(project => [project.id, projectCompanies(data, project)[0]?.period.start ?? '']));
   return [...data.projects].sort((a, b) =>
@@ -152,6 +157,10 @@ export function validateCareerData(data: CareerData, allowUnreviewed = false) {
   const projectAnchors = new Map(visibleProjects.map(project => [project.id, new Set(['main', ...(project.caseStudy ? ['case-study', ...markdownTargets(project.caseStudy).anchors] : [])])]));
   for (const project of data.projects) {
     unique(project.contributions, project.id);
+    const outcomeId = project.feature?.outcomeContribution;
+    if (outcomeId && !project.contributions.some(contribution => contribution.id === outcomeId && contribution.outcome)) {
+      throw new Error('Unknown featured outcome contribution: ' + project.id + '.' + outcomeId);
+    }
     unique(project.screenshots.map(image => ({ id: image.file })), project.id + ' screenshots');
     const sections = new Set(project.caseStudy ? renderMarkdownSections(project.caseStudy).map(section => section.anchor) : []);
     for (const image of project.screenshots) {

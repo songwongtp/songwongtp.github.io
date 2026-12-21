@@ -9,6 +9,7 @@ feature:
     Transaction responses vary in size, so counting entries was a poor way to
     limit memory use. I capped the cache by bytes and limited concurrent
     requests.
+  outcomeContribution: cache-and-pagination
 description: A Go service that indexes blockchain events in PostgreSQL and
   serves historical data through APIs.
 technologies:
@@ -39,6 +40,7 @@ contributions:
   - id: cache-and-pagination
     summary: Added a byte-bounded cache for transaction responses, capped concurrent
       upstream requests and implemented SQL pagination with stable ordering.
+    outcome: Stable SQL pagination limits the records retrieved for each page.
     roles:
       - *a1
     technologies:

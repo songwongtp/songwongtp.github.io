@@ -7,8 +7,8 @@ feature:
   title: One explorer across networks
   summary: >-
     I led a four-person frontend team, designed the repository structure and
-    built shared React components we could adapt to each network. By June 2024,
-    Celatone served five paying chains.
+    built shared React components we could adapt to each network.
+  outcomeContribution: explorer
 description: A blockchain explorer for multiple networks, with tools for
   developers to work with smart contracts.
 technologies:
@@ -26,6 +26,7 @@ contributions:
     summary: Built a multi-chain explorer with shared React components and smart
       contract tools. Celatone served five paying chains and reached 126k
       combined monthly active users in Jan 2024.
+    outcome: Five paying networks by June 2024. 126,228 combined monthly active users in Jan 2024 (non-documentation analytics properties).
     details:
       - Combined monthly active users across non-documentation analytics
         properties peaked at 126,228 in January 2024 and totaled 73,119 in May

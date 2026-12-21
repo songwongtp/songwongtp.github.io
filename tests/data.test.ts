@@ -111,6 +111,10 @@ test('validates featured project order and visibility', () => {
   project.feature = { order: 1, title: 'Selected work', summary: 'Summary' };
   project.caseStudy = '[Selected projects](/#projects-selected)';
   validateCareerData(data);
+  project.feature.outcomeContribution = 'work';
+  assert.throws(() => validateCareerData(data), /Unknown featured outcome contribution/);
+  project.contributions[0].outcome = 'Documented outcome.';
+  validateCareerData(data);
   data.projects.push({ ...project, id: 'second' });
   assert.throws(() => validateCareerData(data), /Duplicate featured project order/);
   data.projects[1].portfolioVisible = false;

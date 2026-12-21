@@ -8,6 +8,10 @@ roles:
   - id: backend-lead
     group: backend
     title: Backend Lead
+    summary: |-
+      Lead a team of 3–4 backend engineers, setting technical direction, negotiating delivery timelines and coordinating development across services.
+
+      Own Deposit, Router API and Anvil billing, while reviewing specifications and code across the backend team.
     period:
       start: 2025-07
       approximate: false
@@ -36,11 +40,11 @@ roles:
     responsibilities: []
   - id: frontend-engineering
     title: Frontend Developer
-    summary: Continued leading the former Alles frontend team during the initial
-      post-acquisition period. Set technical direction for Celatone and Initia Multisig,
-      including repository design, technology selection, delivery estimates, task
-      prioritization and delegation, and PR reviews. Built proposal and signing flows,
-      and worked on the airdrop site and smart contract tools in Initia Scan.
+    summary: >-
+      Continued providing technical direction to the former Alles frontend team after
+      the acquisition, planning Celatone and Initia Multisig work. Designed the Multisig
+      repository and built proposal and signing flows, while contributing to Initia Scan's
+      developer tools and the airdrop site.
     period:
       start: 2024-07
       end: 2025-03
