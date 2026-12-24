@@ -6,11 +6,10 @@ feature:
   order: 3
   title: Billing for infrastructure usage
   summary: >-
-    I built usage-based billing in Go for Kubernetes-managed infrastructure,
-    with Stripe integration, PostgreSQL-backed usage records and billing reconciliation.
-description: A management platform for deploying and operating Initia's
-  application-specific rollups, with Kubernetes-backed infrastructure and
-  Stripe-backed billing.
+    I designed usage-based billing in Go with Stripe and PostgreSQL and validated
+    draft invoices as infrastructure usage changed.
+description: Usage-based billing for Anvil, Initia's platform for deploying and
+  operating application-specific rollups on Kubernetes.
 technologies:
   - go
   - kubernetes
@@ -18,10 +17,10 @@ technologies:
   - stripe
 contributions:
   - id: billing
-    summary: Developed Stripe-backed billing in Go for Kubernetes-managed rollups,
-      including usage and cost calculations, PostgreSQL persistence and billing
-      reconciliation.
-    outcome: Usage calculations and billing records can be checked consistently across billing periods.
+    summary: Designed usage-based billing in Go with Stripe and PostgreSQL. Implemented
+      reconciliation across billing periods and validated draft invoices against expected resource usage.
+    details:
+      - Validated how draft invoices reflected resources added or removed during a billing period.
     roles:
       - company: initia-labs
         role: backend-lead

@@ -9,25 +9,22 @@ roles:
     group: backend
     title: Backend Lead
     summary: |-
-      Lead a team of 3–4 backend engineers, setting technical direction, negotiating delivery timelines and coordinating development across services.
+      Set technical direction for 3–4 backend engineers and scope work against deadlines. Initiated a team effort to speed up integration tests and introduced reusable PostgreSQL templates with migrations applied.
 
-      Own Deposit, Router API and Anvil billing, while reviewing specifications and code across the backend team.
+      Review specifications and code, help engineers resolve blockers and provide semiannual feedback. Designed Deposit, Router API and the Anvil billing component.
     period:
       start: 2025-07
       approximate: false
     review: reviewed
     responsibilities:
       - id: technical-leadership
-        summary: Lead 3–4 backend engineers, estimate and negotiate backend delivery
-          timelines, prioritize and delegate work, review and discuss specifications,
-          and make technical decisions.
+        summary: Set technical direction for 3–4 backend engineers, review specifications and code, and help resolve implementation blockers.
         review: reviewed
       - id: engineering-review
-        summary: Review PRs across all backend services, review team-member feedback
-          and interview candidates.
+        summary: Delegate work, give semiannual feedback and join technical Q&A with candidates.
         review: reviewed
       - id: service-ownership
-        summary: Directly own Deposit, Router API and Anvil billing.
+        summary: Designed Deposit, Router API and the Anvil billing component.
         review: reviewed
   - id: backend-engineering
     group: backend
@@ -42,9 +39,9 @@ roles:
     title: Frontend Developer
     summary: >-
       Continued providing technical direction to the former Alles frontend team after
-      the acquisition, planning Celatone and Initia Multisig work. Designed the Multisig
-      repository and built proposal and signing flows, while contributing to Initia Scan's
-      developer tools and the airdrop site.
+      the acquisition while working on Celatone and Initia Multisig. Designed the initial
+      Multisig frontend, API and database, built proposal and signing flows, and contributed
+      to Initia Scan and the airdrop site.
     period:
       start: 2024-07
       end: 2025-03

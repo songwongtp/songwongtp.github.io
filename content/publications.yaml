@@ -36,7 +36,7 @@
   venue: CVPR
   date: "2020"
   locator: pp. 11435–11443
-  url: https://openaccess.thecvf.com/content_CVPR_2020/papers/Lokhande_Generating_Accurate_Pseudo-Labels_in_Semi-Supervised_Learning_and_Avoiding_Overconfident_Predictions_CVPR_2020_paper.pdf
+  url: https://openaccess.thecvf.com/content_CVPR_2020/papers/Lokhande_Generating_Accurate_Pseudo-Labels_in_Semi-Supervised_Learning_and_Avoiding_Overconfident_Predictions_via_Hermite_Polynomial_Activations_CVPR_2020_paper.pdf
   review: reviewed
 - id: jcsse-2018-traffic
   title: A Fast, Scalable, Unsupervised Approach to Real-time Traffic Incident

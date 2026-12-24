@@ -15,6 +15,6 @@ roles:
     review: reviewed
     responsibilities:
       - id: technical-coordination
-        summary: Planned work for an engineering subteam and worked with external
-          partners on cross-chain integrations.
+        summary: Planned work within the backend and chain engineering subteam and
+          conducted live technical interviews.
         review: reviewed

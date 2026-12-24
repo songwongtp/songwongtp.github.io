@@ -28,12 +28,12 @@ contributions:
     references: []
     review: reviewed
   - id: wasm-verification
-    summary: Built the Wasm contract verification service, including APIs for
-      submitting and looking up verifications, schema handling and verifier
-      execution.
+    summary: Implemented core components of the Wasm verification service,
+      including verifier execution and APIs for submitting and looking up
+      verification requests.
     roles:
-      - company: initia-labs
-        role: frontend-engineering
+      - company: alles-labs
+        role: frontend-lead
     technologies:
       - typescript
       - nestjs

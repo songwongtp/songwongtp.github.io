@@ -1,84 +1,84 @@
 - id: go
   name: Go
-  category: Languages
+  category: Backend languages
   review: reviewed
 - id: typescript
   name: TypeScript
-  category: Languages
+  category: Backend languages
   review: reviewed
 - id: sql
   name: SQL
-  category: Languages
+  category: Backend languages
   review: reviewed
 - id: python
   name: Python
-  category: Languages
+  category: Earlier & research languages
   review: reviewed
 - id: rust
   name: Rust
-  category: Languages
+  category: Earlier & research languages
   review: reviewed
 - id: nestjs
   name: NestJS
-  category: Frameworks & integrations
+  category: Backend & integrations
   review: reviewed
 - id: react
   name: React
-  category: Frameworks & integrations
+  category: Frontend
   review: reviewed
 - id: nextjs
   name: Next.js
-  category: Frameworks & integrations
+  category: Frontend
   review: reviewed
 - id: postgresql
   name: PostgreSQL
-  category: Data & infrastructure
+  category: Data & messaging
   review: reviewed
 - id: docker
   name: Docker
-  category: Data & infrastructure
+  category: Infrastructure exposure
   review: reviewed
 - id: kubernetes
   name: Kubernetes
-  category: Data & infrastructure
+  category: Infrastructure exposure
   review: reviewed
 - id: helm
   name: Helm
-  category: Data & infrastructure
+  category: Infrastructure exposure
   review: reviewed
 - id: argo-cd
   name: Argo CD
-  category: Data & infrastructure
+  category: Infrastructure exposure
   review: reviewed
 - id: github-actions
   name: GitHub Actions
-  category: Data & infrastructure
+  category: Backend & integrations
   review: reviewed
 - id: prisma
   name: Prisma
-  category: Data & infrastructure
+  category: Data & messaging
   review: reviewed
 - id: kafka
   name: Kafka
-  category: Data & infrastructure
+  category: Data & messaging
   review: reviewed
 - id: cosmos-sdk
   name: Cosmos SDK
-  category: Distributed systems
+  category: Systems & protocols
   review: reviewed
 - id: ibc
   name: IBC
-  category: Distributed systems
+  category: Systems & protocols
   review: reviewed
 - id: webassembly
   name: WebAssembly
-  category: Runtimes & smart contracts
+  category: Systems & protocols
   review: reviewed
 - id: cosmwasm
   name: CosmWasm
-  category: Runtimes & smart contracts
+  category: Systems & protocols
   review: reviewed
 - id: stripe
   name: Stripe
-  category: Frameworks & integrations
+  category: Backend & integrations
   review: reviewed

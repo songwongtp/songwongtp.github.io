@@ -8,7 +8,7 @@ I added validation and regression tests for IBC messages and packets, including 
 
 My other contributions included the BandChain RPC client, shared result types for cross-chain packets and updates to application and module integration during the Cosmos SDK upgrade.
 
-I also helped plan the team's work and coordinate technical integrations with external partners.
+I also helped plan work within the backend and chain engineering team and conducted live technical interviews.
 
 ## Related projects
 

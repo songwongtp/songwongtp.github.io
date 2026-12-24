@@ -5,7 +5,8 @@ description: A website for checking eligibility and claiming Initia's community
   airdrop in 2025.
 contributions:
   - id: frontend
-    summary: Contributed to the frontend of Initia's airdrop website.
+    summary: Implemented most of the community airdrop frontend, integrating multiple
+      wallet providers across EVM and Cosmos networks.
     roles:
       - company: initia-labs
         role: frontend-engineering

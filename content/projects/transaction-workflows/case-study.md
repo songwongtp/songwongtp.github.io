@@ -1,15 +1,26 @@
 ## Recovering interrupted transactions
 
-As Backend Lead, I directly own the Deposit repository. External transactions may finish even when the service that submitted them has restarted or lost its connection. I built Go workers for processing transactions and reconciling their status, including recovery from saved state, retries and tests for failure cases.
+I designed Deposit, a Go service that processes transfers across blockchain networks. If a response is lost, the external transaction may still have gone through. The worker needs to find out what happened before deciding whether to try again.
+
+I built workers that save progress, reconcile transaction outcomes and resume interrupted work. I added automated recovery for recognized cases and kept retries cautious when the outcome was uncertain.
 
 ## Keeping state consistent
 
-Multiple workers can compete for the same resources, and retrying an operation adds further complexity. I implemented transactional resource accounting in PostgreSQL, added schema migrations and persisted retry decisions so that the service could resume work from durable state.
+I coordinated work on the same account while allowing independent accounts to process transactions in parallel.
+
+I also implemented transactional resource accounting in PostgreSQL, added migrations and saved retry decisions so workers could resume from durable state.
 
 ## Faster integration tests
 
-Repeated database migrations made the integration suite expensive to run. I initiated a discussion with the backend team about improving test performance, and we worked together on database setup and CI parallelization.
+Slow integration-test feedback led me to initiate a team effort to investigate the bottlenecks. We found that database initialization was being repeated across tests.
 
-I introduced reusable migrated PostgreSQL templates, preserving test isolation and migration checks. A local benchmark reported 55% lower full-suite race-test runtime and 75% lower store-suite runtime. I also refined the team's CI partitioning, including splitting the store tests into separate shards.
+I introduced reusable PostgreSQL templates with migrations applied and refined how we partitioned the CI tests while preserving isolation and migration checks. The team changed test selection to run relevant tests on pull requests and the full suite after merging.
 
-After the team's changes, observed median full-suite test feedback on the main branch fell 52%, and changed-package PR workflow turnaround fell 71%.
+| Context | Workload | Reported reduction |
+| --- | --- | ---: |
+| Local benchmark | Full suite with race detection | 55% |
+| Local benchmark | Store test suite | 75% |
+| Team CI changes | Median feedback time for the full suite on main | 52% |
+| Team CI changes | PR workflow turnaround for changed packages | 71% |
+
+The two hosted CI comparisons cover different test workloads.

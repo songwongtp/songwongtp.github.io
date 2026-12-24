@@ -2,8 +2,14 @@ id: multisig
 portfolioArea: frontend
 name: Initia Multisig
 latestContribution: 2026-11-19
-description: A tool for creating and approving blockchain transactions that
-  require multiple signatures.
+feature:
+  order: 6
+  title: Building a shared transaction approval workflow
+  summary: >-
+    I designed the initial frontend, API and database, built proposal and
+    signing flows, and delegated ongoing frontend work to the team.
+description: A tool that lets teams require approval from multiple people before
+  executing a blockchain transaction.
 technologies:
   - typescript
   - react
@@ -11,7 +17,7 @@ technologies:
   - postgresql
 contributions:
   - id: proposal-workflows
-    summary: Led Initia Multisig frontend development, designed the repository structure,
+    summary: Led Initia Multisig frontend development, designed the initial frontend, API and database,
       planned and delegated work, and built proposal creation and signing flows with
       backend integration for a platform that initially supported nine rollups.
     details:

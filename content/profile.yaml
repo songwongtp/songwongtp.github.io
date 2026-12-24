@@ -2,9 +2,9 @@ id: songwong-tasneeyapant
 name: Songwong Tasneeyapant
 headline: Backend engineer and technical lead
 summary: |-
-  I’m a software engineer based in Thailand, currently leading the backend team at Initia Labs. I work mostly in Go and TypeScript, building distributed systems and improving their reliability.
+  I’m a software engineer based in Thailand. I lead the backend team at Initia Labs and build services in Go and TypeScript. One problem I’ve worked on is how to recover an interrupted transaction when an external service may have already completed it.
 
-  I started out in competitive programming and machine learning research at UW–Madison. I later joined the founding team at Alles Labs, leading frontend development for Celatone. I’m interested in how AI can improve the way we build software.
+  I started with competitive programming and did machine learning research at UW–Madison. At Alles Labs, I helped start the company and led frontend development for Celatone before taking on backend leadership at Initia.
 location: Thailand
 website: https://songwongtp.github.io/
 resumeDownload: false

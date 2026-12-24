@@ -100,6 +100,23 @@ try {
             }
           }
         }
+        await page.goto(origin + '/?tab=selected#projects');
+        await page.locator('#tab-selected[aria-selected="true"]').waitFor();
+        const selected = page.locator('#projects-selected .project-grid a');
+        const featured = await selected.evaluateAll(links => links.map(link => new URL((link as HTMLAnchorElement).href).pathname));
+        const core = '/projects/core-indexer/';
+        const anvil = '/projects/anvil/';
+        if (featured[featured.indexOf(core) + 1] !== anvil) throw new Error('Featured Core Indexer should be followed by Anvil');
+        await selected.nth(featured.indexOf(core)).click();
+        await page.locator('.next-project:visible[href="' + anvil + '?from=selected"]').click();
+        await page.locator('[data-project-back][href="/?tab=selected#projects"]').click();
+        await page.locator('#tab-selected[aria-selected="true"]').waitFor();
+        await page.goto(origin + core);
+        await page.locator('[data-project-back][href="/?tab=backend#projects"]').waitFor();
+        const directNext = await page.locator('.next-project:visible').getAttribute('href');
+        if (!directNext?.endsWith('?from=backend')) throw new Error('Direct entry lost its default collection');
+        await page.locator('[data-project-back]').click();
+        await page.locator('#tab-backend[aria-selected="true"]').waitFor();
         for (const id of ['coursework', 'teaching', 'research-projects']) {
           const details = page.locator('details#' + id);
           if (await details.count()) {

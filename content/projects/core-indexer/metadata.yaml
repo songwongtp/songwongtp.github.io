@@ -6,11 +6,10 @@ feature:
   order: 2
   title: Keeping cache memory predictable
   summary: >-
-    Transaction responses vary in size, so counting entries was a poor way to
-    limit memory use. I capped the cache by bytes and limited concurrent
-    requests.
-description: A Go service that indexes blockchain events in PostgreSQL and
-  serves historical data through APIs.
+    Transaction responses vary in size. I bounded cache memory by bytes,
+    limited concurrent requests and moved pagination into SQL.
+description: A Go service that transforms blockchain events into queryable
+  PostgreSQL records for the explorer and other API consumers.
 technologies:
   - go
   - postgresql

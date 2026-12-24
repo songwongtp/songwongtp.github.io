@@ -61,7 +61,7 @@ const tabs = featured.length ? [{ id: 'selected', name: 'Selected' }, ...project
       {profile.headline && <p class="eyebrow">{profile.headline}</p>}
       <h1>{profile.name}</h1>
       {profile.links.length > 0 && <div class="profile-links">
-        {profile.links.map(link => <ExternalLink url={link.url} label={link.label} />)}
+        {profile.links.map(link => <ExternalLink url={link.url} label={link.label} showLabel />)}
       </div>}
       <div class="hero-summary">{intro.map(paragraph => <p>{paragraph}</p>)}</div>
       {(projects.length > 0 || hasResume) && <div class="actions">
@@ -114,7 +114,7 @@ const tabs = featured.length ? [{ id: 'selected', name: 'Selected' }, ...project
           <div class="project-grid">
             {group.projects.map(project => <article class="project">
               <h5>{project.name}</h5>
-              {project.latestContribution && <p class="project-date">Recent work · {formatDate(project.latestContribution.slice(0, 7))}</p>}
+              {project.latestContribution && <p class="project-date">{formatDate(project.latestContribution.slice(0, 7))}</p>}
               {projectCompanies(data, project).length > 1 && <p class="project-date">Continued at {projectCompanies(data, project).slice(1).map(company => company.name).join(', ')}</p>}
               <p>{project.description}</p>
               {project.screenshots[0] && <a class="project-preview" href={'/projects/' + project.id + '/?from=' + area.id} aria-label={'View ' + project.name + ' screenshots'}><img src={screenshotUrl(project.id, project.screenshots[0].file)} alt={project.screenshots[0].alt} loading="lazy" decoding="async" /></a>}

@@ -45,7 +45,6 @@ experience:
       - multisig.event-lifecycle
       - multisig.proposal-workflows
       - celatone.evm-explorer
-      - celatone-core.wasm-verification
   - company: alles-labs
     responsibilities:
       - frontend-lead.team-leadership
@@ -54,6 +53,7 @@ experience:
       - celatone.frontend-leadership
       - celatone.aggregation-api
       - celatone-core.backend-foundation
+      - celatone-core.wasm-verification
       - celatone.contract-tooling
   - company: terraform-labs
     contributions:

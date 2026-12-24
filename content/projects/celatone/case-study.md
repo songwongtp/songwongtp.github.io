@@ -1,14 +1,14 @@
 ## Building Celatone
 
-I was part of Alles Labs’ founding team and led our four-person frontend team. We built an explorer that brought blockchain data and smart contract developer tools into one interface. I worked on the frontend architecture, reviewed code, allocated tasks and coordinated delivery with the blockchain engineers, while continuing to implement features myself.
+As a founding member of Alles Labs, I led a four-person frontend team. We built an explorer that brought blockchain data and smart contract developer tools into one interface. I designed the frontend repository structure, chose tools the team could maintain, and kept building features while planning and delegating work.
 
-I designed the frontend repository structure and chose technologies with the team's experience and long-term maintainability in mind. I personally refactored shared React components and tables, negotiated delivery timelines, prioritized and delegated tasks, and reviewed PRs. I continued providing technical direction for the frontend at Initia until I moved into backend engineering.
+As the product grew, I refactored shared React components, consolidated duplicated functionality and addressed circular imports. I worked with the blockchain engineers on API requirements and coordinated delivery across the two disciplines.
 
 ## Expanding to more networks
 
 Supporting Terra, Osmosis, Neutron, Sei and Initia meant dealing with different transaction types, data sources and contract interfaces. I developed shared React components, worked on network integrations and introduced dynamic theming to reuse the explorer UI across chains.
 
-By June 2024, Celatone served five paying chains. Combined monthly active users across its analytics properties, excluding documentation, reached 126,228 in January 2024 and totaled 73,119 in May 2024.
+By June 2024, Celatone served five paying networks. Its analytics properties reported a combined 126,228 monthly active users in January 2024 and 73,119 in May 2024. The counts exclude documentation and were not deduplicated across properties.
 
 ## Developer tools
 

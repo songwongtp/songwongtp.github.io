@@ -5,7 +5,7 @@ description: A protocol for lending and borrowing digital assets, under
   development at Terraform Labs during my time there.
 contributions:
   - id: protocol-development
-    summary: Worked on the development of a lending and borrowing protocol.
+    summary: Implemented lending features, worked on lending and loss calculations, and reviewed code and tests while the protocol was in development.
     roles:
       - company: terraform-labs
         role: smart-contract-engineer
