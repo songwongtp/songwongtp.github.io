@@ -110,6 +110,17 @@ try {
               Math.abs(element.getBoundingClientRect().left - labelLeft));
           }));
         if (companyAlignment.some(offset => offset > 1)) throw new Error('Company content should align with the organization name');
+        const sectionInsets = await page.locator('main > .section:not(#projects)').evaluateAll(sections =>
+          sections.flatMap(section => {
+            const bounds = section.getBoundingClientRect();
+            return [...section.children].filter(child => !child.classList.contains('section-head')).map(child => {
+              const body = child.getBoundingClientRect();
+              return [Math.round(body.left - bounds.left), Math.round(bounds.right - body.right)];
+            });
+          }));
+        if (sectionInsets.some(([left, right]) => left < 1 || left !== right)) {
+          throw new Error('Non-project sections need consistent horizontal content insets');
+        }
         const institutionGroups = page.locator('#education > .education-institution');
         if (await institutionGroups.count() !== institutions.length) throw new Error('Incorrect education institution grouping');
         for (let i = 0; i < institutions.length; i++) {
