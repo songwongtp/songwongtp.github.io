@@ -16,7 +16,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .button { display: inline-flex; border: 1px solid var(--accent); border-radius: 4px; padding: 9px 15px; align-items: center; gap: 8px; color: var(--accent); font-weight: 650; text-decoration: none; font-size: 14px; }
 .button.primary { background: var(--accent); color: white; }
 .preview-banner { background: #fff2d4; color: #64451a; font-size: 13px; padding: 9px 0; }
+.hero, .section { --section-body-inset: 12px; }
 .hero { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 48px; align-items: center; padding: 64px 0 54px; border-bottom: 1px solid var(--line); }
+.hero .hero-summary, .hero .actions, .hero-aside { margin-inline: var(--section-body-inset); }
 .eyebrow { color: var(--accent); font-size: 14px; font-weight: 650; letter-spacing: .025em; margin-bottom: 10px; }
 h1 { font-weight: 650; letter-spacing: -.045em; line-height: 1.04; font-size: clamp(42px, 7vw, 78px); margin: 0 0 20px; }
 h2 { font-size: clamp(27px, 3.5vw, 38px); letter-spacing: -.03em; line-height: 1.2; font-weight: 650; margin: 0; }
@@ -65,7 +67,7 @@ details[open]:not([data-closing]) > summary::before { transform: translateY(-50%
 .more { margin-top: 16px; }
 details + .more { margin-top: 4px; }
 .role-details summary { font-size: 14px; }
-.section { --section-body-inset: 12px; padding: 44px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 16px; }
+.section { padding: 44px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 16px; }
 .section:not(#projects) > :not(.section-head) { margin-inline: var(--section-body-inset); }
 .section-head { margin-bottom: 24px; display: flex; gap: 18px; justify-content: space-between; align-items: baseline; }
 .section-head p { font-size: 15px; color: var(--muted); margin: 0; }
@@ -216,7 +218,8 @@ details > .secondary-grid { margin-inline-start: calc(-1 * var(--entry-inset)); 
   .hero-aside { padding-left: 15px; gap: 16px; }
   .hero-aside strong { font-size: 16px; }
   .hero-summary { font-size: 16px; }
-  .section { --section-body-inset: 8px; padding: 30px 0; }
+  .hero, .section { --section-body-inset: 8px; }
+  .section { padding: 30px 0; }
   .section-head { flex-direction: column; gap: 7px; margin-bottom: 16px; }
   .company { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px 0; }
   .company > div:first-child > h3 + .date { margin-top: 10px; }

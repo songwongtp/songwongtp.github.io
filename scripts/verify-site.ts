@@ -121,6 +121,22 @@ try {
         if (sectionInsets.some(([left, right]) => left < 1 || left !== right)) {
           throw new Error('Non-project sections need consistent horizontal content insets');
         }
+        const heroInsets = await page.locator('.hero .hero-summary, .hero .actions, .hero-aside').evaluateAll(elements =>
+          elements.map(element => {
+            const style = getComputedStyle(element);
+            return [parseFloat(style.marginInlineStart), parseFloat(style.marginInlineEnd)];
+          }));
+        const inset = sectionInsets[0]?.[0];
+        if (heroInsets.some(([left, right]) => left !== inset || right !== inset)) {
+          throw new Error('Hero content should use the same horizontal inset as other sections');
+        }
+        for (const { url, label } of data.profile.links.filter(link => new URL(link.url).hostname === 'github.com')) {
+          const link = page.locator('.profile-links').getByRole('link', { name: label, exact: true });
+          if (await link.count() !== 1 || await link.getAttribute('href') !== url ||
+              (await link.innerText()).trim() || await link.locator('svg').count() !== 1) {
+            throw new Error('GitHub profile link should be an accessible icon-only link');
+          }
+        }
         const institutionGroups = page.locator('#education > .education-institution');
         if (await institutionGroups.count() !== institutions.length) throw new Error('Incorrect education institution grouping');
         for (let i = 0; i < institutions.length; i++) {

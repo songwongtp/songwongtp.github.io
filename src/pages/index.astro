@@ -67,7 +67,7 @@ const tabs = featured.length ? [{ id: 'selected', name: 'Selected' }, ...project
       {profile.headline && <p class="eyebrow">{profile.headline}</p>}
       <h1>{profile.name}</h1>
       {profile.links.length > 0 && <div class="profile-links">
-        {profile.links.map(link => <ExternalLink url={link.url} label={link.label} showLabel />)}
+        {profile.links.map(link => <ExternalLink url={link.url} label={link.label} />)}
       </div>}
       <div class="hero-summary">{intro.map(paragraph => <p>{paragraph}</p>)}</div>
       {projects.length > 0 && <div class="actions">
