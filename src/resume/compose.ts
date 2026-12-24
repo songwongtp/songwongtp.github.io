@@ -13,6 +13,9 @@ export function composeResume(data: CareerData, config: ResumeConfig, contact?: 
     return {
       name: company.name,
       period: formatPeriod(company.period),
+      acquiredBy: data.experience.find(other => company.relationships.some(relation => relation.type === 'acquired-by' && relation.company === other.id))?.name,
+      projectsFirst: entry.projectsFirst,
+      preferPageBreakBefore: entry.preferPageBreakBefore,
       roles: groupRoles(roles).map(group => {
         const responsibilities = group.roles.flatMap(role => role.responsibilities
           .filter(value => !entry.responsibilities || entry.responsibilities.includes(role.id + '.' + value.id))
@@ -38,6 +41,8 @@ export function composeResume(data: CareerData, config: ResumeConfig, contact?: 
     links: [...website, ...data.profile.links, ...(contact?.links ?? [])].filter((link, i, links) => links.findIndex(other => other.url === link.url) === i),
     education: config.education ? data.education.map(item => ({ ...item, dateLabel: item.date ? formatDate(item.date) : '' })) : [],
     publications: config.publications ? data.publications.filter(item => item.credit === 'coauthor') : [],
+    summarizePublications: config.publications === 'summary',
+    researchUrl: data.profile.website ? new URL('#research', data.profile.website).href : undefined,
     research: config.research.map(key => data.research.find(item => item.id === key)!),
     teaching: config.teaching ? data.teaching : [],
     academicSectionsAfterExperience: config.academicSectionsAfterExperience,

@@ -21,18 +21,13 @@ pnpm dev
 pnpm validate
 pnpm check
 pnpm test
-pnpm resume:generate backend --site
 pnpm build
 pnpm verify:site
 ```
 
-The Astro site is generated into `dist/`. Set `resumeDownload: true` in
-`content/profile.yaml` to generate and expose a public résumé using
-`pnpm resume:generate backend --site`. The download is currently disabled.
-Generate a local PDF using `pnpm resume:generate backend <output-path>`.
-`pnpm resume:generate fullstack` and `pnpm resume:generate tech-lead` render
-the alternative configurations. Generated PDFs are ignored by Git and
-built during deployment.
+The Astro site is generated into `dist/`. Public résumé downloads are
+disabled. Keep generated PDFs outside this repository and its Pages output.
+The reusable renderer accepts local configuration through `CAREER_RESUMES_DIR`.
 
 ## Content
 
@@ -80,10 +75,15 @@ The career data loader validates structured YAML in `content/`.
 
 The role references in a contribution are ordered with the principal role
 first. A résumé configuration in `resumes/<variant>.yaml` selects companies,
-roles, contributions, responsibilities and skills using IDs. To tailor text,
-use `wording` keyed by selected contribution IDs.
-Set `academicSectionsAfterExperience: true` to place publications, research
-and teaching after professional experience and honors in a role-specific résumé.
+roles, contributions, responsibilities and skills using IDs. Public variant
+files hold generic selections. Keep résumé wording overrides keyed by selected
+contribution IDs in the private caller's configurations.
+Set `projectsFirst: true` on a company selection to lead with project work.
+Use `preferPageBreakBefore: true` on a company selection to prefer a page break
+before it when both pages fit at the usual margins.
+Set `academicSectionsAfterExperience: true` to place technical skills, honors
+and academic sections after experience. Set `publications: summary` for a
+compact co-authorship and research summary linked to the portfolio.
 
 Experience summaries keep the main role responsibilities visible and make named project
 contributions expandable within each role. Linked project
@@ -107,5 +107,5 @@ reviewed configuration with
 The caller supplies reviewed contact information. The renderer never
 requires access to a separate repository.
 
-GitHub Actions validates, tests, generates the optional public backend PDF
-and deploys the static build through GitHub Pages.
+GitHub Actions validates, tests and deploys the static build through GitHub
+Pages. The workflow checks that the output contains no PDFs before uploading it.

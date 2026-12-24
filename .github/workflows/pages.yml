@@ -29,9 +29,10 @@ jobs:
       - run: pnpm check
       - run: pnpm test
       - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm resume:generate backend --site
       - run: pnpm build
       - run: pnpm verify:site
+      - name: Check that Pages output contains no PDFs
+        run: test -z "$(find dist -type f -iname '*.pdf' -print -quit)"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

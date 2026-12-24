@@ -80,6 +80,13 @@ test('renders coauthored citations and selected research in a résumé', () => {
     assert.ok(reordered.indexOf('<h2>Experience</h2>') < reordered.indexOf(`<h2>${heading}</h2>`));
     assert.ok(reordered.indexOf('<h2>Honors and achievements</h2>') < reordered.indexOf(`<h2>${heading}</h2>`));
   }
+  data.profile.website = 'https://example.com/';
+  const compact = renderResumeHtml(composeResume(data, { ...config, publications:'summary', academicSectionsAfterExperience:true }));
+  assert.match(compact, /Co-authored 1 publication · Conference \(2022\)\./);
+  assert.match(compact, /href="https:\/\/example\.com\/#research"/);
+  assert.match(compact, /Sample thesis\./);
+  assert.doesNotMatch(compact, /Sample paper|Acknowledged paper|Research summary\./);
+  assert.ok(compact.indexOf('<h2>Technical skills</h2>') < compact.indexOf('<h2>Honors and achievements</h2>'));
   assert.throws(() => validateResume(data, { ...config, research:['missing'] }), /résumé research/);
 });
 test('rejects broken case-study routes and heading anchors', () => {
@@ -150,6 +157,19 @@ test('groups selected contributions under their project name', () => {
   const html = renderResumeHtml(composed);
   assert.equal((html.match(/<strong>Example project<\/strong>/g) ?? []).length, 1);
   assert.match(html, /<li>Added regression tests\.<\/li>/);
+});
+test('supports an opt-in project-first order and preferred company page break', () => {
+  const data = example();
+  data.experience[0].roles[0].responsibilities.push({ id:'review', summary:'Reviewed work.', review:'reviewed' });
+  const config = selection();
+  const standard = renderResumeHtml(composeResume(data, config));
+  assert.ok(standard.indexOf('Reviewed work.') < standard.indexOf('Implemented a sample feature.'));
+  assert.doesNotMatch(standard, /data-preferred-page-break/);
+  config.experience[0].projectsFirst = true;
+  config.experience[0].preferPageBreakBefore = true;
+  const adjusted = renderResumeHtml(composeResume(data, config));
+  assert.ok(adjusted.indexOf('Implemented a sample feature.') < adjusted.indexOf('Reviewed work.'));
+  assert.match(adjusted, /<article data-preferred-page-break>/);
 });
 test('groups consecutive roles without losing role transitions or project contributions', () => {
   const data = example();

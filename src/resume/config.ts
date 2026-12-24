@@ -8,13 +8,15 @@ const selection = z.strictObject({
   roles: z.array(id).min(1).optional(),
   contributions: z.array(reference).optional(),
   responsibilities: z.array(reference).optional(),
+  projectsFirst: z.boolean().optional(),
+  preferPageBreakBefore: z.boolean().optional(),
 });
 export const resumeSchema = z.strictObject({
   id, name: z.string().min(1), review,
   experience: z.array(selection), skills: z.array(id),
   education: z.boolean().default(true),
   achievements: z.union([z.boolean(), z.array(id)]).default(true),
-  publications: z.boolean().default(true),
+  publications: z.union([z.boolean(), z.literal('summary')]).default(true),
   research: z.array(id).default([]),
   teaching: z.boolean().default(false),
   academicSectionsAfterExperience: z.boolean().default(false),
