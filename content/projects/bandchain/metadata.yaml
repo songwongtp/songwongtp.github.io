@@ -13,7 +13,7 @@ references:
     url: https://github.com/bandprotocol/chain
 contributions:
   - id: protocol-compatibility
-    summary: I worked on BandChain’s Go components, including IBC packet and message
+    summary: Worked on BandChain’s Go components, including IBC packet and message
       validation, EVM-compatible oracle proofs, the RPC client and regression
       tests.
     details:

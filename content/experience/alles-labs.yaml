@@ -14,9 +14,9 @@ roles:
   - id: frontend-lead
     title: Frontend Lead (Founding Member)
     summary: |-
-      I led a four-person frontend team building Celatone. I designed the frontend architecture, chose tools we could maintain and worked on shared React components.
+      I led the four-person frontend team building Celatone, designing the frontend architecture and choosing tools we could maintain while continuing to work on shared React components.
 
-      I interviewed candidates, reviewed take-home work and planned onboarding for new engineers. I also gave monthly feedback.
+      Beyond the technical work, I helped bring new engineers into the team, from interviewing candidates and reviewing take-home work to planning onboarding. I gave team members monthly feedback.
     period:
       start: 2022-12
       end: 2024-06

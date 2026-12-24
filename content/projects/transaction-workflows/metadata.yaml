@@ -17,9 +17,9 @@ technologies:
   - sql
 contributions:
   - id: recovery
-    summary: I designed the service and built Go workers that process multi-step
-      transactions, check uncertain outcomes and resume from saved progress.
-      I also tested failure cases.
+    summary: Designed the service and built Go workers that process multi-step
+      transactions, check uncertain outcomes and resume from saved progress,
+      with tests covering failure cases.
     roles: &a1
       - company: initia-labs
         role: backend-lead
@@ -32,8 +32,8 @@ contributions:
     references: []
     review: reviewed
   - id: resource-accounting
-    summary: I coordinated work on each account so independent accounts could process
-      transactions in parallel. I used PostgreSQL transactions for resource accounting.
+    summary: Coordinated work on each account so independent accounts could process
+      transactions in parallel. Implemented transactional resource accounting in PostgreSQL.
     roles: *a1
     technologies:
       - go
@@ -45,7 +45,7 @@ contributions:
     references: []
     review: reviewed
   - id: integration-testing
-    summary: I introduced reusable PostgreSQL templates with migrations applied and helped
+    summary: Introduced reusable PostgreSQL templates with migrations applied and helped
       refine CI partitioning. Our team cut turnaround for the separate changed-package PR
       workflow by 71%.
     outcome: Our team cut median CI feedback time for the full test suite on the main branch by 52%.

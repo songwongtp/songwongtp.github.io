@@ -1,18 +1,16 @@
 ## Recovering interrupted transactions
 
-I designed Deposit in Go. A transfer can go through even if we never get a response, so I built workers that check whether it went through before resuming from saved progress. I limited automatic retries to recognized failure cases.
+A transfer can go through even if we never get a response. When I designed Deposit in Go, I built workers that check whether a transfer completed before resuming from saved progress, and limited automatic retries to recognized failure cases.
 
 ## Keeping state consistent
 
-I coordinated work on the same account while allowing independent accounts to process transactions in parallel.
-
-I also implemented transactional resource accounting in PostgreSQL, added migrations and saved retry decisions.
+I coordinated work per account so transactions on independent accounts could run in parallel. Separately, I implemented transactional resource accounting in PostgreSQL, added migrations and saved retry decisions.
 
 ## Faster integration tests
 
-Our integration tests were slow enough that I suggested we look for the bottleneck. We found that many tests were repeating the same database setup.
+When integration tests were taking too long, I suggested investigating where the time was going. We found that many tests repeated the same database setup.
 
-I introduced reusable PostgreSQL templates with migrations already applied and helped refine how we split the tests in CI. We kept test isolation and migration checks. As part of the same effort, the team changed test selection to run relevant tests on pull requests and the full suite after merging.
+To avoid repeated setup, I introduced reusable PostgreSQL templates with migrations already applied and helped refine how we split the tests in CI, keeping test isolation and migration checks. The team also changed test selection to run relevant tests on pull requests and the full suite after merging.
 
 | Context | Workload | Reported reduction |
 | --- | --- | ---: |

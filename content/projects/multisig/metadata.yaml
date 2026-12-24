@@ -17,9 +17,9 @@ technologies:
   - postgresql
 contributions:
   - id: proposal-workflows
-    summary: I led frontend development for Initia Multisig, designed the initial frontend,
+    summary: Led frontend development for Initia Multisig, designed the initial frontend,
       API and database and built proposal creation and signing flows with backend integration.
-      I planned and delegated work for the product, which initially supported nine rollups.
+      Planned and delegated work for the product, which initially supported nine rollups.
     details:
       - Estimated and negotiated delivery timelines, prioritized tasks and reviewed PRs.
       - Selected technologies based on team experience and maintainability.
@@ -36,7 +36,7 @@ contributions:
     references: []
     review: reviewed
   - id: event-lifecycle
-    summary: I extended the backend to index, validate and store proposal events and
+    summary: Extended the backend to index, validate and store proposal events and
       added paginated history for the approval workflows.
     roles:
       - company: initia-labs

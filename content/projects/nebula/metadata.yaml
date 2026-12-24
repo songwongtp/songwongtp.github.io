@@ -13,7 +13,7 @@ references:
     url: https://github.com/nebula-protocol/nebula-contracts
 contributions:
   - id: contract-compatibility
-    summary: I worked on Rust/CosmWasm contracts for decentralized asset indices,
+    summary: Worked on Rust/CosmWasm contracts for decentralized asset indices,
       adding rebalancing penalty queries, fixing reward calculation
       inconsistencies and writing tests.
     roles:
@@ -28,7 +28,7 @@ contributions:
     references: []
     review: reviewed
   - id: penalty-queries
-    summary: I added queries for rebalancing penalties and portfolio imbalances, along
+    summary: Added queries for rebalancing penalties and portfolio imbalances, along
       with response types and tests.
     roles:
       - company: terraform-labs
@@ -43,7 +43,7 @@ contributions:
     references: []
     review: reviewed
   - id: rewards-correctness
-    summary: I fixed inconsistencies between the rewards reported by queries and the
+    summary: Fixed inconsistencies between the rewards reported by queries and the
       amounts users could withdraw, and added regression tests.
     roles:
       - company: terraform-labs
@@ -57,7 +57,7 @@ contributions:
     references: []
     review: reviewed
   - id: interface-documentation
-    summary: I documented the public interfaces for cluster, governance, staking,
+    summary: Documented the public interfaces for cluster, governance, staking,
       incentive, custody and oracle contracts.
     roles:
       - company: terraform-labs

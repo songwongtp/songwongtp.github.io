@@ -2,9 +2,9 @@ id: songwong-tasneeyapant
 name: Songwong Tasneeyapant
 headline: Backend engineer and technical lead
 summary: |-
-  I’m a software engineer based in Thailand. I lead the backend team at Initia Labs, where I build services in Go and TypeScript. One question I’ve had to tackle is how to tell whether a transfer went through when an external service never responds.
+  I’m a software engineer based in Thailand, leading the backend team at Initia Labs and building services in Go and TypeScript. One problem I’ve worked on is figuring out whether a transfer went through when an external service never responds.
 
-  I started with competitive programming and went on to do machine learning research at UW–Madison. I later helped start Alles Labs and led frontend development for Celatone before moving into backend engineering at Initia.
+  I started with competitive programming and went on to do machine learning research at UW–Madison. After helping start Alles Labs, I led frontend development for Celatone before moving into backend engineering at Initia.
 location: Thailand
 website: https://songwongtp.github.io/
 links:

@@ -19,8 +19,8 @@ references:
     url: https://github.com/initia-labs/core-indexer
 contributions:
   - id: event-processing
-    summary: I wrote Go processors for block, account, validator and governance data
-      in an indexer our team designed. I refactored event processing, added retries
+    summary: Wrote Go processors for block, account, validator and governance data
+      in a team-designed indexer, then refactored event processing, added retries
       and updated database schemas.
     roles:
       - company: initia-labs
@@ -37,9 +37,9 @@ contributions:
     references: []
     review: reviewed
   - id: cache-and-pagination
-    summary: I limited the cache by bytes because transaction responses vary in size,
-      and capped concurrent upstream requests. I also added SQL pagination with
-      stable ordering.
+    summary: Capped the cache by total bytes because transaction responses vary in size,
+      and limited concurrent upstream requests. Moved selected queries to SQL
+      pagination with stable ordering.
     outcome: Stable SQL pagination limits the records retrieved for each page.
     roles:
       - *a1

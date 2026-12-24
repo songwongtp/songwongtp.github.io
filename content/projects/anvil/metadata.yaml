@@ -17,7 +17,7 @@ technologies:
   - stripe
 contributions:
   - id: billing
-    summary: I designed usage-based billing in Go with Stripe and PostgreSQL, implemented
+    summary: Designed usage-based billing in Go with Stripe and PostgreSQL, implemented
       reconciliation across billing periods and checked draft invoices against expected usage.
     details:
       - Validated how draft invoices reflected resources added or removed during a billing period.
@@ -35,7 +35,7 @@ contributions:
     references: []
     review: reviewed
   - id: service-integration
-    summary: I extended the Kubernetes-backed rollup management service to handle
+    summary: Extended the Kubernetes-backed rollup management service to handle
       deployment and maintenance states and integrate rollup indexer services.
     roles:
       - company: initia-labs

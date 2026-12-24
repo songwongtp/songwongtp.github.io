@@ -23,7 +23,7 @@ references:
     url: https://github.com/alleslabs/celatone-frontend
 contributions:
   - id: explorer
-    summary: I built shared React and Next.js components, themes and developer tools.
+    summary: Built shared React and Next.js components, themes and developer tools.
       Celatone served five paying networks by June 2024.
     outcome: Five paying networks by June 2024.
     roles: &a1
@@ -40,7 +40,7 @@ contributions:
     references: []
     review: reviewed
   - id: aggregation-api
-    summary: I built explorer APIs in NestJS that combine indexed records with live node
+    summary: Built explorer APIs in NestJS that combine indexed records with live node
       responses and support pagination and network-specific queries.
     roles: *a1
     technologies:
@@ -52,9 +52,9 @@ contributions:
     references: []
     review: reviewed
   - id: frontend-leadership
-    summary: I designed Celatone’s frontend repository structure and refactored shared
-      React components and tables. I also planned and delegated frontend work at both
-      Alles Labs and Initia until I moved into backend engineering.
+    summary: Designed Celatone’s frontend repository structure and refactored shared
+      React components and tables while planning and delegating frontend work at both
+      Alles Labs and Initia until moving into backend engineering.
     details:
       - Estimated and negotiated delivery timelines, prioritized work and reviewed PRs.
       - Chose technologies based on team experience and long-term maintainability.
@@ -75,7 +75,7 @@ contributions:
     references: []
     review: reviewed
   - id: contract-tooling
-    summary: I built tools to inspect, query and interact with smart contracts across
+    summary: Built tools to inspect, query and interact with smart contracts across
       different networks.
     roles:
       - *a2
@@ -91,7 +91,7 @@ contributions:
     references: []
     review: reviewed
   - id: evm-explorer
-    summary: I added support for EVM transactions and contracts in the explorer,
+    summary: Added support for EVM transactions and contracts in the explorer,
       including contract verification.
     roles:
       - *a3

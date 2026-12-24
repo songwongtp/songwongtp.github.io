@@ -13,7 +13,7 @@ references:
     url: https://github.com/bandprotocol/owasm
 contributions:
   - id: execution-telemetry
-    summary: I measured WebAssembly script preparation and execution separately, updated
+    summary: Measured WebAssembly script preparation and execution separately, updated
       the Go and Rust interfaces and integrated the timings into BandChain with
       runtime tests.
     roles:

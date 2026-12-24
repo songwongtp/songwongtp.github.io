@@ -8,8 +8,9 @@ review: reviewed
 roles:
   - id: smart-contract-engineer
     title: Smart Contract Engineer
-    summary: I worked on two protocols in development. At Nebula, I fixed a mismatch
-      between reported and withdrawable rewards and added regression tests.
+    summary: I worked on two protocols while they were in development. My work on Nebula
+      included fixing a mismatch between reported and withdrawable rewards and
+      adding regression tests.
     period:
       start: 2022-02
       end: 2022-12

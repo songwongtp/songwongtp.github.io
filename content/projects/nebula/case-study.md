@@ -6,7 +6,7 @@ Nebula was a protocol under development on Terra. Its asset baskets, called clus
 
 I added queries for rebalancing penalties and portfolio imbalances, along with the response types and tests. This made penalty information available to callers before they exercised the related contract operations.
 
-I also fixed a discrepancy between the rewards returned by queries and the amounts users could withdraw. I added regression tests for reward logic and updated staking, oracle and incentive custody tests and fixtures.
+I also fixed a discrepancy between the rewards returned by queries and the amounts users could withdraw, adding regression tests for reward logic and updating staking, oracle and incentive custody tests and fixtures.
 
 ## Contract interfaces
 

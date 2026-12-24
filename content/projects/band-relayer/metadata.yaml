@@ -12,7 +12,7 @@ references:
     url: https://github.com/bandprotocol/relayer
 contributions:
   - id: relay-integration
-    summary: I adapted the IBC relayer for BandChain, extracting packet sequences from
+    summary: Adapted the IBC relayer for BandChain, extracting packet sequences from
       blockchain events and updating cross-chain integration scripts.
     details:
       - Added BandChain configuration and updated the integration examples.
