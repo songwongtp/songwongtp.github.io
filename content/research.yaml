@@ -6,8 +6,8 @@
     start: 2019-05
     end: 2021-05
   kind: project
-  description: Worked on making transformer models more efficient for object
-    detection during my master's research.
+  description: Studied how to make transformer models more efficient for object detection
+    as part of a master’s research project.
   review: reviewed
 - id: white-matter-hyperintensities
   title: 3D medical image segmentation
@@ -17,8 +17,8 @@
     start: 2019-05
     end: 2021-05
   kind: project
-  description: Worked on 3D medical image segmentation to identify white matter
-    hyperintensities.
+  description: Contributed to research on 3D medical image segmentation to identify white
+    matter hyperintensities.
   review: reviewed
 - id: lightweight-object-detection-thesis
   title: Light Weight Object Detection for Small-Form-Factor Devices

@@ -9,9 +9,9 @@ roles:
     group: backend
     title: Backend Lead
     summary: |-
-      I set technical direction for 3–4 backend engineers and work with the team to decide what fits within a delivery timeline. I review specifications and code, help engineers work through blockers and give feedback every six months.
+      I set technical direction for 3–4 backend engineers, work with the team on delivery scope and review specifications and code. I designed Deposit, Router API and Anvil’s billing component.
 
-      I also stay hands-on. I designed Deposit, Router API and Anvil’s billing component, and started a team effort to shorten integration-test feedback.
+      When integration tests were slow, I started a team investigation. We found repeated database setup, so I introduced reusable PostgreSQL templates with migrations applied. Our team cut median full-suite CI feedback time on the main branch by 52%.
     period:
       start: 2025-07
       approximate: false

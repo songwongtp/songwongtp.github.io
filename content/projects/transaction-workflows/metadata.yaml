@@ -45,11 +45,10 @@ contributions:
     references: []
     review: reviewed
   - id: integration-testing
-    summary: I started a team effort to speed up integration tests, introduced reusable
-      PostgreSQL templates with migrations applied and helped refine CI partitioning.
-      Our team cut median CI feedback time for the full suite on main by 52%. The separate
-      changed-package PR workflow turnaround fell 71%.
-    outcome: Our team cut median CI feedback time for the full test suite on main by 52%.
+    summary: I introduced reusable PostgreSQL templates with migrations applied and helped
+      refine CI partitioning. Our team cut turnaround for the separate changed-package PR
+      workflow by 71%.
+    outcome: Our team cut median CI feedback time for the full test suite on the main branch by 52%.
     details:
       - A local benchmark of the migrated templates reported 55% lower full-suite
         race-test runtime and 75% lower store-suite runtime.

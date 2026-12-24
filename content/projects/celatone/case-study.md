@@ -8,7 +8,7 @@ As the product grew, I refactored shared React components and tables. I brought 
 
 Supporting Terra, Osmosis, Neutron, Sei and Initia meant dealing with different transaction types, data sources and contract interfaces. I worked on the network integrations and built React components we could reuse. Dynamic theming let us adapt the look of the explorer for each network.
 
-By June 2024, Celatone served five paying networks. Its analytics properties reported a combined 126,228 monthly active users in January 2024 and 73,119 in May 2024. The counts exclude documentation and were not deduplicated across properties.
+By June 2024, Celatone served five paying networks. In May 2024, Celatone’s analytics properties reported a combined 73,119 monthly active users. The count excluded documentation and wasn’t deduplicated across properties.
 
 ## Developer tools
 

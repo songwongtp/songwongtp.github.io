@@ -1,6 +1,6 @@
 ## Turning events into queryable data
 
-Core Indexer turns blockchain events into PostgreSQL records that applications such as Initia Scan can query. Our team designed the Go service. As a Backend Engineer, I implemented processors for blocks, accounts, validators and governance.
+Our team designed the Go service for applications such as Initia Scan. As a Backend Engineer, I implemented processors for blocks, accounts, validators and governance.
 
 I continued working on the indexer as backend lead, refactoring event processing, adding retries and updating database schemas. One migration widened the integer type used for block heights so the schema could accommodate longer-lived networks.
 
