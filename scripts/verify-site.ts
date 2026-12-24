@@ -88,6 +88,18 @@ try {
         for (const company of data.experience) {
           await verifyOrganizationHeading(page.locator('#experience-' + company.id + ' > div:first-child > h3'), company.name, employerOrganizations[company.id]);
         }
+        const employerMarkLayouts = await page.locator('#experience .company > div:first-child > h3').evaluateAll(headings =>
+          headings.flatMap(heading => {
+            const mark = heading.querySelector('.organization-mark');
+            const label = heading.querySelector('.organization-label');
+            if (!mark || !label) return [];
+            const icon = mark.getBoundingClientRect();
+            const labelBox = label.getBoundingClientRect();
+            const date = heading.nextElementSibling!.getBoundingClientRect();
+            return [JSON.stringify([icon.width, icon.height, Math.round(labelBox.left - icon.right),
+              Math.round(date.top - heading.getBoundingClientRect().bottom)])];
+          }));
+        if (new Set(employerMarkLayouts).size > 1) throw new Error('Inconsistent employer logo alignment or date spacing');
         const institutionGroups = page.locator('#education > .education-institution');
         if (await institutionGroups.count() !== institutions.length) throw new Error('Incorrect education institution grouping');
         for (let i = 0; i < institutions.length; i++) {

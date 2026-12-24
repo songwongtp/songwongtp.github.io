@@ -17,22 +17,22 @@ const mark = organization?.mark;
 
 <style>
   .organization-name {
+    --mark-size: 32px;
+    --mark-gap: 12px;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--mark-gap);
     max-width: 100%;
   }
   .organization-mark {
-    --mark-size: 32px;
+    box-sizing: border-box;
     flex: 0 0 auto;
     width: var(--mark-size);
     height: var(--mark-size);
     object-fit: contain;
   }
   .half-mark-clearance {
-    --mark-size: 28px;
-    margin-block: calc(var(--mark-size) / 2);
-    margin-inline-end: calc(var(--mark-size) / 2);
+    padding: 2px;
   }
   .organization-label { min-width: 0; overflow-wrap: anywhere; }
   a.organization-name:focus-visible .organization-label,
@@ -41,7 +41,6 @@ const mark = organization?.mark;
     text-underline-offset: 3px;
   }
   @media (max-width: 740px) {
-    .organization-mark { --mark-size: 28px; }
-    .half-mark-clearance { --mark-size: 24px; }
+    .organization-name { --mark-size: 28px; --mark-gap: 10px; }
   }
 </style>

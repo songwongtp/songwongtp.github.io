@@ -72,6 +72,7 @@ details + .more { margin-top: 4px; }
 .company:first-of-type { border-top: 0; padding-top: 0; }
 .company:last-of-type { padding-bottom: 0; }
 .date { font-size: 13px; color: var(--muted); font-weight: 500; margin-top: 5px; }
+.company > div:first-child > h3 + .date { margin-top: 12px; }
 .role-period-note { display: inline-block; max-width: 100%; }
 .role + .role { margin-top: 22px; }
 .role h4 { font-size: 16px; color: var(--ink); font-weight: 650; margin: 0; }
@@ -214,6 +215,7 @@ details > .secondary-grid { margin-inline-start: calc(-1 * var(--entry-inset)); 
   .section { padding: 30px 0; }
   .section-head { flex-direction: column; gap: 7px; margin-bottom: 16px; }
   .company { grid-template-columns: 1fr; gap: 12px; padding: 16px 0; }
+  .company > div:first-child > h3 + .date { margin-top: 10px; }
   .project-grid, .secondary-grid, .skills-grid, .coursework-list { grid-template-columns: 1fr; }
   .project-tabs { width: 100%; gap: 2px; }
   .project-tabs button { flex: 1; min-width: 0; padding: 9px 4px; font-size: 13px; line-height: 1.35; text-wrap: balance; }
