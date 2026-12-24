@@ -28,5 +28,6 @@ export const employerOrganizations: Readonly<Partial<Record<string, Organization
 export const institutionOrganizations: Readonly<Partial<Record<string, OrganizationPresentation>>> = {
   'University of Wisconsin–Madison': {
     url: 'https://www.wisc.edu/',
+    mark: { src: '/organization-marks/education.svg' },
   },
 };

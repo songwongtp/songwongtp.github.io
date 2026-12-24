@@ -95,8 +95,9 @@ mapping in `src/site/organizations.ts`.
 - Band Protocol — standalone `band-logomark.svg` from the official
   [Brand Assets & Guidelines](https://www.bandprotocol.com/brand-assets),
   with half-mark clearance and the original color.
-- UW–Madison — linked institution name. External use of the crest requires
-  institutional approval under the [logo usage guidelines](https://brand.wisc.edu/visual-identity/logos/usage/).
+- UW–Madison — generic graduation-cap outline in
+  [Badger Red](https://brand.wisc.edu/visual-identity/colors/). External use of the
+  official crest requires approval under the [logo usage guidelines](https://brand.wisc.edu/visual-identity/logos/usage/).
 
 The organization marks identify the respective employers in their experience
 entries. Their proportions and colors are preserved. Employer marks use a
