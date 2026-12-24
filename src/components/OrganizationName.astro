@@ -1,0 +1,47 @@
+---
+import type { OrganizationPresentation } from '../site/organizations.ts';
+
+interface Props {
+  name: string;
+  organization?: OrganizationPresentation;
+}
+const { name, organization } = Astro.props;
+const Tag = organization?.url ? 'a' : 'span';
+const mark = organization?.mark;
+---
+<Tag class="organization-name" href={organization?.url}>
+  {mark && <img class:list={['organization-mark', { 'half-mark-clearance': mark.halfMarkClearance }]}
+    src={mark.src} width="32" height="32" alt="" />}
+  <span class="organization-label">{name}</span>
+</Tag>
+
+<style>
+  .organization-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+  }
+  .organization-mark {
+    --mark-size: 32px;
+    flex: 0 0 auto;
+    width: var(--mark-size);
+    height: var(--mark-size);
+    object-fit: contain;
+  }
+  .half-mark-clearance {
+    --mark-size: 28px;
+    margin-block: calc(var(--mark-size) / 2);
+    margin-inline-end: calc(var(--mark-size) / 2);
+  }
+  .organization-label { min-width: 0; overflow-wrap: anywhere; }
+  a.organization-name:focus-visible .organization-label,
+  a.organization-name:hover .organization-label {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @media (max-width: 740px) {
+    .organization-mark { --mark-size: 28px; }
+    .half-mark-clearance { --mark-size: 24px; }
+  }
+</style>

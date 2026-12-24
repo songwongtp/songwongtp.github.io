@@ -6,14 +6,21 @@ import type { Project, Role } from '../data/schema.ts';
 import PublicationCitation from '../components/PublicationCitation.astro';
 import ExternalLink from '../components/ExternalLink.astro';
 import Arrow from '../components/Arrow.astro';
+import OrganizationName from '../components/OrganizationName.astro';
+import { employerOrganizations, institutionOrganizations } from '../site/organizations.ts';
 const data = loadCareerData();
 const { profile, experience, education, coursework, publications, research, teaching, achievements, skills } = data;
 const intro = profile.summary.split(/\n\s*\n/);
+const orderedEducation = [...education].sort((a,b)=>(b.date??'').localeCompare(a.date??''));
+const educationInstitutions = [...new Set(orderedEducation.map(item => item.institution))];
 const courseworkInstitutions = [...new Set(coursework.map(group => group.institution))];
 const projects = portfolioProjects(data);
 const authored = publications.filter(item => item.credit === 'coauthor');
 const acknowledged = publications.filter(item => item.credit === 'acknowledged');
-const researchProjects = research.filter(item => item.kind !== 'manuscript');
+const acknowledgedIds = new Set(acknowledged.map(item => item.id));
+const acknowledgedProjects = research.filter(item =>
+  item.kind !== 'manuscript' && item.publications.length > 0 && item.publications.every(id => acknowledgedIds.has(id)));
+const researchProjects = research.filter(item => item.kind !== 'manuscript' && !acknowledgedProjects.includes(item));
 const manuscripts = research.filter(item => item.kind === 'manuscript');
 const hasBothResearchTypes = manuscripts.length > 0 && acknowledged.length > 0;
 const skillNames = new Map(skills.map(skill => [skill.id, skill.name]));
@@ -127,7 +134,7 @@ const tabs = featured.length ? [{ id: 'selected', name: 'Selected' }, ...project
   {experience.length > 0 && <section class="section" id="experience">
     <div class="section-head"><h2>Experience</h2></div>
     {orderedExperience.map(company => <article class="company" id={'experience-' + company.id}>
-      <div><h3>{company.name}</h3><p class="date">{formatPeriod(company.period)}</p>
+      <div><h3><OrganizationName name={company.name} organization={employerOrganizations[company.id]} /></h3><p class="date">{formatPeriod(company.period)}</p>
         {company.relationships.map(relation => <p class="date">{relation.type === 'spin-off' ? 'Spin-off from' : 'Acquired by'} {experience.find(c => c.id === relation.company)?.name}</p>)}
       </div>
       <div>{groupRoles([...company.roles].sort((a,b)=>b.period.start.localeCompare(a.period.start))).map(group => {
@@ -135,7 +142,7 @@ const tabs = featured.length ? [{ id: 'selected', name: 'Selected' }, ...project
         const descriptions = group.roles.flatMap(role => role.summary ? role.summary.split(/\n\s*\n/) : role.responsibilities.map(item => item.summary));
         return <div class="role">
           <h4>{group.title}</h4>
-          {(company.roles.length > 1 || group.period !== formatPeriod(company.period)) && <p class="date">{group.period} {group.note}</p>}
+          {(company.roles.length > 1 || group.period !== formatPeriod(company.period)) && <p class="date">{group.period}{group.note && <>{' '}<span class="role-period-note">{group.note}</span></>}</p>}
           {descriptions.map(description => <p>{description}</p>)}
           {highlights.length > 0 && <details class="role-details">
             <summary>Project contributions ({highlights.length})</summary>
@@ -150,11 +157,14 @@ const tabs = featured.length ? [{ id: 'selected', name: 'Selected' }, ...project
   </section>}
   {education.length + coursework.length + teaching.length > 0 && <section class="section" id="education">
     <div class="section-head"><h2>Education</h2></div>
-    {education.length > 0 && <div class="secondary-grid">
-      {[...education].sort((a,b)=>(b.date??'').localeCompare(a.date??'')).map(item => <div class="entry">
-        <h3>{item.credential}</h3><p>{item.institution}{item.date && ' · ' + formatDate(item.date)}</p>{item.details.map(detail => <p>{detail}</p>)}
-      </div>)}
-    </div>}
+    {educationInstitutions.map(institution => <div class="education-institution">
+      <h3><OrganizationName name={institution} organization={institutionOrganizations[institution]} /></h3>
+      <div class="secondary-grid">
+        {orderedEducation.filter(item => item.institution === institution).map(item => <div class="entry">
+          <h4>{item.credential}</h4>{item.date && <p>{formatDate(item.date)}</p>}{item.details.map(detail => <p>{detail}</p>)}
+        </div>)}
+      </div>
+    </div>)}
     {coursework.length > 0 && <details class="coursework" id="coursework">
       <summary>Coursework</summary>
       <div>{courseworkInstitutions.map(institution => <div class="entry">
@@ -175,13 +185,17 @@ const tabs = featured.length ? [{ id: 'selected', name: 'Selected' }, ...project
     {authored.length > 0 && <div class="research-group"><h3>Publications</h3>
       <ul class="publication-list">{authored.map(item => <li><PublicationCitation publication={item} name={profile.name} /></li>)}</ul>
     </div>}
-    {(manuscripts.length > 0 || acknowledged.length > 0) && <details class="more">
+    {(manuscripts.length > 0 || acknowledged.length > 0) && <details class="more" id={!researchProjects.length && acknowledgedProjects.length ? 'research-projects' : undefined}>
       <summary>{hasBothResearchTypes ? 'Manuscripts and acknowledgments' : manuscripts.length ? 'Manuscripts' : 'Acknowledged research contributions'}</summary>
       {manuscripts.length > 0 && <div class="research-group">{hasBothResearchTypes && <h3>Manuscripts</h3>}
         <ul class="publication-list">{manuscripts.map(item => <li>{item.authors && item.authors.join(', ') + '. '}“{item.title}.”<p class="credit-note">{item.description}</p></li>)}</ul>
       </div>}
       {acknowledged.length > 0 && <div class="research-group">{hasBothResearchTypes && <h3>Acknowledged research contributions</h3>}
-        <ul class="publication-list">{acknowledged.map(item => <li><PublicationCitation publication={item} name={profile.name} />{item.creditNote && <p class="credit-note">{item.creditNote}</p>}</li>)}</ul>
+        <ul class="publication-list">{acknowledged.map(item => <li>
+          <PublicationCitation publication={item} name={profile.name} />
+          {item.creditNote && <p class="credit-note">{item.creditNote}</p>}
+          {acknowledgedProjects.filter(project => project.publications[0] === item.id).map(project => <p class="credit-note">{project.description}</p>)}
+        </li>)}</ul>
       </div>}
     </details>}
     {researchProjects.length > 0 && <details class="more" id="research-projects"><summary>Research projects & thesis</summary>

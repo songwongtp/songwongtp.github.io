@@ -1,11 +1,46 @@
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { extname, join, resolve, relative, sep } from 'node:path';
-import { root } from '../src/data/load.ts';
+import { root, loadCareerData, formatDate } from '../src/data/load.ts';
+import { employerOrganizations, institutionOrganizations, type OrganizationPresentation } from '../src/site/organizations.ts';
 import { existsSync } from 'node:fs';
-import { chromium } from 'playwright';
+import { chromium, type Locator } from 'playwright';
 
 const directory = resolve(process.argv[2] || join(root, 'dist'));
 const origin = 'https://portfolio-preview.invalid';
+const data = loadCareerData();
+const orderedEducation = [...data.education].sort((a,b)=>(b.date??'').localeCompare(a.date??''));
+const institutions = [...new Set(orderedEducation.map(item => item.institution))];
+
+async function verifyOrganizationHeading(heading: Locator, name: string, organization?: OrganizationPresentation) {
+  if (await heading.count() !== 1 || (await heading.innerText()).replace(/\s+/g, ' ').trim() !== name) {
+    throw new Error('Missing or duplicate organization heading: ' + name);
+  }
+  const links = heading.getByRole('link');
+  if (await links.count() !== (organization?.url ? 1 : 0)) throw new Error('Incorrect organization link count: ' + name);
+  if (organization?.url) {
+    const link = heading.getByRole('link', { name, exact: true });
+    if (await link.getAttribute('href') !== organization.url) throw new Error('Incorrect organization link: ' + name);
+    await link.focus();
+    await link.page().keyboard.press('Tab');
+    await link.page().keyboard.press('Shift+Tab');
+    if (!await link.evaluate(element => document.activeElement === element && element.matches(':focus-visible'))) {
+      throw new Error('Organization link keyboard focus failed: ' + name);
+    }
+  }
+  const marks = heading.locator('img');
+  if (await marks.count() !== (organization?.mark ? 1 : 0)) throw new Error('Incorrect organization mark count: ' + name);
+  if (organization?.mark) {
+    if (await marks.getAttribute('src') !== organization.mark.src || await marks.getAttribute('alt') !== '') {
+      throw new Error('Incorrect organization mark: ' + name);
+    }
+    await marks.evaluate(async element => {
+      const mark = element as HTMLImageElement;
+      await mark.decode();
+      if (!mark.naturalWidth || !mark.naturalHeight) throw new Error('Missing organization image');
+    });
+  }
+}
+
 const types: Record<string, string> = { '.html':'text/html', '.css':'text/css', '.js':'text/javascript', '.svg':'image/svg+xml', '.png':'image/png', '.jpg':'image/jpeg', '.webp':'image/webp' };
 async function localPath(url: URL) {
   const path = resolve(directory, '.' + decodeURIComponent(url.pathname));
@@ -36,7 +71,7 @@ try {
       await route.fulfill({ status: 404, body: 'Missing local asset' });
     }
   });
-  for (const viewport of [{width:1440,height:1000},{width:390,height:844}]) {
+  for (const viewport of [{width:1440,height:1000},{width:390,height:844},{width:320,height:780}]) {
     await page.setViewportSize(viewport);
     for (const file of files) {
       const path = '/' + relative(directory, join(file.parentPath, file.name)).split(sep).join('/');
@@ -50,6 +85,38 @@ try {
       }));
       if (!result.heading || result.overflow) throw new Error('Invalid page layout at ' + url + ' (' + viewport.width + 'px)');
       if (url === origin + '/') {
+        for (const company of data.experience) {
+          await verifyOrganizationHeading(page.locator('#experience-' + company.id + ' > div:first-child > h3'), company.name, employerOrganizations[company.id]);
+        }
+        const institutionGroups = page.locator('#education > .education-institution');
+        if (await institutionGroups.count() !== institutions.length) throw new Error('Incorrect education institution grouping');
+        for (let i = 0; i < institutions.length; i++) {
+          const institution = institutions[i];
+          const group = institutionGroups.nth(i);
+          await verifyOrganizationHeading(group.locator(':scope > h3'), institution, institutionOrganizations[institution]);
+          const degrees = orderedEducation.filter(item => item.institution === institution);
+          const entries = group.locator('.secondary-grid > .entry');
+          if (await entries.count() !== degrees.length) throw new Error('Missing degree: ' + institution);
+          for (let j = 0; j < degrees.length; j++) {
+            const degree = degrees[j];
+            const entry = entries.nth(j);
+            const text = await entry.innerText();
+            if (await entry.locator('h4').innerText() !== degree.credential ||
+                (degree.date && !text.includes(formatDate(degree.date))) ||
+                degree.details.some(detail => !text.includes(detail))) throw new Error('Degree details changed: ' + degree.id);
+          }
+        }
+        for (const note of await page.locator('.role-period-note').all()) {
+          const wrapsCleanly = await note.evaluate(element => {
+            const container = element.parentElement!;
+            const range = document.createRange();
+            range.selectNodeContents(container.firstChild!);
+            const period = range.getBoundingClientRect();
+            const previous = element.getBoundingClientRect();
+            return period.width + previous.width <= container.clientWidth || previous.top >= period.bottom;
+          });
+          if (!wrapsCleanly) throw new Error('Previous role note wrapped onto the date line');
+        }
         const tabs = page.getByRole('tab');
         const count = await tabs.count();
         const panelIds = await tabs.evaluateAll(items => items.map(tab => tab.getAttribute('aria-controls')!));
@@ -137,6 +204,15 @@ try {
         if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) {
           throw new Error('Expanded career details overflow at ' + viewport.width + 'px');
         }
+        const acknowledgedIds = new Set(data.publications.filter(paper => paper.credit === 'acknowledged').map(paper => paper.id));
+        for (const project of data.research.filter(item =>
+          item.kind !== 'manuscript' && item.publications.length && item.publications.every(id => acknowledgedIds.has(id)))) {
+          if (await page.locator('#research-projects .entry h4').filter({ hasText: project.title }).count() ||
+              await page.locator('#research .credit-note').filter({ hasText: project.description }).count() !== 1) {
+            throw new Error('Acknowledged project is missing or duplicated: ' + project.id);
+          }
+        }
+
       }
       for (const link of result.links) links.add(link);
       anchors.set(await localPath(new URL(url)), new Set(result.anchors));
@@ -149,5 +225,5 @@ try {
     if (url.hash && anchors.has(path) && !anchors.get(path)!.has(decodeURIComponent(url.hash.slice(1)))) throw new Error('Broken page anchor: ' + url.href);
   }
   if (failed.length) throw new Error('Site resource errors: ' + failed.join(', '));
-  console.log('Verified ' + files.length + ' pages on desktop and mobile, and all local links.');
+  console.log('Verified ' + files.length + ' pages on desktop and mobile (including 320px), and all local links.');
 } finally { await browser.close(); }

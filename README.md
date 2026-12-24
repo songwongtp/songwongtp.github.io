@@ -83,6 +83,23 @@ repository links.
 Normal builds use the repository's own content and reject unresolved facts.
 Do not publish review previews.
 
+## Organization marks
+
+Primary experience and education headings use the site-only organization
+mapping in `src/site/organizations.ts`.
+
+- Alles Labs — `alles_logo_color.svg` from the official
+  [media kit, Logos → Alles Labs → Icon Only](https://alleslabs.notion.site/Alles-Labs-Brand-Assets-5815155b1eb04dfb8c4a4d8fb2145888?pvs=4).
+- Band Protocol — standalone `band-logomark.svg` from the official
+  [Brand Assets & Guidelines](https://www.bandprotocol.com/brand-assets),
+  with half-mark clearance and the original color.
+- Education — a neutral graduation-cap outline. See the
+  [UW–Madison logo usage guidelines](https://brand.wisc.edu/visual-identity/logos/usage/).
+
+The organization marks identify the respective employers in their experience
+entries. Their proportions and colors are preserved. Initia Labs and
+Terraform Labs link to their official sites using text.
+
 ## Deployment
 
 GitHub Actions validates, tests and deploys the static build through GitHub

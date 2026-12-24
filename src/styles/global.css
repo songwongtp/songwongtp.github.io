@@ -72,6 +72,7 @@ details + .more { margin-top: 4px; }
 .company:first-of-type { border-top: 0; padding-top: 0; }
 .company:last-of-type { padding-bottom: 0; }
 .date { font-size: 13px; color: var(--muted); font-weight: 500; margin-top: 5px; }
+.role-period-note { display: inline-block; max-width: 100%; }
 .role + .role { margin-top: 22px; }
 .role h4 { font-size: 16px; color: var(--ink); font-weight: 650; margin: 0; }
 .role p { font-size: 15px; margin: 6px 0; color: var(--muted); }
@@ -118,6 +119,9 @@ details > .secondary-grid { margin-inline-start: calc(-1 * var(--entry-inset)); 
 .secondary-grid .entry, .publication-list li, .coursework-list li, .skill-group { padding-inline: var(--entry-inset); border-radius: 6px; }
 .entry { padding: 8px 0 4px; }
 .secondary-grid .entry { padding-block: 9px; }
+.education-institution + .education-institution { margin-top: 24px; }
+.education-institution .secondary-grid { margin-top: 6px; }
+.education-institution .entry h4 { margin: 0; letter-spacing: -.025em; }
 .entry h3 { font-size: 17px; }
 .entry h4 { font-size: 17px; font-weight: 650; line-height: 1.35; margin: 0 0 7px; }
 .entry p { color: var(--muted); font-size: 14px; margin: 4px 0; }
