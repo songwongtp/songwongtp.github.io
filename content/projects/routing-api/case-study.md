@@ -2,7 +2,7 @@
 
 I designed Router API in TypeScript and NestJS so applications could compare routes from external providers and build transactions across blockchain networks.
 
-As integrations grew, I found it harder to trace which step had failed in the original recursive implementation. I split route composition into modules that handle individual legs and combine them. That made it easier to locate the failing step when debugging.
+As we integrated more providers, I found myself tracing through recursive calls to work out which step had failed. I split route composition into modules that handle individual legs and combine them. That made the failing step easier to find.
 
 ## Handling provider failures
 

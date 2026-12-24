@@ -9,9 +9,9 @@ roles:
     group: backend
     title: Backend Lead
     summary: |-
-      Set technical direction for 3–4 backend engineers and scope work against deadlines. Initiated a team effort to speed up integration tests and introduced reusable PostgreSQL templates with migrations applied.
+      I set technical direction for 3–4 backend engineers and work with the team to decide what fits within a delivery timeline. I review specifications and code, help engineers work through blockers and give feedback every six months.
 
-      Review specifications and code, help engineers resolve blockers and provide semiannual feedback. Designed Deposit, Router API and the Anvil billing component.
+      I also stay hands-on. I designed Deposit, Router API and Anvil’s billing component, and started a team effort to shorten integration-test feedback.
     period:
       start: 2025-07
       approximate: false
@@ -38,10 +38,10 @@ roles:
   - id: frontend-engineering
     title: Frontend Developer
     summary: >-
-      Continued providing technical direction to the former Alles frontend team after
-      the acquisition while working on Celatone and Initia Multisig. Designed the initial
-      Multisig frontend, API and database, built proposal and signing flows, and contributed
-      to Initia Scan and the airdrop site.
+      After the acquisition, I continued providing technical direction to the former
+      Alles frontend team. I designed the initial Multisig frontend, API and database
+      and built the proposal and signing flows. I also worked on Initia Scan and the
+      airdrop site.
     period:
       start: 2024-07
       end: 2025-03

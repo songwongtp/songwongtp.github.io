@@ -12,7 +12,7 @@ technologies:
   - kafka
 contributions:
   - id: backend-foundation
-    summary: Set up the NestJS backend, defined the database schema in Prisma and
+    summary: I set up the NestJS backend, defined the database schema in Prisma and
       implemented migration tooling.
     roles:
       - company: alles-labs
@@ -28,7 +28,7 @@ contributions:
     references: []
     review: reviewed
   - id: wasm-verification
-    summary: Implemented core components of the Wasm verification service,
+    summary: I implemented core components of the Wasm verification service,
       including verifier execution and APIs for submitting and looking up
       verification requests.
     roles:
@@ -45,7 +45,7 @@ contributions:
     references: []
     review: reviewed
   - id: kafka-integration
-    summary: Added a Kafka producer for contract verification requests and updated
+    summary: I added a Kafka producer for contract verification requests and updated
       the API client library.
     roles:
       - company: alles-labs

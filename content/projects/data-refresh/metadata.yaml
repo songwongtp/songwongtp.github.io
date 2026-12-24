@@ -9,9 +9,8 @@ technologies:
   - sql
 contributions:
   - id: refresh-pipeline
-    summary: Improved scheduled data refreshes by batching requests, limiting
-      concurrency, keeping the last valid snapshot on failure and writing
-      updates in database transactions.
+    summary: I batched scheduled refresh requests and limited concurrency. I kept the
+      last valid snapshot on failure and applied updates in database transactions.
     roles:
       - company: initia-labs
         role: backend-lead

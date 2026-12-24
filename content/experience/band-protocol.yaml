@@ -8,6 +8,8 @@ review: reviewed
 roles:
   - id: senior-software-engineer
     title: Senior Software Engineer
+    summary: I helped plan work within the backend and chain engineering team and
+      conducted live technical interviews.
     period:
       start: 2021-05
       end: 2022-02

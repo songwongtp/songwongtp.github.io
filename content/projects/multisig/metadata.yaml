@@ -6,8 +6,8 @@ feature:
   order: 6
   title: Building a shared transaction approval workflow
   summary: >-
-    I designed the initial frontend, API and database, built proposal and
-    signing flows, and delegated ongoing frontend work to the team.
+    I designed the first version across the frontend, API and database and built
+    the workflows for proposing and signing transactions.
 description: A tool that lets teams require approval from multiple people before
   executing a blockchain transaction.
 technologies:
@@ -17,9 +17,9 @@ technologies:
   - postgresql
 contributions:
   - id: proposal-workflows
-    summary: Led Initia Multisig frontend development, designed the initial frontend, API and database,
-      planned and delegated work, and built proposal creation and signing flows with
-      backend integration for a platform that initially supported nine rollups.
+    summary: I led frontend development for Initia Multisig, designed the initial frontend,
+      API and database and built proposal creation and signing flows with backend integration.
+      I planned and delegated work for the product, which initially supported nine rollups.
     details:
       - Estimated and negotiated delivery timelines, prioritized tasks and reviewed PRs.
       - Selected technologies based on team experience and maintainability.
@@ -36,8 +36,8 @@ contributions:
     references: []
     review: reviewed
   - id: event-lifecycle
-    summary: Extended proposal tracking by indexing events, validating and storing
-      them in the backend, and adding paginated history.
+    summary: I extended the backend to index, validate and store proposal events and
+      added paginated history for the approval workflows.
     roles:
       - company: initia-labs
         role: backend-lead

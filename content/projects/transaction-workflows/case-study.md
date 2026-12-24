@@ -1,8 +1,8 @@
 ## Recovering interrupted transactions
 
-I designed Deposit, a Go service that processes transfers across blockchain networks. If a response is lost, the external transaction may still have gone through. The worker needs to find out what happened before deciding whether to try again.
+I designed Deposit, a Go service that processes transfers across blockchain networks. A transfer can go through even if we never get a response. I built workers that check whether it went through before picking up where they left off.
 
-I built workers that save progress, reconcile transaction outcomes and resume interrupted work. I added automated recovery for recognized cases and kept retries cautious when the outcome was uncertain.
+I added automated recovery for recognized failure cases and kept retries cautious when the outcome was uncertain. The workers save their progress so interrupted work can resume.
 
 ## Keeping state consistent
 
@@ -12,9 +12,9 @@ I also implemented transactional resource accounting in PostgreSQL, added migrat
 
 ## Faster integration tests
 
-Slow integration-test feedback led me to initiate a team effort to investigate the bottlenecks. We found that database initialization was being repeated across tests.
+Our integration tests were slow enough that I suggested we look for the bottleneck. We found that many tests were repeating the same database setup.
 
-I introduced reusable PostgreSQL templates with migrations applied and refined how we partitioned the CI tests while preserving isolation and migration checks. The team changed test selection to run relevant tests on pull requests and the full suite after merging.
+I introduced reusable PostgreSQL templates with migrations already applied and helped refine how we split the tests in CI. We kept test isolation and migration checks. As part of the same effort, the team changed test selection to run relevant tests on pull requests and the full suite after merging.
 
 | Context | Workload | Reported reduction |
 | --- | --- | ---: |

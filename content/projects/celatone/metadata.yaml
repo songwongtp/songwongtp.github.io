@@ -6,8 +6,8 @@ feature:
   order: 5
   title: One explorer across networks
   summary: >-
-    I led our four-person frontend team, designed the repository structure and
-    built shared React components we could adapt to each network.
+    I led our four-person frontend team and built shared React components we could
+    adapt to different networks.
   outcomeContribution: explorer
 description: A blockchain explorer for multiple networks, with tools for
   developers to work with smart contracts.
@@ -23,8 +23,8 @@ references:
     url: https://github.com/alleslabs/celatone-frontend
 contributions:
   - id: explorer
-    summary: Built shared React and Next.js components, theming and developer tools
-      for Celatone, which served five paying networks by June 2024.
+    summary: I built shared React and Next.js components, themes and developer tools.
+      Celatone served five paying networks by June 2024.
     outcome: Five paying networks by June 2024.
     roles: &a1
       - &a2
@@ -40,8 +40,8 @@ contributions:
     references: []
     review: reviewed
   - id: aggregation-api
-    summary: Built explorer APIs in NestJS that combine indexed data with live node
-      responses, with support for pagination and network-specific queries.
+    summary: I built explorer APIs in NestJS that combine indexed records with live node
+      responses and support pagination and network-specific queries.
     roles: *a1
     technologies:
       - typescript
@@ -52,9 +52,9 @@ contributions:
     references: []
     review: reviewed
   - id: frontend-leadership
-    summary: Designed the Celatone frontend repository structure, personally refactored
-      shared React components and tables, and planned and delegated frontend work across
-      Alles Labs and Initia until transitioning to backend engineering.
+    summary: I designed Celatone’s frontend repository structure and refactored shared
+      React components and tables. I also planned and delegated frontend work at both
+      Alles Labs and Initia until I moved into backend engineering.
     details:
       - Estimated and negotiated delivery timelines, prioritized work and reviewed PRs.
       - Chose technologies based on team experience and long-term maintainability.
@@ -75,7 +75,7 @@ contributions:
     references: []
     review: reviewed
   - id: contract-tooling
-    summary: Built tools to inspect, query and interact with smart contracts across
+    summary: I built tools to inspect, query and interact with smart contracts across
       different networks.
     roles:
       - *a2
@@ -91,7 +91,7 @@ contributions:
     references: []
     review: reviewed
   - id: evm-explorer
-    summary: Added support for EVM transactions and contracts in the explorer,
+    summary: I added support for EVM transactions and contracts in the explorer,
       including contract verification.
     roles:
       - *a3

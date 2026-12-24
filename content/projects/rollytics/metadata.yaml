@@ -11,9 +11,9 @@ references:
     url: https://github.com/initia-labs/rollytics
 contributions:
   - id: health-aware-rotation
-    summary: Added endpoint failover based on shared, thread-safe health tracking,
-      tested failure and recovery cases, and added indexes for transaction
-      sequence queries.
+    summary: I added shared, thread-safe health tracking so requests could use available
+      endpoints. I tested failure and recovery and added indexes for transaction sequence
+      queries.
     roles:
       - company: initia-labs
         role: backend-lead

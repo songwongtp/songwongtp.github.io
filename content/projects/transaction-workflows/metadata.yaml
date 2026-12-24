@@ -6,8 +6,8 @@ feature:
   order: 1
   title: Recovering interrupted transactions
   summary: >-
-    I designed the Go service and built workers to recover interrupted transactions
-    and process work for independent accounts in parallel.
+    I built Go workers that check whether a transfer went through before resuming
+    interrupted work.
   outcomeContribution: integration-testing
 description: A backend service for processing blockchain transactions, tracking
   their status and recovering interrupted work.
@@ -17,8 +17,9 @@ technologies:
   - sql
 contributions:
   - id: recovery
-    summary: Designed and built Go workers for multi-step transaction processing,
-      reconciliation, recovery from durable state and failure-case testing.
+    summary: I designed the service and built Go workers that process multi-step
+      transactions, check uncertain outcomes and resume from saved progress.
+      I also tested failure cases.
     roles: &a1
       - company: initia-labs
         role: backend-lead
@@ -31,8 +32,8 @@ contributions:
     references: []
     review: reviewed
   - id: resource-accounting
-    summary: Coordinated work on the same account while allowing independent accounts
-      to process transactions in parallel. Used PostgreSQL transactions for resource accounting.
+    summary: I coordinated work on each account so independent accounts could process
+      transactions in parallel. I used PostgreSQL transactions for resource accounting.
     roles: *a1
     technologies:
       - go
@@ -44,9 +45,9 @@ contributions:
     references: []
     review: reviewed
   - id: integration-testing
-    summary: Initiated a team effort to speed up integration tests, introduced reusable
-      PostgreSQL templates with migrations applied and refined CI partitioning. The team
-      reduced median CI feedback time for the full suite on main by 52%. The separate
+    summary: I started a team effort to speed up integration tests, introduced reusable
+      PostgreSQL templates with migrations applied and helped refine CI partitioning.
+      Our team cut median CI feedback time for the full suite on main by 52%. The separate
       changed-package PR workflow turnaround fell 71%.
     outcome: Our team cut median CI feedback time for the full test suite on main by 52%.
     details:

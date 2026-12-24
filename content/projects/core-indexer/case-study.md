@@ -6,6 +6,6 @@ I continued working on the indexer as backend lead, refactoring event processing
 
 ## Keeping resource usage predictable
 
-Some transaction responses contain far more data than others, so a limit on the number of entries still lets the cache grow when it holds large responses. I bounded the response cache by bytes and capped concurrent requests to upstream services.
+Some transaction responses were much larger than others. Limiting the number of cached responses would still leave us with unpredictable memory use, so I set a limit in bytes. I also capped concurrent requests to upstream services.
 
-I moved pagination for selected queries into SQL so the API retrieves only the records for each page, with stable ordering and counts. We tested the changes locally.
+I moved pagination for selected queries into SQL so the API retrieves just one page of records at a time. I kept ordering stable and preserved counts. We tested the changes locally.

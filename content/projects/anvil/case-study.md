@@ -1,8 +1,8 @@
 ## Usage billing and Stripe
 
-I designed Anvil’s usage-based billing component in Go. It uses Stripe and tracks usage, costs and resource changes in PostgreSQL. I worked on billing data migrations and reconciliation across billing periods.
+I designed Anvil’s usage-based billing component in Go, integrating Stripe and tracking usage, costs and resource changes in PostgreSQL. I worked on billing data migrations and reconciliation across billing periods.
 
-I validated draft invoices against expected usage, including scenarios where resources were added or removed during a billing period.
+Resources can be added or removed partway through a billing period. I checked draft invoices against expected usage to make sure those changes were reflected correctly.
 
 ## Managing rollup infrastructure
 
