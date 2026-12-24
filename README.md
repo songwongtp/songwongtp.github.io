@@ -88,14 +88,14 @@ Do not publish review previews.
 Primary experience and education headings use the site-only organization
 mapping in `src/site/organizations.ts`.
 
-- Initia Labs — [@initia profile mark](https://x.com/initia), sourced from its [X-hosted PNG](https://pbs.twimg.com/profile_images/1919389207367491584/GFxs1SP5_400x400.png).
-- Terraform Labs — [@terra_money profile mark](https://x.com/terra_money), sourced from its [X-hosted PNG](https://pbs.twimg.com/profile_images/1532402011324436483/_UxbGWt3.png).
+- Initia Labs — [DoraHacks-hosted PNG](https://cdn.dorahacks.io/static/files/19c0d12f43529186fa709d646cd979d9.png).
+- Terraform Labs — [Medium-hosted PNG](https://miro.medium.com/v2/resize:fit:720/1%2AOj_Yn3tnJGEHcD2YpyxoWQ.png).
 - Alles Labs — `alles_logo_color.svg` from the official
   [media kit, Logos → Alles Labs → Icon Only](https://alleslabs.notion.site/Alles-Labs-Brand-Assets-5815155b1eb04dfb8c4a4d8fb2145888?pvs=4).
 - Band Protocol — standalone `band-logomark.svg` from the official
   [Brand Assets & Guidelines](https://www.bandprotocol.com/brand-assets),
   with half-mark clearance and the original color.
-- UW–Madison — generic graduation-cap outline in
+- UW–Madison — generic filled graduation-cap icon in
   [Badger Red](https://brand.wisc.edu/visual-identity/colors/). External use of the
   official crest requires approval under the [logo usage guidelines](https://brand.wisc.edu/visual-identity/logos/usage/).
 
