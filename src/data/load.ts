@@ -7,16 +7,12 @@ import { markdownTargets, renderMarkdownSections } from './markdown.ts';
 import {
   profileSchema, companySchema, projectSchema, educationSchema, courseworkSchema,
   achievementSchema, publicationSchema, researchSchema, teachingSchema, skillSchema, dateBounds,
-  type CareerData, type Contribution, type Profile, type Project, type Role,
+  type CareerData, type Contribution, type Project, type Role,
 } from './schema.ts';
 
 export const root = fileURLToPath(new URL('../../', import.meta.url));
 export const preview = () => process.env.CAREER_PREVIEW === '1';
 export const careerDataDir = () => resolve(process.env.CAREER_DATA_DIR || join(root, 'content'));
-
-export function hasResumeDownload(profile: Profile) {
-  return profile.resumeDownload === true && existsSync(preview() && process.env.CAREER_PREVIEW_PDF || join(root, 'public/resume.pdf'));
-}
 
 export function screenshotUrl(projectId: string, file: string) {
   return `/project-assets/${projectId}/${file}`;
@@ -185,7 +181,6 @@ export function validateCareerData(data: CareerData, allowUnreviewed = false) {
       const linkedProject = path.startsWith('/projects/') && path.split('/').length === 3 ? path.split('/')[2] : undefined;
       if (target.startsWith('#') && (!fragment || projectAnchors.get(project.id)?.has(decodeURIComponent(fragment)))) continue;
       if (rawPath === '/' && (!fragment || homeAnchors.has(fragment))) continue;
-      if (path === '/resume.pdf' && !fragment) continue;
       if (linkedProject && projectAnchors.has(linkedProject) && (!fragment || projectAnchors.get(linkedProject)?.has(decodeURIComponent(fragment)))) continue;
       if (path.startsWith('/assets/') && !path.includes('..') && existsSync(join(root, 'public', path))) continue;
       throw new Error('Invalid internal link in ' + project.id + ': ' + target);

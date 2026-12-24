@@ -40,7 +40,7 @@ const role = z.strictObject({
 
 export const profileSchema = z.strictObject({
   id, name: text, headline: text.optional(), summary: text, location: text.optional(),
-  website: url.optional(), resumeDownload: z.boolean().optional(),
+  website: url.optional(),
   links: z.array(link).default([]), review,
 });
 

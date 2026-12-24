@@ -1,7 +1,7 @@
 ---
 import AchievementList from '../components/AchievementList.astro';
 import Base from '../layouts/Base.astro';
-import { loadCareerData, formatPeriod, formatDate, projectCompanies, groupRoles, screenshotUrl, hasResumeDownload, portfolioProjects, featuredProjects } from '../data/load.ts';
+import { loadCareerData, formatPeriod, formatDate, projectCompanies, groupRoles, screenshotUrl, portfolioProjects, featuredProjects } from '../data/load.ts';
 import type { Project, Role } from '../data/schema.ts';
 import PublicationCitation from '../components/PublicationCitation.astro';
 import ExternalLink from '../components/ExternalLink.astro';
@@ -16,7 +16,6 @@ const acknowledged = publications.filter(item => item.credit === 'acknowledged')
 const researchProjects = research.filter(item => item.kind !== 'manuscript');
 const manuscripts = research.filter(item => item.kind === 'manuscript');
 const hasBothResearchTypes = manuscripts.length > 0 && acknowledged.length > 0;
-const hasResume = hasResumeDownload(profile);
 const skillNames = new Map(skills.map(skill => [skill.id, skill.name]));
 const groups = new Map<string, string[]>();
 for (const skill of skills) groups.set(skill.category, [...(groups.get(skill.category) ?? []), skill.name]);
@@ -55,7 +54,7 @@ const tabs = featured.length ? [{ id: 'selected', name: 'Selected' }, ...project
 ---
 <Base title={profile.name + ' | Engineering Portfolio'} description={intro.join(' ')} name={profile.name}
   hasExperience={experience.length > 0} hasProjects={projects.length > 0} hasEducation={education.length + coursework.length + teaching.length > 0} hasResearch={publications.length + research.length > 0}
-  hasSkills={skills.length > 0} hasResume={hasResume}>
+  hasSkills={skills.length > 0}>
   <section class="hero">
     <div>
       {profile.headline && <p class="eyebrow">{profile.headline}</p>}
@@ -64,9 +63,8 @@ const tabs = featured.length ? [{ id: 'selected', name: 'Selected' }, ...project
         {profile.links.map(link => <ExternalLink url={link.url} label={link.label} showLabel />)}
       </div>}
       <div class="hero-summary">{intro.map(paragraph => <p>{paragraph}</p>)}</div>
-      {(projects.length > 0 || hasResume) && <div class="actions">
-        {projects.length > 0 && <a class="button primary" href="#projects">View projects <Arrow direction="down" /></a>}
-        {hasResume && <a class="button" href="/resume.pdf">Download résumé <Arrow direction="down" /></a>}
+      {projects.length > 0 && <div class="actions">
+        <a class="button primary" href="#projects">View projects <Arrow direction="down" /></a>
       </div>}
     </div>
     {(finals || cvprYears.length > 0 || alles) && <aside class="hero-aside" aria-label="Highlights">

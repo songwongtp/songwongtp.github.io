@@ -10,9 +10,6 @@
     "validate": "node --import tsx scripts/validate.ts",
     "check": "astro check",
     "test": "node --import tsx --test tests/*.test.ts",
-    "resume:generate": "node --import tsx scripts/resume-generate.ts",
-    "application:prepare": "node --import tsx scripts/application-prepare.ts",
-    "application:render": "node --import tsx scripts/application-render.ts",
     "verify:site": "node --import tsx scripts/verify-site.ts"
   },
   "dependencies": {

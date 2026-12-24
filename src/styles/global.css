@@ -176,8 +176,8 @@ details > .secondary-grid { margin-inline-start: calc(-1 * var(--entry-inset)); 
 }
 @media (hover: hover) and (pointer: fine) {
   a:hover { color: var(--link-hover-color); text-decoration-color: currentColor; }
-  .brand:hover, .nav-links a:not(.button):hover, .role-project:hover, .project-neighbors a:hover strong { color: var(--accent); }
-  .nav-links a:not(.button):hover, .detail .back:hover, .footer a:hover, .project-neighbors a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+  .brand:hover, .nav-links a:hover, .role-project:hover, .project-neighbors a:hover strong { color: var(--accent); }
+  .nav-links a:hover, .detail .back:hover, .footer a:hover, .project-neighbors a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
   .button:hover { background: var(--accent); color: var(--white); text-decoration: none; }
   .button.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
   .github-link:hover { background: var(--hover-surface); border-radius: 4px; }

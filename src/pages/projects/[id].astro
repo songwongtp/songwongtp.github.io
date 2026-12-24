@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { loadCareerData, hasResumeDownload, portfolioProjects, featuredProjects, projectCompanies, formatPeriod } from '../../data/load.ts';
+import { loadCareerData, portfolioProjects, featuredProjects, projectCompanies, formatPeriod } from '../../data/load.ts';
 import { renderMarkdownSections } from '../../data/markdown.ts';
 import ProjectFigure from '../../components/ProjectFigure.astro';
 import ExternalLink from '../../components/ExternalLink.astro';
@@ -22,8 +22,7 @@ const collections = [
 ];
 ---
 <Base title={project.name + ' | ' + data.profile.name} description={project.description}
-  name={data.profile.name} hasExperience={data.experience.length > 0} hasProjects={true} hasEducation={data.education.length + data.coursework.length + data.teaching.length > 0} hasResearch={data.publications.length + data.research.length > 0} hasSkills={data.skills.length > 0}
-  hasResume={hasResumeDownload(data.profile)}>
+  name={data.profile.name} hasExperience={data.experience.length > 0} hasProjects={true} hasEducation={data.education.length + data.coursework.length + data.teaching.length > 0} hasResearch={data.publications.length + data.research.length > 0} hasSkills={data.skills.length > 0}>
   <article class="detail">
     <a class="back" data-project-back data-featured={String(!!project.feature)} href={'/?tab=' + area + '#projects'}><Arrow direction="left" /> Projects</a>
     <header class="project-heading">
