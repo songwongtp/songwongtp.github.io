@@ -17,18 +17,16 @@ const mark = organization?.mark;
 
 <style>
   .organization-name {
-    --mark-size: 32px;
-    --mark-gap: 12px;
     display: inline-flex;
     align-items: center;
-    gap: var(--mark-gap);
+    gap: var(--organization-mark-gap);
     max-width: 100%;
   }
   .organization-mark {
     box-sizing: border-box;
     flex: 0 0 auto;
-    width: var(--mark-size);
-    height: var(--mark-size);
+    width: var(--organization-mark-size);
+    height: var(--organization-mark-size);
     object-fit: contain;
   }
   .half-mark-clearance {
@@ -39,8 +37,5 @@ const mark = organization?.mark;
   a.organization-name:hover .organization-label {
     text-decoration: underline;
     text-underline-offset: 3px;
-  }
-  @media (max-width: 740px) {
-    .organization-name { --mark-size: 28px; --mark-gap: 10px; }
   }
 </style>

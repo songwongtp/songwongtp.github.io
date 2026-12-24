@@ -133,7 +133,7 @@ const tabs = featured.length ? [{ id: 'selected', name: 'Selected' }, ...project
   </section>}
   {experience.length > 0 && <section class="section" id="experience">
     <div class="section-head"><h2>Experience</h2></div>
-    {orderedExperience.map(company => <article class="company" id={'experience-' + company.id}>
+    {orderedExperience.map(company => <article class:list={['company', { 'company-with-mark': Boolean(employerOrganizations[company.id]?.mark) }]} id={'experience-' + company.id}>
       <div><h3><OrganizationName name={company.name} organization={employerOrganizations[company.id]} /></h3><p class="date">{formatPeriod(company.period)}</p>
         {company.relationships.map(relation => <p class="date">{relation.type === 'spin-off' ? 'Spin-off from' : 'Acquired by'} {experience.find(c => c.id === relation.company)?.name}</p>)}
       </div>

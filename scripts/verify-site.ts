@@ -100,6 +100,16 @@ try {
               Math.round(date.top - heading.getBoundingClientRect().bottom)])];
           }));
         if (new Set(employerMarkLayouts).size > 1) throw new Error('Inconsistent employer logo alignment or date spacing');
+        const companyAlignment = await page.locator('#experience .company').evaluateAll(companies =>
+          companies.flatMap(company => {
+            const labelLeft = company.querySelector('.organization-label')!.getBoundingClientRect().left;
+            const metadata = [...company.querySelectorAll(':scope > div:first-child > .date')];
+            const roles = matchMedia('(max-width: 740px)').matches
+              ? [...company.querySelectorAll('.role > h4, .role > p, .role > details')] : [];
+            return [...metadata, ...roles].map(element =>
+              Math.abs(element.getBoundingClientRect().left - labelLeft));
+          }));
+        if (companyAlignment.some(offset => offset > 1)) throw new Error('Company content should align with the organization name');
         const institutionGroups = page.locator('#education > .education-institution');
         if (await institutionGroups.count() !== institutions.length) throw new Error('Incorrect education institution grouping');
         for (let i = 0; i < institutions.length; i++) {
