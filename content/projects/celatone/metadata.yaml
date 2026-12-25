@@ -21,6 +21,8 @@ references:
     url: https://scan.initia.xyz/interwoven-1
   - label: GitHub
     url: https://github.com/alleslabs/celatone-frontend
+  - label: My pull requests
+    url: https://github.com/alleslabs/celatone-frontend/pulls?q=is%3Apr+is%3Amerged+author%3Asongwongtp
 contributions:
   - id: explorer
     summary: Built shared React and Next.js components, themes and developer tools.

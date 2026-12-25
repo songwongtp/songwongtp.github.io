@@ -10,7 +10,7 @@ roles:
     title: Smart Contract Engineer
     summary: I worked on two protocols, Nebula and Vertical, while they were in development. My work on Nebula
       included fixing a mismatch between reported and withdrawable rewards and
-      adding regression tests.
+      extending the tests to cover it.
     period:
       start: 2022-02
       end: 2022-12

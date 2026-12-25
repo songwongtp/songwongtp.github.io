@@ -13,9 +13,11 @@ references:
     url: https://github.com/bandprotocol/owasm
 contributions:
   - id: execution-telemetry
-    summary: Measured WebAssembly script preparation and execution separately, updated
-      the Go and Rust interfaces and integrated the timings into BandChain with
-      runtime tests.
+    summary: Added functions for oracle scripts to read the block time of preparation
+      and execution, updating the Rust runtime and Go interface, integrating them
+      into BandChain and writing tests.
+    details:
+      - Asking for the execution block time before execution starts returns an error.
     roles:
       - company: band-protocol
         role: senior-software-engineer
@@ -24,9 +26,23 @@ contributions:
       - go
       - webassembly
     tags:
-      - observability
       - runtime engineering
       - testing
+    references: []
+    review: reviewed
+  - id: vrf-coordination
+    summary: Coordinated ECVRF verification work with another senior engineer and
+      an external advisor, joining regular meetings to go through implementation
+      progress and security.
+    roles:
+      - company: band-protocol
+        role: senior-software-engineer
+    technologies:
+      - rust
+      - webassembly
+    tags:
+      - technical coordination
+      - cryptographic verification
     references: []
     review: reviewed
 review: reviewed

@@ -14,8 +14,8 @@ references:
 contributions:
   - id: contract-compatibility
     summary: Worked on Rust/CosmWasm contracts for decentralized asset indices,
-      adding rebalancing penalty queries, fixing reward calculation
-      inconsistencies and writing tests.
+      adding rebalancing penalty queries, fixing a mismatch between reported and
+      withdrawable rewards and extending the reward tests to cover it.
     roles:
       - company: terraform-labs
         role: smart-contract-engineer
@@ -44,7 +44,7 @@ contributions:
     review: reviewed
   - id: rewards-correctness
     summary: Fixed inconsistencies between the rewards reported by queries and the
-      amounts users could withdraw, and added regression tests.
+      amounts users could withdraw, and extended the tests to cover it.
     roles:
       - company: terraform-labs
         role: smart-contract-engineer

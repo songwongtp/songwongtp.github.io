@@ -12,4 +12,4 @@ I also helped plan work within the backend and chain engineering team and conduc
 
 ## Related projects
 
-I contributed to the [IBC relayer](/projects/band-relayer/) and the [OWASM runtime](/projects/owasm/), where I added separate measurements for oracle script preparation and execution.
+I contributed to the [IBC relayer](/projects/band-relayer/) and the [OWASM runtime](/projects/owasm/), where I added functions for reading block times and helped coordinate the VRF work.

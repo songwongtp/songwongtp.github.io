@@ -72,6 +72,31 @@ test('Core Indexer credits processor design and cache replacement, keeping pagin
   const copy = [project.feature?.summary, project.caseStudy, ...project.contributions.flatMap(contribution => [contribution.summary, contribution.outcome])].join('\n');
   assert.doesNotMatch(copy, /SQL pagination|moved pagination|concurrent upstream|upstream concurrency/i);
 });
+test('OWASM retains the block-time contribution ID and attributes VRF work to coordination', () => {
+  const data = loadCareerData(join(root, 'content'), false);
+  const project = data.projects.find(item => item.id === 'owasm')!;
+  assert.deepEqual(project.contributions.map(contribution => contribution.id), ['execution-telemetry', 'vrf-coordination']);
+  assert.match(project.contributions[0].summary, /block time of preparation and execution/);
+  assert.match(project.contributions[1].summary, /Coordinated ECVRF verification work with another senior engineer/);
+  assert.deepEqual([...project.caseStudy!.matchAll(/^## (.+)$/gm)].map(match => match[1]), ['Letting scripts read the time', 'Coordinating the randomness work']);
+  const copy = [project.caseStudy, ...project.contributions.flatMap(contribution => [contribution.summary, ...contribution.details, ...contribution.tags])].join(' ');
+  assert.doesNotMatch(copy, /timings|telemetry|instrumentation|observability|spends its time|first version of (?:the )?ECVRF/i);
+  assert.match(data.projects.find(item => item.id === 'bandchain')!.caseStudy!, /added functions for reading block times and helped coordinate the VRF work/);
+});
+test('Nebula credits extending existing reward tests', () => {
+  const data = loadCareerData(join(root, 'content'), false);
+  const project = data.projects.find(item => item.id === 'nebula')!;
+  assert.match(project.contributions.find(contribution => contribution.id === 'rewards-correctness')!.summary, /extended the tests to cover it/);
+  assert.match(project.caseStudy!, /extending the tests to cover it/);
+  assert.match(data.experience.find(company => company.id === 'terraform-labs')!.roles[0].summary!, /extending the tests to cover it/);
+});
+test('selected public project links include the merged personal pull-request lists', () => {
+  const data = loadCareerData(join(root, 'content'), false);
+  for (const [id, repository] of [['celatone', 'alleslabs/celatone-frontend'], ['core-indexer', 'initia-labs/core-indexer'], ['rollytics', 'initia-labs/rollytics']]) {
+    const project = data.projects.find(item => item.id === id)!;
+    assert.ok(project.references.some(reference => reference.label === 'My pull requests' && reference.url === `https://github.com/${repository}/pulls?q=is%3Apr+is%3Amerged+author%3Asongwongtp`));
+  }
+});
 test('rejects broken case-study routes and heading anchors', () => {
   const data = example();
   data.projects[0].caseStudy = '## Design choices\n[Valid](#design-choices)';

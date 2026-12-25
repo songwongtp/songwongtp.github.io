@@ -102,6 +102,13 @@ try {
           metadata.twitterCard !== 'summary' || metadata.icon !== '/favicon.svg' || !metadata.ogUrl || new URL(metadata.ogUrl).pathname !== new URL(url).pathname) {
         throw new Error('Invalid page metadata at ' + url);
       }
+      const projectPage = data.projects.find(project => url === `${origin}/projects/${project.id}/`);
+      for (const reference of projectPage?.references.filter(link => link.label === 'My pull requests') ?? []) {
+        const link = page.locator('.project-external').getByRole('link', { name: reference.label, exact: true });
+        if (!await link.isVisible() || (await link.innerText()).trim() !== reference.label || await link.getAttribute('href') !== reference.url) {
+          throw new Error('My pull requests link must have a visible label and match the public reference: ' + projectPage?.id);
+        }
+      }
       if (url === origin + '/') {
         for (const project of portfolioProjects(data).filter(project => project.feature)) {
           const title = page.locator(`#projects-selected a[href*="/projects/${project.id}/"] h4`);

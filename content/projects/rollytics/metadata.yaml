@@ -9,6 +9,8 @@ technologies:
 references:
   - label: GitHub
     url: https://github.com/initia-labs/rollytics
+  - label: My pull requests
+    url: https://github.com/initia-labs/rollytics/pulls?q=is%3Apr+is%3Amerged+author%3Asongwongtp
 contributions:
   - id: health-aware-rotation
     summary: Added shared, thread-safe health tracking so requests could use available

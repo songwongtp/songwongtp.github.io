@@ -19,6 +19,8 @@ references:
     url: https://github.com/initia-labs/core-indexer
   - label: Cache pull request
     url: https://github.com/initia-labs/core-indexer/pull/209
+  - label: My pull requests
+    url: https://github.com/initia-labs/core-indexer/pulls?q=is%3Apr+is%3Amerged+author%3Asongwongtp
 contributions:
   - id: event-processing
     summary: Designed and built the processor structure for the team’s Go indexer,
