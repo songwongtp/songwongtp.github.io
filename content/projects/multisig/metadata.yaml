@@ -6,8 +6,8 @@ feature:
   order: 6
   title: Transactions that need several approvals
   summary: >-
-    I designed the first version across the frontend, API and database and built
-    the workflows for proposing and signing transactions.
+    I laid the groundwork for Multisig by designing its frontend, API and database
+    and building the workflows for proposing and signing transactions.
 description: A tool that lets teams require approval from multiple people before
   executing a blockchain transaction.
 technologies:
