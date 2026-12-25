@@ -1,10 +1,18 @@
 ## Did the transfer go through?
 
-A transfer can go through even if we never get a response. When I designed Deposit in Go, I built workers that check whether a transfer completed before resuming from saved progress, and limited automatic retries to recognized failure cases.
+A transfer can go through even if we never get a response. If we just tried again, we might send it twice. When I designed Deposit in Go, I built workers that check whether a transfer already completed before resuming interrupted work.
 
-## Parallel work across independent accounts
+Only failures we recognize are retried automatically, up to a limit. Anything unknown goes straight to a person, so we don’t retry something we shouldn’t. A known failure reaches a person only after its retries run out, so manual and automatic work don’t overlap. We started with a few known cases and added more over time.
 
-I coordinated work per account so transactions on independent accounts could run in parallel. Separately, I used PostgreSQL transactions for resource updates, added migrations and saved retry decisions.
+## One account in order, many accounts at once
+
+Transactions from the same blockchain account carry a sequence number, called a nonce. If two workers send from one account at the same time, those numbers can clash and a transaction fails. So each account processes its deposits one by one, while different accounts run in parallel.
+
+## The database has to match what really happened
+
+A deposit’s status works like a state machine: from each status, it can only move to the next ones the graph allows. The database update checks the current status first, so it only succeeds if that move is still valid.
+
+We also store the receipt for each step and the latest error. When a deposit gets stuck, we can follow it step by step to find the cause. In tests, we created the failures we expected and checked that the retry logic handled them correctly.
 
 ## Why database setup slowed CI
 
@@ -20,3 +28,7 @@ To avoid repeated setup, I introduced reusable PostgreSQL templates with migrati
 | Team CI changes | PR workflow turnaround for changed packages | 71% |
 
 The two hosted CI comparisons cover different test workloads.
+
+## What I’d do differently
+
+The first version assumed a deposit was a single transaction. Later, some routes needed several, so we had to change both the logic and the database states. Next time I’d avoid tying the first design so closely to one case.

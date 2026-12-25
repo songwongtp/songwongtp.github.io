@@ -35,6 +35,22 @@ test('validates references, duplicate IDs and unreviewed data', () => {
 test('repository default content works independently',()=> {
   assert.ok(loadCareerData(join(root,'content'),false).profile.name);
 });
+test('Deposit case study keeps the CI comparisons before the final reflection', () => {
+  const study = loadCareerData(join(root, 'content'), false).projects.find(project => project.id === 'transaction-workflows')!.caseStudy!;
+  const headings = [...study.matchAll(/^## (.+)$/gm)].map(match => match[1]);
+  assert.deepEqual(headings, [
+    'Did the transfer go through?',
+    'One account in order, many accounts at once',
+    'The database has to match what really happened',
+    'Why database setup slowed CI',
+    'What I’d do differently',
+  ]);
+  const ci = study.split('## Why database setup slowed CI')[1].split('## What I’d do differently')[0];
+  assert.match(ci, /\| Local benchmark \| Full suite with race detection \| 55% \|/);
+  assert.match(ci, /\| Local benchmark \| Store test suite \| 75% \|/);
+  assert.match(ci, /\| Team CI changes \| Median feedback time for the full suite on the main branch \| 52% \|/);
+  assert.match(ci, /\| Team CI changes \| PR workflow turnaround for changed packages \| 71% \|/);
+});
 test('rejects broken case-study routes and heading anchors', () => {
   const data = example();
   data.projects[0].caseStudy = '## Design choices\n[Valid](#design-choices)';
