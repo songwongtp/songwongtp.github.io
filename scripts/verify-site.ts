@@ -260,6 +260,10 @@ try {
         await page.locator('[data-project-back][href="/?tab=selected#projects"]').click();
         await page.locator('#tab-selected[aria-selected="true"]').waitFor();
         await page.goto(origin + core);
+        const cacheLink = page.locator('.project-external').getByRole('link', { name: 'Cache pull request', exact: true });
+        if (!await cacheLink.isVisible() || (await cacheLink.innerText()).trim() !== 'Cache pull request') {
+          throw new Error('Cache pull request must have a visible, accessible label');
+        }
         await page.locator('[data-project-back][href="/?tab=backend#projects"]').waitFor();
         const directNext = await page.locator('.next-project:visible').getAttribute('href');
         if (!directNext?.endsWith('?from=backend')) throw new Error('Direct entry lost its default collection');

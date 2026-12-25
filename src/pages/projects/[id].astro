@@ -30,7 +30,7 @@ const collections = [
       {(companies.length > 0 || project.period) && <p class="project-byline">{companies.map((company, i) => <>{i > 0 && <>{' '}<Arrow direction="right" />{' '}</>}{company.name}</>)}{companies.length > 0 && project.period && ' · '}{project.period && formatPeriod(project.period)}</p>}
       <p class="hero-summary">{project.description}</p>
       {project.technologies.length > 0 && <p class="project-tech">{project.technologies.map(id => skills.get(id)).join(' · ')}</p>}
-      {project.references.length > 0 && <div class="project-external">{project.references.map(link => <ExternalLink url={link.url} label={link.label} />)}</div>}
+      {project.references.length > 0 && <div class="project-external">{project.references.map(link => <ExternalLink url={link.url} label={link.label} showLabel={link.label !== 'GitHub'} />)}</div>}
     </header>
     {cover && <div class="project-cover"><ProjectFigure project={project.id} image={cover} /></div>}
     {story.length > 0 ? <div id="case-study" class="project-story">

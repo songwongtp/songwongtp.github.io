@@ -6,8 +6,8 @@ feature:
   order: 2
   title: A cache limited by bytes, not entries
   summary: >-
-    Transaction responses vary in size, so I limited the cache by total bytes
-    and capped concurrent upstream requests.
+    Transaction responses vary in size, so I replaced a cache that counted entries
+    with one limited by total bytes.
 description: A Go service that transforms blockchain events into queryable
   PostgreSQL records for the explorer and other API consumers.
 technologies:
@@ -17,11 +17,14 @@ technologies:
 references:
   - label: GitHub
     url: https://github.com/initia-labs/core-indexer
+  - label: Cache pull request
+    url: https://github.com/initia-labs/core-indexer/pull/209
 contributions:
   - id: event-processing
-    summary: Wrote Go processors for block, account, validator and governance data
-      in a team-designed indexer, then refactored event processing, added retries
-      and updated database schemas.
+    summary: Designed and built the processor structure for the team’s Go indexer,
+      with one processor per module behind a shared interface. Added retries and
+      database migrations, including widening the block-height type.
+    outcome: Each module’s logic stays separate behind the shared interface.
     roles:
       - company: initia-labs
         role: backend-engineering
@@ -37,10 +40,10 @@ contributions:
     references: []
     review: reviewed
   - id: cache-and-pagination
-    summary: Capped the cache by total bytes because transaction responses vary in size,
-      and limited concurrent upstream requests. Moved selected queries to SQL
-      pagination with stable ordering.
-    outcome: Stable SQL pagination limits the records retrieved for each page.
+    summary: Replaced an LRU cache capped by entry count with one capped by total
+      bytes because transaction responses varied widely.
+    outcome: We watched the API closely for a week after deploying. The memory spikes
+      stopped and haven’t come back.
     roles:
       - *a1
     technologies:

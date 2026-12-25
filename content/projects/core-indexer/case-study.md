@@ -1,9 +1,13 @@
-## From blockchain events to API records
+## One processor per module
 
-Our team designed the Go service for applications such as Initia Scan, and as a Backend Engineer I implemented processors for blocks, accounts, validators and governance. When I became backend lead, I continued refining event processing, adding retries and updating database schemas. One migration widened the integer type used for block heights so the schema could accommodate longer-lived networks.
+Blockchain modules such as accounts, governance and validators each produce their own events. The team designed the indexer together, and I designed and built the processor structure: each module has its own processor behind a shared interface, so its logic stays separate. I also added retries and moved block heights to a larger integer type.
 
-## Response size shaped the cache
+## The cache counted entries, not size
 
-Some transaction responses were much larger than others. Limiting the number of cached responses would still leave us with unpredictable memory use, so I set a limit in bytes. I also capped concurrent requests to upstream services.
+The API’s memory kept spiking. The cache held up to 10,000 responses, but some were far larger than others, so its memory use was unpredictable.
 
-For selected queries, I moved pagination into SQL so the API retrieves one page of records at a time while preserving stable ordering and counts.
+I replaced it with an LRU cache limited by total bytes. Each response takes up space according to its size. When the cache is full, the least recently used ones are removed until the new one fits, and anything larger than the whole cache isn’t stored. We watched it closely for a week after deploying. The spikes stopped and haven’t come back.
+
+## What I’d do differently
+
+The API uses offset pagination, which gets slower the deeper you page. I’d use a cursor that points to the last record instead.

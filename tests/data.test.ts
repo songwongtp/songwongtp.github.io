@@ -61,6 +61,17 @@ test('Router API describes extending Skip Go with distinct route legs and links 
   const copy = [project.description, project.feature?.summary, project.caseStudy, ...project.contributions.flatMap(contribution => [contribution.summary, ...contribution.details])].join('\n');
   assert.doesNotMatch(copy, /fallback|compar(?:e|es|ing|ison) .*providers/i);
 });
+test('Core Indexer credits processor design and cache replacement, keeping paging as a future lesson', () => {
+  const project = loadCareerData(join(root, 'content'), false).projects.find(item => item.id === 'core-indexer')!;
+  assert.deepEqual(project.contributions.map(contribution => contribution.id), ['event-processing', 'cache-and-pagination']);
+  assert.equal(project.feature?.summary, 'Transaction responses vary in size, so I replaced a cache that counted entries with one limited by total bytes.');
+  assert.ok(project.references.some(reference => reference.label === 'Cache pull request' && reference.url === 'https://github.com/initia-labs/core-indexer/pull/209'));
+  const headings = [...project.caseStudy!.matchAll(/^## (.+)$/gm)].map(match => match[1]);
+  assert.deepEqual(headings, ['One processor per module', 'The cache counted entries, not size', 'What I’d do differently']);
+  assert.match(project.caseStudy!, /I’d use a cursor that points to the last record instead/);
+  const copy = [project.feature?.summary, project.caseStudy, ...project.contributions.flatMap(contribution => [contribution.summary, contribution.outcome])].join('\n');
+  assert.doesNotMatch(copy, /SQL pagination|moved pagination|concurrent upstream|upstream concurrency/i);
+});
 test('rejects broken case-study routes and heading anchors', () => {
   const data = example();
   data.projects[0].caseStudy = '## Design choices\n[Valid](#design-choices)';
