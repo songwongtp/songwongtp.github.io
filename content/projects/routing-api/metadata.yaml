@@ -4,7 +4,7 @@ name: Router API
 latestContribution: 2026-12-10
 feature:
   order: 4
-  title: Composing routes across providers
+  title: One API for several route providers
   summary: >-
     I built a TypeScript API to compare and combine routes from external providers.
     Splitting routes into steps made failures easier to trace.

@@ -1,12 +1,12 @@
-## Recovering interrupted transactions
+## Did the transfer go through?
 
 A transfer can go through even if we never get a response. When I designed Deposit in Go, I built workers that check whether a transfer completed before resuming from saved progress, and limited automatic retries to recognized failure cases.
 
-## Keeping state consistent
+## Parallel work across independent accounts
 
-I coordinated work per account so transactions on independent accounts could run in parallel. Separately, I implemented transactional resource accounting in PostgreSQL, added migrations and saved retry decisions.
+I coordinated work per account so transactions on independent accounts could run in parallel. Separately, I used PostgreSQL transactions for resource updates, added migrations and saved retry decisions.
 
-## Faster integration tests
+## Why database setup slowed CI
 
 When integration tests were taking too long, I suggested investigating where the time was going. We found that many tests repeated the same database setup.
 

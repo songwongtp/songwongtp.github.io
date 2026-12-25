@@ -4,11 +4,10 @@ name: Deposit
 latestContribution: 2026-11-27
 feature:
   order: 1
-  title: Recovering interrupted transactions
+  title: When a transfer gets no response
   summary: >-
     I built Go workers that check whether a transfer went through before resuming
     interrupted work.
-  outcomeContribution: integration-testing
 description: A backend service for processing blockchain transactions, tracking
   their status and recovering interrupted work.
 technologies:
@@ -33,7 +32,7 @@ contributions:
     review: reviewed
   - id: resource-accounting
     summary: Coordinated work on each account so independent accounts could process
-      transactions in parallel. Implemented transactional resource accounting in PostgreSQL.
+      transactions in parallel. Used PostgreSQL transactions for resource updates.
     roles: *a1
     technologies:
       - go

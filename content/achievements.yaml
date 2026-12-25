@@ -30,9 +30,9 @@
     url: https://openaccess.thecvf.com/content_CVPR_2020/papers/Lokhande_Generating_Accurate_Pseudo-Labels_in_Semi-Supervised_Learning_and_Avoiding_Overconfident_Predictions_via_Hermite_Polynomial_Activations_CVPR_2020_paper.pdf
   review: reviewed
 - id: trewartha-thesis-award
-  title: Trewartha Senior Honors Thesis Award
+  title: Trewartha Senior Honors Thesis Research Grant
   date: "2018"
-  detail: Undergraduate honors research, UW–Madison
+  detail: UW–Madison
   description: Research grant from the College of Letters & Science Honors Program
     supporting my senior thesis on lightweight object detection in images and
     videos for small devices.

@@ -4,6 +4,7 @@ import { preview } from '../data/load.ts';
 import Arrow from '../components/Arrow.astro';
 interface Props { title: string; description: string; name: string; hasExperience?: boolean; hasProjects?: boolean; hasEducation?: boolean; hasResearch?: boolean; hasSkills?: boolean }
 const {title, description, name, hasExperience, hasProjects, hasEducation, hasResearch, hasSkills} = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
 <html lang="en">
@@ -11,6 +12,14 @@ const {title, description, name, hasExperience, hasProjects, hasEducation, hasRe
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content={description} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonicalUrl.href} />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
   {preview() && <meta name="robots" content="noindex,nofollow" />}
   <title>{title}</title>
 </head>

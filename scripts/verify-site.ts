@@ -1,6 +1,6 @@
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { extname, join, resolve, relative, sep } from 'node:path';
-import { root, loadCareerData, formatDate } from '../src/data/load.ts';
+import { root, loadCareerData, formatDate, portfolioProjects } from '../src/data/load.ts';
 import { employerOrganizations, institutionOrganizations, type OrganizationPresentation } from '../src/site/organizations.ts';
 import { existsSync } from 'node:fs';
 import { chromium, type Locator } from 'playwright';
@@ -49,6 +49,11 @@ async function localPath(url: URL) {
 }
 const files = (await readdir(directory, { recursive: true, withFileTypes: true })).filter(entry => entry.isFile() && entry.name.endsWith('.html'));
 if (!files.some(file => file.name === 'index.html' && file.parentPath === directory)) throw new Error('Missing home page');
+if (files.length !== portfolioProjects(data).length + 1) throw new Error('Unexpected project page count');
+for (const project of data.projects.filter(project => project.portfolioVisible === false)) {
+  if (existsSync(join(directory, 'projects', project.id))) throw new Error('Hidden project was built: ' + project.id);
+}
+if (!existsSync(join(directory, 'favicon.svg'))) throw new Error('Missing local favicon');
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
 const browser = await chromium.launch({
   headless: true,
@@ -84,7 +89,29 @@ try {
         anchors: [...document.querySelectorAll('[id]')].map(element => element.id),
       }));
       if (!result.heading || result.overflow) throw new Error('Invalid page layout at ' + url + ' (' + viewport.width + 'px)');
+      const metadata = await page.evaluate(() => {
+        const meta = Object.fromEntries([...document.querySelectorAll('meta[name],meta[property]')].map(element =>
+          [element.getAttribute('name') ?? element.getAttribute('property'), element.getAttribute('content')]));
+        return { title: document.title, description: meta.description, ogTitle: meta['og:title'],
+          ogDescription: meta['og:description'], ogUrl: meta['og:url'], twitterTitle: meta['twitter:title'],
+          twitterDescription: meta['twitter:description'], twitterCard: meta['twitter:card'],
+          icon: document.querySelector('link[rel="icon"]')?.getAttribute('href') };
+      });
+      if (!metadata.description || metadata.description.length >= 160 || metadata.title !== metadata.ogTitle || metadata.title !== metadata.twitterTitle ||
+          metadata.description !== metadata.ogDescription || metadata.description !== metadata.twitterDescription ||
+          metadata.twitterCard !== 'summary' || metadata.icon !== '/favicon.svg' || !metadata.ogUrl || new URL(metadata.ogUrl).pathname !== new URL(url).pathname) {
+        throw new Error('Invalid page metadata at ' + url);
+      }
       if (url === origin + '/') {
+        for (const project of portfolioProjects(data).filter(project => project.feature)) {
+          const title = page.locator(`#projects-selected a[href*="/projects/${project.id}/"] h4`);
+          if (await title.textContent() !== project.feature!.title) throw new Error('Featured card title differs from career data: ' + project.id);
+        }
+        const deposit = page.locator('#projects-selected a[href*="/transaction-workflows/"]');
+        const celatone = page.locator('#projects-selected a[href*="/celatone/"]');
+        if (await deposit.locator('.feature-outcome').count()) throw new Error('Deposit card should focus on transfer recovery');
+        const adoption = await celatone.locator('.feature-outcome').textContent();
+        if (!adoption?.includes('73K combined monthly active users') || !adoption.includes('May 2024') || !adoption.includes('not deduplicated')) throw new Error('Missing Celatone adoption scope');
         for (const company of data.experience) {
           await verifyOrganizationHeading(page.locator('#experience-' + company.id + ' > div:first-child > h3'), company.name, employerOrganizations[company.id]);
         }

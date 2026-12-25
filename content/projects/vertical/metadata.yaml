@@ -1,4 +1,5 @@
 id: vertical
+portfolioVisible: false
 portfolioArea: backend
 name: Vertical
 description: A protocol for lending and borrowing digital assets, under

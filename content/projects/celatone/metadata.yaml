@@ -25,7 +25,7 @@ contributions:
   - id: explorer
     summary: Built shared React and Next.js components, themes and developer tools.
       Celatone served five paying networks by June 2024.
-    outcome: Five paying networks by June 2024.
+    outcome: Five paying networks by June 2024. About 73K combined monthly active users in May 2024 (excluding documentation, not deduplicated across sites).
     roles: &a1
       - &a2
         company: alles-labs

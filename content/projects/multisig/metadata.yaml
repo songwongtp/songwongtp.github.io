@@ -4,7 +4,7 @@ name: Initia Multisig
 latestContribution: 2026-11-19
 feature:
   order: 6
-  title: Building a shared transaction approval workflow
+  title: Transactions that need several approvals
   summary: >-
     I designed the first version across the frontend, API and database and built
     the workflows for proposing and signing transactions.

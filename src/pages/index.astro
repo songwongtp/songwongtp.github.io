@@ -59,7 +59,7 @@ const projectAreas = [
 })).filter(area => area.groups.length > 0);
 const tabs = featured.length ? [{ id: 'selected', name: 'Selected' }, ...projectAreas] : projectAreas;
 ---
-<Base title={profile.name + ' | Engineering Portfolio'} description={intro.join(' ')} name={profile.name}
+<Base title={profile.name + ' | Engineering Portfolio'} description={`${profile.name} is a backend engineer and technical lead who builds Go and TypeScript services for transactions, billing and data processing.`} name={profile.name}
   hasExperience={experience.length > 0} hasProjects={projects.length > 0} hasEducation={education.length + coursework.length + teaching.length > 0} hasResearch={publications.length + research.length > 0}
   hasSkills={skills.length > 0}>
   <section class="hero">
@@ -122,6 +122,7 @@ const tabs = featured.length ? [{ id: 'selected', name: 'Selected' }, ...project
               {project.latestContribution && <p class="project-date">{formatDate(project.latestContribution.slice(0, 7))}</p>}
               {projectCompanies(data, project).length > 1 && <p class="project-date">Continued at {projectCompanies(data, project).slice(1).map(company => company.name).join(', ')}</p>}
               <p>{project.description}</p>
+              {project.feature?.outcomeContribution && <p class="feature-outcome">{project.contributions.find(item => item.id === project.feature?.outcomeContribution)?.outcome}</p>}
               {project.screenshots[0] && <a class="project-preview" href={'/projects/' + project.id + '/?from=' + area.id} aria-label={'View ' + project.name + ' screenshots'}><img src={screenshotUrl(project.id, project.screenshots[0].file)} alt={project.screenshots[0].alt} loading="lazy" decoding="async" /></a>}
               <ul>{project.technologies.map(id => <li class="tag">{skillNames.get(id)}</li>)}</ul>
               <a class="project-link" href={'/projects/' + project.id + '/?from=' + area.id}>View project <Arrow direction="right" /></a>

@@ -8,7 +8,7 @@ review: reviewed
 roles:
   - id: smart-contract-engineer
     title: Smart Contract Engineer
-    summary: I worked on two protocols while they were in development. My work on Nebula
+    summary: I worked on two protocols, Nebula and Vertical, while they were in development. My work on Nebula
       included fixing a mismatch between reported and withdrawable rewards and
       adding regression tests.
     period:

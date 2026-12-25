@@ -4,7 +4,7 @@ name: Core Indexer
 latestContribution: 2026-11-18
 feature:
   order: 2
-  title: Keeping cache memory predictable
+  title: A cache limited by bytes, not entries
   summary: >-
     Transaction responses vary in size, so I limited the cache by total bytes
     and capped concurrent upstream requests.

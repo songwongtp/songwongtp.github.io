@@ -46,4 +46,7 @@ roles:
       end: 2025-03
       approximate: false
     review: reviewed
-    responsibilities: []
+    responsibilities:
+      - id: team-guidance
+        summary: Continued guiding the former Alles frontend team after the acquisition.
+        review: reviewed
