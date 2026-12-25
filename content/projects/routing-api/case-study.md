@@ -1,9 +1,15 @@
+## Filling the gaps in an existing API
+
+Skip Go already finds cross-chain routes and generates the transactions, but it didn’t cover every route we needed. So I designed Router API on top of it, in TypeScript and NestJS. It adds our own modules for routes specific to Initia, such as LayerZero transfers, token wrapping and rollup withdrawals, so we can support new routes faster.
+
 ## A route, one leg at a time
 
-I designed Router API in TypeScript and NestJS so applications could compare routes from external providers and build transactions across blockchain networks.
+The first version was recursive. As we added more routes, I found myself tracing through recursive calls to work out which step had failed. It was easy to lose track of how deep I was and which values had changed, so I kept separate notes just to follow along.
 
-As we integrated more providers, I found myself tracing through recursive calls to work out which step had failed. By splitting route composition into modules that handle individual legs and combine them, I made the failing step easier to find.
+I took some time to think about how to write it so other developers, and I, could read and trace it easily. I split each route into legs by responsibility and combined them case by case. Putting them together is more tedious, but the failing step is much easier to find.
 
-## When a provider fails
+## When a request fails
 
-The service relies on external systems that can become unavailable or return incomplete information. I added fallback between routing providers, set limits on upstream requests and worked on keeping the registry data used by the service in sync.
+Each upstream request has a timeout and a limited number of retries. If it still fails, we return an error. Router API only returns the route and the transaction messages, and the frontend submits the transaction separately. So when a route request fails, nothing has been sent and the user can simply ask again.
+
+I also limit upstream requests and keep the registry data in sync. I tested with both mocked responses and real providers.

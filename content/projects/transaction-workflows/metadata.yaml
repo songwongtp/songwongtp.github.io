@@ -8,8 +8,7 @@ feature:
   summary: >-
     I built Go workers that check whether a transfer went through before resuming
     interrupted work.
-description: A backend service for processing blockchain transactions, tracking
-  their status and recovering interrupted work.
+description: A Go service that moves users’ funds between blockchains and recovers transfers that get interrupted.
 technologies:
   - go
   - postgresql

@@ -4,19 +4,21 @@ name: Router API
 latestContribution: 2026-12-10
 feature:
   order: 4
-  title: One API for several route providers
+  title: Adding the routes an existing API didn’t cover
   summary: >-
-    I built a TypeScript API to compare and combine routes from external providers.
-    Splitting routes into steps made failures easier to trace.
-description: An API that connects to external routing providers to find and
-  build transactions across blockchain networks.
+    I built a TypeScript API that adds Initia-specific routes on top of Skip Go.
+    Splitting routes into legs made failures easier to trace.
+description: An API that finds cross-chain routes and prepares the transactions for an app to submit.
 technologies:
   - typescript
   - nestjs
+references:
+  - label: API docs
+    url: https://docs.initia.xyz/api-reference/router-api/introduction
 contributions:
   - id: route-composition
-    summary: Designed a TypeScript API in NestJS to compare routes from external
-      providers and compose multi-step transactions.
+    summary: Designed a TypeScript API in NestJS that extends Skip Go with
+      Initia-specific cross-chain routes and prepares transactions for an app to submit.
     details:
       - Refactored route composition into modules with clear responsibilities,
         making it easier to identify failing steps during debugging.
@@ -35,8 +37,8 @@ contributions:
     references: []
     review: reviewed
   - id: provider-resilience
-    summary: Added fallback between providers, kept registry data in sync and set
-      limits on upstream requests.
+    summary: Added timeouts and limited retries, set limits on upstream requests
+      and kept registry data in sync.
     roles:
       - *a1
     technologies:

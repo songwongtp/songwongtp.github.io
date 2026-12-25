@@ -19,7 +19,7 @@ contributions:
       - Updated how the relayer reads blocks and extracts packet sequences.
       - Refactored the two-chain integration script.
       - Designed a relayer feature structure, built an initial implementation
-        skeleton and delegated tasks to junior engineers.
+        skeleton and delegated tasks to a junior engineer.
     roles:
       - company: band-protocol
         role: senior-software-engineer

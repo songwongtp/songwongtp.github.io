@@ -51,6 +51,16 @@ test('Deposit case study keeps the CI comparisons before the final reflection', 
   assert.match(ci, /\| Team CI changes \| Median feedback time for the full suite on the main branch \| 52% \|/);
   assert.match(ci, /\| Team CI changes \| PR workflow turnaround for changed packages \| 71% \|/);
 });
+test('Router API describes extending Skip Go with distinct route legs and links to the API docs', () => {
+  const project = loadCareerData(join(root, 'content'), false).projects.find(item => item.id === 'routing-api')!;
+  assert.equal(project.feature?.title, 'Adding the routes an existing API didn’t cover');
+  assert.match(project.feature?.summary ?? '', /adds Initia-specific routes on top of Skip Go/);
+  assert.ok(project.references.some(reference => reference.label === 'API docs' && reference.url === 'https://docs.initia.xyz/api-reference/router-api/introduction'));
+  assert.match(project.caseStudy ?? '', /frontend submits the transaction separately/);
+  assert.match(project.contributions.find(contribution => contribution.id === 'provider-resilience')!.summary, /timeouts and limited retries/);
+  const copy = [project.description, project.feature?.summary, project.caseStudy, ...project.contributions.flatMap(contribution => [contribution.summary, ...contribution.details])].join('\n');
+  assert.doesNotMatch(copy, /fallback|compar(?:e|es|ing|ison) .*providers/i);
+});
 test('rejects broken case-study routes and heading anchors', () => {
   const data = example();
   data.projects[0].caseStudy = '## Design choices\n[Valid](#design-choices)';

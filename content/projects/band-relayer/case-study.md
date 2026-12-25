@@ -4,4 +4,4 @@ I adapted an IBC relayer so it could read BandChain's events and relay the corre
 
 For integration testing, I refactored the script used to test two chains together. The integration and packet sequence changes were merged into the public relayer repository.
 
-Working within the chain engineering team, I designed the structure of a new relayer feature, created the initial skeleton and delegated implementation tasks to junior engineers.
+Working within the chain engineering team, I designed the structure of a new relayer feature, created the initial skeleton and delegated implementation tasks to a junior engineer.
