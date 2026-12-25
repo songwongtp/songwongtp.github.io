@@ -4,6 +4,6 @@ The OWASM runtime runs the WebAssembly scripts BandChain uses to fetch and proce
 
 I added two functions so a script can read the block time of each phase. The execution time only exists once execution starts, so asking for it earlier returns an error. I added them to the Rust runtime and the Go interface, connected them to BandChain and wrote tests.
 
-## Coordinating the randomness work
+## From proof of concept to runtime
 
-A verifiable random function (VRF) produces a random value along with a proof, so anyone can check that the value wasn’t tampered with. I coordinated the implementation of the verification code with another senior engineer. We also worked with an external advisor, and I joined regular meetings to go through progress and security.
+A verifiable random function (VRF) produces a random value along with a proof, so anyone can check that the value wasn’t tampered with. Another senior engineer wrote a proof of concept for the verification. I turned it into Rust code for the OWASM runtime, made it callable from oracle scripts and tested it. I also joined regular meetings with an external advisor to go through progress and security.

@@ -72,16 +72,17 @@ test('Core Indexer credits processor design and cache replacement, keeping pagin
   const copy = [project.feature?.summary, project.caseStudy, ...project.contributions.flatMap(contribution => [contribution.summary, contribution.outcome])].join('\n');
   assert.doesNotMatch(copy, /SQL pagination|moved pagination|concurrent upstream|upstream concurrency/i);
 });
-test('OWASM retains the block-time contribution ID and attributes VRF work to coordination', () => {
+test('OWASM retains the block-time contribution ID and credits turning an existing VRF proof of concept into runtime code', () => {
   const data = loadCareerData(join(root, 'content'), false);
   const project = data.projects.find(item => item.id === 'owasm')!;
-  assert.deepEqual(project.contributions.map(contribution => contribution.id), ['execution-telemetry', 'vrf-coordination']);
+  assert.deepEqual(project.contributions.map(contribution => contribution.id), ['execution-telemetry', 'vrf-runtime']);
   assert.match(project.contributions[0].summary, /block time of preparation and execution/);
-  assert.match(project.contributions[1].summary, /Coordinated ECVRF verification work with another senior engineer/);
-  assert.deepEqual([...project.caseStudy!.matchAll(/^## (.+)$/gm)].map(match => match[1]), ['Letting scripts read the time', 'Coordinating the randomness work']);
+  assert.match(project.contributions[1].summary, /Turned another senior engineer’s ECVRF verification proof of concept into tested Rust code/);
+  assert.deepEqual([...project.caseStudy!.matchAll(/^## (.+)$/gm)].map(match => match[1]), ['Letting scripts read the time', 'From proof of concept to runtime']);
+  assert.match(project.caseStudy!, /Another senior engineer wrote a proof of concept for the verification/);
   const copy = [project.caseStudy, ...project.contributions.flatMap(contribution => [contribution.summary, ...contribution.details, ...contribution.tags])].join(' ');
   assert.doesNotMatch(copy, /timings|telemetry|instrumentation|observability|spends its time|first version of (?:the )?ECVRF/i);
-  assert.match(data.projects.find(item => item.id === 'bandchain')!.caseStudy!, /added functions for reading block times and helped coordinate the VRF work/);
+  assert.match(data.projects.find(item => item.id === 'bandchain')!.caseStudy!, /added functions for reading block times and turned a teammate’s VRF proof of concept into tested runtime code/);
 });
 test('Nebula credits extending existing reward tests', () => {
   const data = loadCareerData(join(root, 'content'), false);

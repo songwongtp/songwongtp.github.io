@@ -30,10 +30,12 @@ contributions:
       - testing
     references: []
     review: reviewed
-  - id: vrf-coordination
-    summary: Coordinated ECVRF verification work with another senior engineer and
-      an external advisor, joining regular meetings to go through implementation
-      progress and security.
+  - id: vrf-runtime
+    summary: Turned another senior engineer’s ECVRF verification proof of concept into
+      tested Rust code for the OWASM runtime, making it callable from oracle scripts
+      with guidance from an external advisor.
+    details:
+      - Joined regular meetings with the advisor to go through progress and security.
     roles:
       - company: band-protocol
         role: senior-software-engineer
@@ -41,8 +43,9 @@ contributions:
       - rust
       - webassembly
     tags:
-      - technical coordination
+      - runtime engineering
       - cryptographic verification
+      - testing
     references: []
     review: reviewed
 review: reviewed
