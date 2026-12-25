@@ -6,8 +6,8 @@ feature:
   order: 5
   title: One explorer across networks
   summary: >-
-    I led our four-person frontend team and built shared React components we could
-    adapt to different networks.
+    While leading the four-person frontend team, I built reusable React components
+    and implemented dynamic theming for a multi-network explorer.
   outcomeContribution: explorer
 description: A blockchain explorer for multiple networks, with tools for
   developers to work with smart contracts.
