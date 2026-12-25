@@ -69,6 +69,8 @@ test('Core Indexer credits processor design and cache replacement, keeping pagin
   const headings = [...project.caseStudy!.matchAll(/^## (.+)$/gm)].map(match => match[1]);
   assert.deepEqual(headings, ['One processor per module', 'The cache counted entries, not size', 'What I’d do differently']);
   assert.match(project.caseStudy!, /I’d use a cursor that points to the last record instead/);
+  assert.match(project.caseStudy!, /We watched it closely for a week after deploying and saw no more spikes\./);
+  assert.equal(project.contributions.find(contribution => contribution.id === 'cache-and-pagination')!.outcome, 'We watched the API closely for a week after deploying and saw no more spikes.');
   const copy = [project.feature?.summary, project.caseStudy, ...project.contributions.flatMap(contribution => [contribution.summary, contribution.outcome])].join('\n');
   assert.doesNotMatch(copy, /SQL pagination|moved pagination|concurrent upstream|upstream concurrency/i);
 });

@@ -44,8 +44,7 @@ contributions:
   - id: cache-and-pagination
     summary: Replaced an LRU cache capped by entry count with one capped by total
       bytes because transaction responses varied widely.
-    outcome: We watched the API closely for a week after deploying. The memory spikes
-      stopped and haven’t come back.
+    outcome: We watched the API closely for a week after deploying and saw no more spikes.
     roles:
       - *a1
     technologies:
