@@ -2,6 +2,7 @@ id: initia-labs
 name: Initia Labs
 period:
   start: 2024-07
+  end: 2026-12
   approximate: false
 review: reviewed
 roles:
@@ -9,19 +10,20 @@ roles:
     group: backend
     title: Backend Lead
     summary: |-
-      I set technical direction for 3–4 backend engineers, working with the team to decide what we can deliver and reviewing specifications and code. My hands-on work has included designing Deposit, Router API and Anvil’s billing component.
+      I set technical direction for 3–4 backend engineers, working with the team to decide what we could deliver and reviewing specifications and code. My hands-on work included designing Deposit, Router API and Anvil’s billing component.
 
       I started a team investigation into slow integration tests, and we found that many repeated the same database setup. To avoid that, I introduced reusable PostgreSQL templates with migrations already applied. Together, we cut median full-suite CI feedback time on the main branch by 52%.
     period:
       start: 2025-07
+      end: 2026-12
       approximate: false
     review: reviewed
     responsibilities:
       - id: technical-leadership
-        summary: Set technical direction for 3–4 backend engineers, review specifications and code, and help resolve implementation blockers.
+        summary: Set technical direction for 3–4 backend engineers, reviewed specifications and code, and helped resolve implementation blockers.
         review: reviewed
       - id: engineering-review
-        summary: Delegate work, give semiannual feedback and join technical Q&A with candidates.
+        summary: Delegated work, gave semiannual feedback and joined technical Q&A with candidates.
         review: reviewed
       - id: service-ownership
         summary: Designed Deposit, Router API and the Anvil billing component.
