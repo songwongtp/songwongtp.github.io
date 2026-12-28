@@ -3,11 +3,11 @@ portfolioArea: backend
 name: Anvil
 latestContribution: 2026-12-08
 feature:
-  order: 3
+  order: 4
+  picture: anvil.svg
   title: Billing for infrastructure usage
   summary: >-
-    I built usage-based billing in Go with Stripe and PostgreSQL, checking draft
-    invoices against expected usage.
+    Usage-based billing in Go with Stripe and PostgreSQL, with draft invoices checked against expected usage.
 description: Usage-based billing for Anvil, Initia's platform for deploying and
   operating application-specific rollups on Kubernetes.
 technologies:

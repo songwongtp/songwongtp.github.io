@@ -65,7 +65,7 @@ const contributionSchema = z.strictObject({
 export const projectSchema = z.strictObject({
   id, name: text, description: text, period: period.optional(), review, order: z.number().int().nonnegative().default(100),
   portfolioVisible: z.boolean().optional(),
-  feature: z.strictObject({ order: z.number().int().nonnegative(), title: text, summary: text, outcomeContribution: id.optional() }).optional(),
+  feature: z.strictObject({ order: z.number().int().nonnegative(), title: text, summary: text, outcomeContribution: id.optional(), picture: z.string().regex(/^[a-z0-9][a-z0-9-]*\.svg$/).optional() }).optional(),
   portfolioArea: z.enum(['backend', 'frontend']).optional(),
   latestContribution: date.optional(),
   technologies: z.array(id).default([]),

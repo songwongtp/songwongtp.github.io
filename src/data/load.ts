@@ -153,6 +153,11 @@ export function validateCareerData(data: CareerData, allowUnreviewed = false) {
   const projectAnchors = new Map(visibleProjects.map(project => [project.id, new Set(['main', ...(project.caseStudy ? ['case-study', ...markdownTargets(project.caseStudy).anchors] : [])])]));
   for (const project of data.projects) {
     unique(project.contributions, project.id);
+    const picture = project.feature?.picture;
+    if (picture) {
+      const asset = join(root, 'public', 'pixel', picture);
+      if (!existsSync(asset) || !statSync(asset).isFile()) throw new Error('Missing featured project picture: ' + picture);
+    }
     const outcomeId = project.feature?.outcomeContribution;
     if (outcomeId && !project.contributions.some(contribution => contribution.id === outcomeId && contribution.outcome)) {
       throw new Error('Unknown featured outcome contribution: ' + project.id + '.' + outcomeId);

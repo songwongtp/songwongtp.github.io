@@ -111,14 +111,31 @@ try {
       }
       if (url === origin + '/') {
         for (const project of portfolioProjects(data).filter(project => project.feature)) {
-          const title = page.locator(`#projects-selected a[href*="/projects/${project.id}/"] h4`);
-          if (await title.textContent() !== project.feature!.title) throw new Error('Featured card title differs from career data: ' + project.id);
+          const card = page.locator(`#projects-selected a[href*="/projects/${project.id}/"]`);
+          if (await card.locator('h4').textContent() !== project.feature!.title ||
+              await card.locator('.feature-copy p').textContent() !== project.feature!.summary) {
+            throw new Error('Featured card differs from career data: ' + project.id);
+          }
+          const picture = card.locator('img.feature-picture');
+          if (!project.feature!.picture || await picture.count() !== 1 || await picture.getAttribute('src') !== '/pixel/' + project.feature!.picture ||
+              await picture.getAttribute('alt') !== '') throw new Error('Missing or incorrect featured picture: ' + project.id);
+          await picture.evaluate(async element => {
+            const image = element as HTMLImageElement;
+            await image.decode();
+            if (!image.naturalWidth || !image.naturalHeight || Number(image.getAttribute('width')) !== image.naturalWidth ||
+                Number(image.getAttribute('height')) !== image.naturalHeight) throw new Error('Featured picture dimensions or loading failed');
+          });
         }
-        const deposit = page.locator('#projects-selected a[href*="/transaction-workflows/"]');
-        const celatone = page.locator('#projects-selected a[href*="/celatone/"]');
-        if (await deposit.locator('.feature-outcome').count()) throw new Error('Deposit card should focus on transfer recovery');
-        const adoption = await celatone.locator('.feature-outcome').textContent();
-        if (!adoption?.includes('73K combined monthly active users') || !adoption.includes('May 2024') || !adoption.includes('not deduplicated')) throw new Error('Missing Celatone adoption scope');
+        if (await page.locator('#projects-selected .feature-outcome').count()) throw new Error('Selected cards must omit outcomes');
+        const highlightPictures = page.locator('.hero-aside img');
+        if (await highlightPictures.count() !== 3) throw new Error('Missing highlight pictures');
+        await highlightPictures.evaluateAll(async pictures => {
+          for (const element of pictures) {
+            const picture = element as HTMLImageElement;
+            await picture.decode();
+            if (picture.alt !== '' || picture.width !== 56 || picture.height !== 56 || !picture.naturalWidth) throw new Error('Invalid highlight picture');
+          }
+        });
         for (const company of data.experience) {
           await verifyOrganizationHeading(page.locator('#experience-' + company.id + ' > div:first-child > h3'), company.name, employerOrganizations[company.id]);
         }
@@ -211,6 +228,13 @@ try {
           }
           if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) {
             throw new Error('Project panel overflows at ' + viewport.width + 'px');
+          }
+          if (panelIds[i] === 'projects-frontend') {
+            const celatone = panel.locator('.project').filter({ has: page.locator('a[href*="/projects/celatone/"]') });
+            const outcome = celatone.locator('.feature-outcome');
+            if (!await outcome.isVisible()) throw new Error('Missing visible Celatone adoption scope in frontend tab');
+            const adoption = await outcome.textContent();
+            if (!adoption?.includes('73K combined monthly active users') || !adoption.includes('May 2024') || !adoption.includes('not deduplicated')) throw new Error('Missing Celatone adoption scope');
           }
           await tab.press('ArrowRight');
         }

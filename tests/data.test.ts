@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { dateBounds, period, researchSchema, teachingSchema, type CareerData } from '../src/data/schema.ts';
-import { validateCareerData, loadCareerData, root, orderProjectsByCareer, formatPeriod, portfolioProjects, contributions } from '../src/data/load.ts';
+import { validateCareerData, loadCareerData, root, orderProjectsByCareer, formatPeriod, portfolioProjects, featuredProjects, contributions } from '../src/data/load.ts';
 import { join } from 'node:path';
 
 const example = (): CareerData => ({
@@ -57,8 +57,8 @@ test('Deposit case study keeps the CI comparisons before the final reflection', 
 });
 test('Router API describes extending Skip Go with distinct route legs and links to the API docs', () => {
   const project = loadCareerData(join(root, 'content'), false).projects.find(item => item.id === 'routing-api')!;
-  assert.equal(project.feature?.title, 'Adding the routes an existing API didn’t cover');
-  assert.match(project.feature?.summary ?? '', /adds Initia-specific routes on top of Skip Go/);
+  assert.equal(project.feature?.title, 'The API behind Initia’s wallet kit');
+  assert.equal(project.feature?.summary, 'It finds routes between blockchains, including the ones an existing API didn’t cover.');
   assert.ok(project.references.some(reference => reference.label === 'API docs' && reference.url === 'https://docs.initia.xyz/api-reference/router-api/introduction'));
   assert.ok(project.references.some(reference => reference.label === 'InterwovenKit' && reference.url === 'https://github.com/initia-labs/interwovenkit'));
   assert.ok(project.references.some(reference => reference.label === 'Registry pull request' && reference.url === 'https://github.com/initia-labs/initia-registry/pull/610'));
@@ -72,7 +72,7 @@ test('Router API describes extending Skip Go with distinct route legs and links 
 test('Core Indexer credits processor design and cache replacement, keeping paging as a future lesson', () => {
   const project = loadCareerData(join(root, 'content'), false).projects.find(item => item.id === 'core-indexer')!;
   assert.deepEqual(project.contributions.map(contribution => contribution.id), ['event-processing', 'cache-and-pagination']);
-  assert.equal(project.feature?.summary, 'Transaction responses vary in size, so I replaced a cache that counted entries with one limited by total bytes.');
+  assert.equal(project.feature?.summary, 'Some responses were far bigger than others, so I limited the cache by bytes instead of entries.');
   assert.ok(project.references.some(reference => reference.label === 'Cache pull request' && reference.url === 'https://github.com/initia-labs/core-indexer/pull/209'));
   const headings = [...project.caseStudy!.matchAll(/^## (.+)$/gm)].map(match => match[1]);
   assert.deepEqual(headings, ['One processor per module', 'The cache counted entries, not size', 'What I’d do differently']);
@@ -131,6 +131,17 @@ test('retains hidden independent projects in career data but excludes them from 
   project.caseStudy = '[Hidden project](/projects/independent/)';
   assert.throws(() => validateCareerData(data), /Invalid internal link/);
 });
+test('the six featured projects have approved pictures in the intended order', () => {
+  const featured = featuredProjects(loadCareerData(join(root, 'content'), false));
+  assert.deepEqual(featured.map(project => [project.id, project.feature?.picture]), [
+    ['transaction-workflows', 'deposit.svg'],
+    ['routing-api', 'router-api.svg'],
+    ['core-indexer', 'core-indexer.svg'],
+    ['anvil', 'anvil.svg'],
+    ['celatone', 'celatone.svg'],
+    ['multisig', 'multisig.svg'],
+  ]);
+});
 test('validates featured project order and visibility', () => {
   const data = example();
   const project = data.projects[0];
@@ -141,6 +152,9 @@ test('validates featured project order and visibility', () => {
   assert.throws(() => validateCareerData(data), /Unknown featured outcome contribution/);
   project.contributions[0].outcome = 'Documented outcome.';
   validateCareerData(data);
+  project.feature.picture = 'missing-feature-picture.svg';
+  assert.throws(() => validateCareerData(data), /Missing featured project picture/);
+  delete project.feature.picture;
   data.projects.push({ ...project, id: 'second' });
   assert.throws(() => validateCareerData(data), /Duplicate featured project order/);
   data.projects[1].portfolioVisible = false;

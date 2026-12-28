@@ -4,10 +4,10 @@ name: Deposit
 latestContribution: 2026-11-27
 feature:
   order: 1
-  title: When a transfer gets no response
+  picture: deposit.svg
+  title: Moving funds, as simple as an exchange deposit
   summary: >-
-    I built Go workers that check whether a transfer went through before resuming
-    interrupted work.
+    Send funds to an address and the service does the rest. I built Go workers that check whether a transfer went through before trying again.
 description: A public service that makes moving funds into Initia as simple
   as an exchange deposit, built on top of Router API.
 technologies:

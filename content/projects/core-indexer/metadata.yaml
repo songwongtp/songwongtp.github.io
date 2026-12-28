@@ -3,11 +3,11 @@ portfolioArea: backend
 name: Core Indexer
 latestContribution: 2026-11-18
 feature:
-  order: 2
-  title: A cache limited by bytes, not entries
+  order: 3
+  picture: core-indexer.svg
+  title: Stopping the memory spikes
   summary: >-
-    Transaction responses vary in size, so I replaced a cache that counted entries
-    with one limited by total bytes.
+    Some responses were far bigger than others, so I limited the cache by bytes instead of entries.
 description: A Go service that transforms blockchain events into queryable
   PostgreSQL records for the explorer and other API consumers.
 technologies:

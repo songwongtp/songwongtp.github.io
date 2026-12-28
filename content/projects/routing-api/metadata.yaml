@@ -3,11 +3,11 @@ portfolioArea: backend
 name: Router API
 latestContribution: 2026-12-10
 feature:
-  order: 4
-  title: Adding the routes an existing API didn’t cover
+  order: 2
+  picture: router-api.svg
+  title: The API behind Initia’s wallet kit
   summary: >-
-    I built a TypeScript API that adds Initia-specific routes on top of Skip Go.
-    Splitting routes into legs made failures easier to trace.
+    It finds routes between blockchains, including the ones an existing API didn’t cover.
 description: The API behind transfers in Initia's wallet kit. It finds
   routes between blockchains and prepares the transactions.
 technologies:

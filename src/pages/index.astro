@@ -1,13 +1,22 @@
 ---
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import AchievementList from '../components/AchievementList.astro';
 import Base from '../layouts/Base.astro';
-import { loadCareerData, formatPeriod, formatDate, projectCompanies, groupRoles, screenshotUrl, portfolioProjects, featuredProjects } from '../data/load.ts';
+import { root, loadCareerData, formatPeriod, formatDate, projectCompanies, groupRoles, screenshotUrl, portfolioProjects, featuredProjects } from '../data/load.ts';
 import type { Project, Role } from '../data/schema.ts';
 import PublicationCitation from '../components/PublicationCitation.astro';
 import ExternalLink from '../components/ExternalLink.astro';
 import Arrow from '../components/Arrow.astro';
 import OrganizationName from '../components/OrganizationName.astro';
 import { employerOrganizations, institutionOrganizations } from '../site/organizations.ts';
+function pictureDimensions(file: string) {
+  const svg = readFileSync(join(root, 'public', 'pixel', file), 'utf8').match(/<svg\b[^>]*>/)?.[0] ?? '';
+  const width = Number(svg.match(/\bwidth="(\d+)"/)?.[1]);
+  const height = Number(svg.match(/\bheight="(\d+)"/)?.[1]);
+  if (!width || !height) throw new Error('Missing featured project picture dimensions: ' + file);
+  return { width, height };
+}
 const data = loadCareerData();
 const { profile, experience, education, coursework, publications, research, teaching, achievements, skills } = data;
 const intro = profile.summary.split(/\n\s*\n/);
@@ -76,16 +85,25 @@ const tabs = featured.length ? [{ id: 'selected', name: 'Selected' }, ...project
     </div>
     {(finals || cvprYears.length > 0 || alles) && <aside class="hero-aside" aria-label="Highlights">
       {alles && <a href="#experience-alles-labs">
-        <strong>Founding member, {alles.name}</strong>
-        {acquirer && <span>Acquired by {acquirer.name}</span>}
+        <img src="/pixel/highlight-alles-labs.svg" alt="" width="56" height="56" />
+        <div class="highlight-copy">
+          <strong>Founding member, {alles.name}</strong>
+          {acquirer && <span>Acquired by {acquirer.name}</span>}
+        </div>
       </a>}
       {cvprYears.length > 0 && <a href="#research">
-        <strong>CVPR co-author</strong>
-        <span>{cvprYears.length} {cvprYears.length === 1 ? 'paper' : 'papers'} · {cvprYears.join(' · ')}</span>
+        <img src="/pixel/highlight-cvpr.svg" alt="" width="56" height="56" />
+        <div class="highlight-copy">
+          <strong>CVPR co-author</strong>
+          <span>{cvprYears.length} {cvprYears.length === 1 ? 'paper' : 'papers'} · {cvprYears.join(' · ')}</span>
+        </div>
       </a>}
       {finals && <a href="#achievements">
-        <strong>Two-time {finals.title}</strong>
-        <span>{finals.detail}</span>
+        <img src="/pixel/highlight-icpc.svg" alt="" width="56" height="56" />
+        <div class="highlight-copy">
+          <strong>Two-time {finals.title}</strong>
+          <span>{finals.detail}</span>
+        </div>
       </a>}
     </aside>}
   </section>
@@ -97,16 +115,18 @@ const tabs = featured.length ? [{ id: 'selected', name: 'Selected' }, ...project
     <div class="project-panels">
       {featured.length > 0 && <section id="projects-selected" class="project-area">
         <h3 class="project-area-title">Selected projects</h3>
-        <div class="project-grid">
+        <div class="project-grid selected-grid">
           {featured.map(project => {
             const company = projectCompanies(data, project)[0];
-            const outcome = project.contributions.find(item => item.id === project.feature!.outcomeContribution)?.outcome;
+            const picture = project.feature!.picture;
             return <article class="project feature">
               <a href={'/projects/' + project.id + '/?from=selected'}>
-                <span><span>{project.name}{company && <small> · {company.name}</small>}</span> <Arrow direction="right" /></span>
-                <h4>{project.feature!.title}</h4>
-                <p>{project.feature!.summary}</p>
-                {outcome && <p class="feature-outcome">{outcome}</p>}
+                {picture && <img class="feature-picture" src={'/pixel/' + picture} alt="" {...pictureDimensions(picture)} />}
+                <div class="feature-copy">
+                  <div class="feature-label">{project.name}{company && <small> at {company.name}</small>}</div>
+                  <h4>{project.feature!.title}</h4>
+                  <p>{project.feature!.summary}</p>
+                </div>
               </a>
             </article>;
           })}

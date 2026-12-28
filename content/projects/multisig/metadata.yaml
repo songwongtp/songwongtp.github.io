@@ -4,10 +4,10 @@ name: Initia Multisig
 latestContribution: 2026-11-19
 feature:
   order: 6
+  picture: multisig.svg
   title: Transactions that need several approvals
   summary: >-
-    I laid the groundwork for Multisig by designing its frontend, API and database
-    and building the workflows for proposing and signing transactions.
+    I designed the frontend, API and database, and built the proposal and signing flows.
 description: A tool that lets teams require approval from multiple people before
   executing a blockchain transaction.
 technologies:
