@@ -1,10 +1,11 @@
 ## Integrating BandChain with IBC
 
-I adapted an IBC relayer so it could read BandChain's events and relay the corresponding packets to another network. My work included BandChain-specific configuration, extracting packet sequences from events and updating how the relayer reads blocks.
+BandChain sends some messages at the end of a block instead of inside a
+transaction. The original relayer only searched transactions, so it missed
+them. I added a second search through the block's events, so the relayer
+could find those messages and carry them to the other network.
 
 For integration testing, I refactored the script used to test two chains together. The integration and packet sequence changes were merged into the public relayer repository.
-
-Working within the chain engineering team, I designed the structure of a new relayer feature, created the initial skeleton and delegated implementation tasks to a junior engineer.
 
 ## A fix for the original relayer
 

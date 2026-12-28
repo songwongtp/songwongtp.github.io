@@ -90,6 +90,7 @@ test('OWASM retains the block-time contribution ID and credits turning an existi
   assert.match(project.contributions[1].summary, /Turned another senior engineer’s ECVRF verification proof of concept into tested Rust code/);
   assert.deepEqual([...project.caseStudy!.matchAll(/^## (.+)$/gm)].map(match => match[1]), ['Letting scripts read the time', 'From proof of concept to runtime']);
   assert.match(project.caseStudy!, /Another senior engineer wrote a proof of concept for the verification/);
+  assert.match(project.caseStudy!, /I planned and communicated the timeline for this work too\./);
   const copy = [project.caseStudy, ...project.contributions.flatMap(contribution => [contribution.summary, ...contribution.details, ...contribution.tags])].join(' ');
   assert.doesNotMatch(copy, /timings|telemetry|instrumentation|observability|spends its time|first version of (?:the )?ECVRF/i);
   assert.match(data.projects.find(item => item.id === 'bandchain')!.caseStudy!, /added functions for reading block times and turned a teammate’s VRF proof of concept into tested runtime code/);
@@ -204,5 +205,13 @@ test('Band Protocol includes the confirmed part-time start and upstream relayer 
   assert.equal(formatPeriod(company.roles[0].period), 'Mar 2021 – Feb 2022');
   assert.match(company.roles[0].summary ?? '', /I started part-time in March 2021 while finishing my master's\./);
   const relayer = data.projects.find(item => item.id === 'band-relayer')!;
+  assert.equal(relayer.name, 'BandChain IBC Relayer');
   assert.ok(relayer.references.some(reference => reference.label === 'Merged fix in cosmos/relayer' && reference.url === 'https://github.com/cosmos/relayer/pull/490'));
+  assert.doesNotMatch(relayer.caseStudy!, /delegated/);
+  assert.match(relayer.caseStudy!, /The original relayer only searched transactions, so it missed\s+them\. I added a second search through the block's events/);
+  assert.ok(relayer.contributions.every(contribution => contribution.details.every(detail => !detail.includes('delegated'))));
+  const bandchain = data.projects.find(item => item.id === 'bandchain')!;
+  assert.equal(bandchain.contributions.find(contribution => contribution.id === 'price-relayer-design')?.summary,
+    'Designed a new version of the live service that relays BandChain prices to EVM networks, wrote the first skeleton and delegated tasks to a junior engineer.');
+  assert.match(bandchain.caseStudy!, /## Sending prices to EVM networks[\s\S]*Band already had a live service[\s\S]*structure of a new version[\s\S]*delegated the rest to a junior engineer[\s\S]*## Related projects/);
 });

@@ -1,9 +1,9 @@
 id: band-relayer
 portfolioArea: backend
-name: Band Protocol Relayer
+name: BandChain IBC Relayer
 latestContribution: 2021-08-09
-description: An IBC relayer adapted to transfer messages and oracle results
-  between BandChain and other networks.
+description: Band's version of the open-source Cosmos relayer, adapted to
+  carry messages between BandChain and other networks over IBC.
 technologies:
   - go
   - ibc
@@ -20,8 +20,6 @@ contributions:
       - Added BandChain configuration and updated the integration examples.
       - Updated how the relayer reads blocks and extracts packet sequences.
       - Refactored the two-chain integration script.
-      - Designed a relayer feature structure, built an initial implementation
-        skeleton and delegated tasks to a junior engineer.
     roles:
       - company: band-protocol
         role: senior-software-engineer

@@ -35,5 +35,16 @@ contributions:
       - testing
     references: []
     review: reviewed
+  - id: price-relayer-design
+    summary: Designed a new version of the live service that relays
+      BandChain prices to EVM networks, wrote the first skeleton and delegated
+      tasks to a junior engineer.
+    roles:
+      - company: band-protocol
+        role: senior-software-engineer
+    tags:
+      - interoperability
+      - technical leadership
+    review: reviewed
 review: reviewed
 order: 7

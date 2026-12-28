@@ -10,6 +10,12 @@ My other contributions included the BandChain RPC client, shared result types fo
 
 I also helped plan work within the backend and chain engineering team and conducted live technical interviews.
 
+## Sending prices to EVM networks
+
+Band already had a live service that relays prices from BandChain to EVM
+networks. I designed the structure of a new version, wrote the first skeleton
+and delegated the rest to a junior engineer.
+
 ## Related projects
 
 I contributed to the [IBC relayer](/projects/band-relayer/) and the [OWASM runtime](/projects/owasm/), where I added functions for reading block times and turned a teammate’s VRF proof of concept into tested runtime code.

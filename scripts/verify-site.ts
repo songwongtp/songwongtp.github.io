@@ -95,13 +95,26 @@ try {
         return { title: document.title, description: meta.description, ogTitle: meta['og:title'],
           ogDescription: meta['og:description'], ogUrl: meta['og:url'], twitterTitle: meta['twitter:title'],
           twitterDescription: meta['twitter:description'], twitterCard: meta['twitter:card'],
+          ogImage: meta['og:image'], ogImageWidth: meta['og:image:width'], ogImageHeight: meta['og:image:height'],
+          ogImageAlt: meta['og:image:alt'], twitterImage: meta['twitter:image'], twitterImageAlt: meta['twitter:image:alt'],
           icon: document.querySelector('link[rel="icon"]')?.getAttribute('href') };
       });
       if (!metadata.description || metadata.description.length >= 160 || metadata.title !== metadata.ogTitle || metadata.title !== metadata.twitterTitle ||
           metadata.description !== metadata.ogDescription || metadata.description !== metadata.twitterDescription ||
-          metadata.twitterCard !== 'summary' || metadata.icon !== '/favicon.svg' || !metadata.ogUrl || new URL(metadata.ogUrl).pathname !== new URL(url).pathname) {
+          metadata.twitterCard !== 'summary_large_image' || metadata.icon !== '/favicon.svg' || !metadata.ogUrl || new URL(metadata.ogUrl).pathname !== new URL(url).pathname) {
         throw new Error('Invalid page metadata at ' + url);
       }
+      if (!metadata.ogImage?.startsWith('https://') || metadata.ogImage !== new URL('/social-preview.png', metadata.ogUrl).href ||
+          metadata.ogImageWidth !== '1200' || metadata.ogImageHeight !== '630' || metadata.ogImage !== metadata.twitterImage ||
+          metadata.ogImageAlt !== 'Songwong Tasneeyapant, backend engineer and technical lead' || metadata.ogImageAlt !== metadata.twitterImageAlt) {
+        throw new Error('Invalid social preview metadata at ' + url);
+      }
+      await page.evaluate(async path => {
+        const image = new Image();
+        image.src = path;
+        await image.decode();
+        if (image.naturalWidth !== 1200 || image.naturalHeight !== 630) throw new Error('Invalid social preview image dimensions');
+      }, new URL(metadata.ogImage).pathname);
       const projectPage = data.projects.find(project => url === `${origin}/projects/${project.id}/`);
       for (const reference of projectPage?.references.filter(link => link.label === 'My pull requests') ?? []) {
         const link = page.locator('.project-external').getByRole('link', { name: reference.label, exact: true });
