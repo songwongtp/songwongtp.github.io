@@ -8,7 +8,8 @@ feature:
   summary: >-
     I built Go workers that check whether a transfer went through before resuming
     interrupted work.
-description: A Go service that moves users’ funds between blockchains and recovers transfers that get interrupted.
+description: A public service that makes moving funds into Initia as simple
+  as an exchange deposit, built on top of Router API.
 technologies:
   - go
   - postgresql

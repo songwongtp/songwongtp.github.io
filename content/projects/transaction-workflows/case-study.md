@@ -1,3 +1,10 @@
+## As simple as an exchange deposit
+
+On an exchange, you send funds to an address and they show up in your
+account. Deposit does the same for Initia: you send funds to an address and
+the service does the rest. I built it on top of
+[Router API](/projects/routing-api/).
+
 ## Did the transfer go through?
 
 A transfer can go through even if we never get a response. If we just tried again, we might send it twice. When I designed Deposit in Go, I built workers that check whether a transfer already completed before resuming interrupted work.
@@ -13,6 +20,13 @@ Transactions from the same blockchain account carry a sequence number, called a 
 A deposit’s status works like a state machine: from each status, it can only move to the next ones the graph allows. The database update checks the current status first, so it only succeeds if that move is still valid.
 
 We also store the receipt for each step and the latest error. When a deposit gets stuck, we can follow it step by step to find the cause. In tests, we created the failures we expected and checked that the retry logic handled them correctly.
+
+## What kept breaking
+
+Five kinds of failure kept coming back after launch: fees that spiked, a
+stuck transaction that blocked the ones behind it, two different problems
+with prices moving mid-transfer, and transfers that timed out between
+networks. I traced and fixed them one by one until those alerts stopped.
 
 ## Why database setup slowed CI
 

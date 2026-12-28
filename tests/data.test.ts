@@ -39,12 +39,16 @@ test('Deposit case study keeps the CI comparisons before the final reflection', 
   const study = loadCareerData(join(root, 'content'), false).projects.find(project => project.id === 'transaction-workflows')!.caseStudy!;
   const headings = [...study.matchAll(/^## (.+)$/gm)].map(match => match[1]);
   assert.deepEqual(headings, [
+    'As simple as an exchange deposit',
     'Did the transfer go through?',
     'One account in order, many accounts at once',
     'The database has to match what really happened',
+    'What kept breaking',
     'Why database setup slowed CI',
     'What I’d do differently',
   ]);
+  assert.match(study, /\[Router API\]\(\/projects\/routing-api\/\)/);
+  assert.match(study, /Five kinds of failure kept coming back after launch/);
   const ci = study.split('## Why database setup slowed CI')[1].split('## What I’d do differently')[0];
   assert.match(ci, /\| Local benchmark \| Full suite with race detection \| 55% \|/);
   assert.match(ci, /\| Local benchmark \| Store test suite \| 75% \|/);
@@ -56,6 +60,10 @@ test('Router API describes extending Skip Go with distinct route legs and links 
   assert.equal(project.feature?.title, 'Adding the routes an existing API didn’t cover');
   assert.match(project.feature?.summary ?? '', /adds Initia-specific routes on top of Skip Go/);
   assert.ok(project.references.some(reference => reference.label === 'API docs' && reference.url === 'https://docs.initia.xyz/api-reference/router-api/introduction'));
+  assert.ok(project.references.some(reference => reference.label === 'InterwovenKit' && reference.url === 'https://github.com/initia-labs/interwovenkit'));
+  assert.ok(project.references.some(reference => reference.label === 'Registry pull request' && reference.url === 'https://github.com/initia-labs/initia-registry/pull/610'));
+  assert.match(project.caseStudy ?? '', /uses Router API by default for bridge\s+transfers and for sending NFTs/);
+  assert.match(project.caseStudy ?? '', /## One small file instead of 11[\s\S]+one request instead of 11, or 91% fewer\.[\s\S]+## When a request fails/);
   assert.match(project.caseStudy ?? '', /frontend submits the transaction separately/);
   assert.match(project.contributions.find(contribution => contribution.id === 'provider-resilience')!.summary, /timeouts and limited retries/);
   const copy = [project.description, project.feature?.summary, project.caseStudy, ...project.contributions.flatMap(contribution => [contribution.summary, ...contribution.details])].join('\n');

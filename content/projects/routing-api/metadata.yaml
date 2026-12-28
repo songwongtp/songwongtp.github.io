@@ -8,13 +8,18 @@ feature:
   summary: >-
     I built a TypeScript API that adds Initia-specific routes on top of Skip Go.
     Splitting routes into legs made failures easier to trace.
-description: An API that finds cross-chain routes and prepares the transactions for an app to submit.
+description: The API behind transfers in Initia's wallet kit. It finds
+  routes between blockchains and prepares the transactions.
 technologies:
   - typescript
   - nestjs
 references:
   - label: API docs
     url: https://docs.initia.xyz/api-reference/router-api/introduction
+  - label: InterwovenKit
+    url: https://github.com/initia-labs/interwovenkit
+  - label: Registry pull request
+    url: https://github.com/initia-labs/initia-registry/pull/610
 contributions:
   - id: route-composition
     summary: Designed a TypeScript API in NestJS that extends Skip Go with
