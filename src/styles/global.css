@@ -75,7 +75,6 @@ details + .more { margin-top: 4px; }
 .section-head p { font-size: 15px; color: var(--muted); margin: 0; }
 .company { --company-indent: 0px; display: grid; grid-template-columns: minmax(190px, .8fr) minmax(0, 2fr); gap: 36px; padding: 20px 0; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
 .company-with-mark { --company-indent: calc(var(--organization-mark-size) + var(--organization-mark-gap)); }
-#experience-pagebites .organization-mark { border-radius: 6px; }
 .company:first-of-type { border-top: 0; padding-top: 0; }
 .company:last-of-type { padding-bottom: 0; }
 .date { font-size: 13px; color: var(--muted); font-weight: 500; margin-top: 5px; }

@@ -25,7 +25,7 @@ export const employerOrganizations: Readonly<Partial<Record<string, Organization
   },
   pagebites: {
     url: 'https://imo.im/',
-    mark: { src: '/organization-marks/pagebites.jpg' },
+    mark: { src: '/organization-marks/pagebites.png' },
   },
 };
 

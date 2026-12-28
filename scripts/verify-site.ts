@@ -153,8 +153,6 @@ try {
         const actualCompanyOrder = await page.locator('#experience > .company').evaluateAll(companies => companies.map(company => company.id));
         if (actualCompanyOrder.join(',') !== expectedCompanyOrder.join(',')) throw new Error('Experience entries are not in reverse chronological order');
         if (await page.locator('#experience-pagebites .role-details').count()) throw new Error('Unexpected PageBites project contributions');
-        const pagebitesRadius = await page.locator('#experience-pagebites .organization-mark').evaluate(mark => getComputedStyle(mark).borderRadius);
-        if (pagebitesRadius !== '6px') throw new Error('PageBites app icon should have rounded corners');
         for (const company of data.experience) {
           await verifyOrganizationHeading(page.locator('#experience-' + company.id + ' > div:first-child > h3'), company.name, employerOrganizations[company.id]);
         }

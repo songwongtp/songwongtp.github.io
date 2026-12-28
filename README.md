@@ -95,8 +95,9 @@ mapping in `src/site/organizations.ts`.
 - Band Protocol — standalone `band-logomark.svg` from the official
   [Brand Assets & Guidelines](https://www.bandprotocol.com/brand-assets),
   with half-mark clearance and the original color.
-- PageBites, Inc. — unchanged imo app icon from the official
-  [Google Play listing](https://play.google.com/store/apps/details?id=com.imo.android.imoim).
+- PageBites, Inc. — imo app icon from the official
+  [Google Play listing](https://play.google.com/store/apps/details?id=com.imo.android.imoim),
+  with the white background and padding removed.
 - UW–Madison — generic filled graduation-cap icon in
   [Badger Red](https://brand.wisc.edu/visual-identity/colors/). External use of the
   official crest requires approval under the [logo usage guidelines](https://brand.wisc.edu/visual-identity/logos/usage/).
