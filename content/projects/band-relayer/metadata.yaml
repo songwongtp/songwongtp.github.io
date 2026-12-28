@@ -10,6 +10,8 @@ technologies:
 references:
   - label: GitHub
     url: https://github.com/bandprotocol/relayer
+  - label: Merged fix in cosmos/relayer
+    url: https://github.com/cosmos/relayer/pull/490
 contributions:
   - id: relay-integration
     summary: Adapted the IBC relayer for BandChain, extracting packet sequences from

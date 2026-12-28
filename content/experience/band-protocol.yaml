@@ -1,7 +1,7 @@
 id: band-protocol
 name: Band Protocol
 period:
-  start: 2021-05
+  start: 2021-03
   end: 2022-02
   approximate: true
 review: reviewed
@@ -9,9 +9,9 @@ roles:
   - id: senior-software-engineer
     title: Senior Software Engineer
     summary: I helped plan work within the backend and chain engineering team and
-      conducted live technical interviews.
+      conducted live technical interviews. I started part-time in March 2021 while finishing my master's.
     period:
-      start: 2021-05
+      start: 2021-03
       end: 2022-02
       approximate: true
     review: reviewed

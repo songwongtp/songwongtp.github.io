@@ -181,3 +181,14 @@ test('contract verification retains its route, while Airdrop is hidden and infra
   const anvil = data.projects.find(project => project.id === 'anvil')!;
   assert.ok(![...anvil.technologies, ...anvil.contributions.flatMap(item => item.technologies)].includes('kubernetes'));
 });
+
+
+test('Band Protocol includes the confirmed part-time start and upstream relayer fix', () => {
+  const data = loadCareerData(join(root, 'content'), false);
+  const company = data.experience.find(item => item.id === 'band-protocol')!;
+  assert.equal(formatPeriod(company.period), 'Mar 2021 – Feb 2022');
+  assert.equal(formatPeriod(company.roles[0].period), 'Mar 2021 – Feb 2022');
+  assert.match(company.roles[0].summary ?? '', /I started part-time in March 2021 while finishing my master's\./);
+  const relayer = data.projects.find(item => item.id === 'band-relayer')!;
+  assert.ok(relayer.references.some(reference => reference.label === 'Merged fix in cosmos/relayer' && reference.url === 'https://github.com/cosmos/relayer/pull/490'));
+});
