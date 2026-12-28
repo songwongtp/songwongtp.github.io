@@ -1,4 +1,5 @@
 id: airdrop
+portfolioVisible: false
 portfolioArea: frontend
 name: Initia Airdrop
 description: A website for checking eligibility and claiming Initia's community

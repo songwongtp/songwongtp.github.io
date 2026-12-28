@@ -1,9 +1,9 @@
 id: celatone-core
 portfolioArea: backend
-name: Celatone Core
+name: Contract Verification
 latestContribution: 2026-02-24
-description: Backend services for Celatone, including its smart contract
-  verification service.
+description: End-to-end contract verification for the Celatone explorer, including
+  the request API, verifier and explorer integration.
 technologies:
   - typescript
   - nestjs
@@ -28,9 +28,8 @@ contributions:
     references: []
     review: reviewed
   - id: wasm-verification
-    summary: Implemented core components of the Wasm verification service,
-      including verifier execution and APIs for submitting and looking up
-      verification requests.
+    summary: Planned and built the Wasm contract verification flow end to end,
+      including the request API, verifier and explorer integration.
     roles:
       - company: alles-labs
         role: frontend-lead

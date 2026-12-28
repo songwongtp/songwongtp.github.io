@@ -14,7 +14,7 @@ By June 2024, Celatone served five paying networks. In May 2024, Celatone’s an
 
 I worked on the interfaces for inspecting, querying and interacting with smart contracts. These tools brought contract metadata, query inputs and responses into the explorer, making common tasks available directly in the browser.
 
-I also built NestJS APIs to combine indexed records with live responses from blockchain nodes, with pagination and network-specific queries. My work on the related backend and contract verification service is covered in [Celatone Core](/projects/celatone-core/).
+I also built NestJS APIs to combine indexed records with live responses from blockchain nodes, with pagination and network-specific queries. My work on the related backend and contract verification service is covered in [Contract Verification](/projects/celatone-core/).
 
 ## Continuing at Initia
 

@@ -12,7 +12,6 @@ description: Usage-based billing for Anvil, Initia's platform for deploying and
   operating application-specific rollups on Kubernetes.
 technologies:
   - go
-  - kubernetes
   - postgresql
   - stripe
 contributions:
@@ -42,7 +41,6 @@ contributions:
         role: backend-lead
     technologies:
       - go
-      - kubernetes
     tags:
       - backend
       - platform

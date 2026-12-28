@@ -34,21 +34,9 @@
   name: PostgreSQL
   category: Data & messaging
   review: reviewed
-- id: docker
-  name: Docker
-  category: Infrastructure exposure
-  review: reviewed
-- id: kubernetes
-  name: Kubernetes
-  category: Infrastructure exposure
-  review: reviewed
-- id: helm
-  name: Helm
-  category: Infrastructure exposure
-  review: reviewed
 - id: argo-cd
   name: Argo CD
-  category: Infrastructure exposure
+  category: Infrastructure
   review: reviewed
 - id: github-actions
   name: GitHub Actions
@@ -81,4 +69,12 @@
 - id: stripe
   name: Stripe
   category: Backend & integrations
+  review: reviewed
+- id: gcp
+  name: GCP
+  category: Infrastructure
+  review: reviewed
+- id: terraform
+  name: Terraform
+  category: Infrastructure
   review: reviewed

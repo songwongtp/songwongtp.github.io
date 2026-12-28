@@ -159,3 +159,17 @@ test('orders projects by career origin and recent authored work', () => {
   data.projects.push(inherited, recent);
   assert.deepEqual(orderProjectsByCareer(data).map(project => project.id), ['recent', 'project', 'inherited']);
 });
+
+test('contract verification retains its route, while Airdrop is hidden and infrastructure skills are scoped', () => {
+  const data = loadCareerData(join(root, 'content'), false);
+  const verification = data.projects.find(project => project.id === 'celatone-core')!;
+  assert.equal(verification.name, 'Contract Verification');
+  assert.match(verification.contributions.find(item => item.id === 'wasm-verification')!.summary, /end to end/);
+  assert.equal(data.projects.find(project => project.id === 'airdrop')!.portfolioVisible, false);
+  assert.ok(!portfolioProjects(data).some(project => project.id === 'airdrop'));
+  const infrastructure = data.skills.filter(skill => skill.category === 'Infrastructure').map(skill => skill.id);
+  assert.deepEqual(infrastructure, ['argo-cd', 'gcp', 'terraform']);
+  assert.ok(!data.skills.some(skill => ['docker','kubernetes','helm'].includes(skill.id)));
+  const anvil = data.projects.find(project => project.id === 'anvil')!;
+  assert.ok(![...anvil.technologies, ...anvil.contributions.flatMap(item => item.technologies)].includes('kubernetes'));
+});
