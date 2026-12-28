@@ -8,8 +8,8 @@ feature:
   title: Billing for infrastructure usage
   summary: >-
     Usage-based billing in Go with Stripe and PostgreSQL, with draft invoices checked against expected usage.
-description: Usage-based billing for Anvil, Initia's platform for deploying and
-  operating application-specific rollups on Kubernetes.
+description: Initia's one-click cloud platform for spinning up blockchains. I built its
+  usage-based billing.
 technologies:
   - go
   - postgresql

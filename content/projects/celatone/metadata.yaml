@@ -9,7 +9,7 @@ feature:
   summary: >-
     I led the four-person frontend team behind a blockchain explorer that worked across networks.
   outcomeContribution: explorer
-description: A blockchain explorer for multiple networks, with tools for
+description: A blockchain explorer customized for each network, with tools for
   developers to work with smart contracts.
 technologies:
   - typescript

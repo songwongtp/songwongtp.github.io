@@ -2,8 +2,8 @@ id: celatone-core
 portfolioArea: backend
 name: Contract Verification
 latestContribution: 2026-02-24
-description: End-to-end contract verification for the Celatone explorer, including
-  the request API, verifier and explorer integration.
+description: A service that checks whether a deployed smart contract matches
+  its source code. I planned and built the whole service.
 technologies:
   - typescript
   - nestjs

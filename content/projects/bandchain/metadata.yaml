@@ -2,8 +2,8 @@ id: bandchain
 portfolioArea: backend
 name: BandChain
 latestContribution: 2022-01-27
-description: A Go-based blockchain that processes oracle data requests and
-  delivers the results to other networks.
+description: A blockchain that collects real-world data and makes it available to
+  other blockchains.
 technologies:
   - go
   - cosmos-sdk

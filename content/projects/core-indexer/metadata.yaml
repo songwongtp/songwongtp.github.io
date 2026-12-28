@@ -8,8 +8,8 @@ feature:
   title: Stopping the memory spikes
   summary: >-
     Some responses were far bigger than others, so I limited the cache by bytes instead of entries.
-description: A Go service that transforms blockchain events into queryable
-  PostgreSQL records for the explorer and other API consumers.
+description: A blockchain data service for explorers and other apps. It turns
+  blockchain events into PostgreSQL records that are easy to query.
 technologies:
   - go
   - postgresql
