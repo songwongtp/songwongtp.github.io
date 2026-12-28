@@ -149,6 +149,12 @@ try {
             if (picture.alt !== '' || picture.width !== 56 || picture.height !== 56 || !picture.naturalWidth) throw new Error('Invalid highlight picture');
           }
         });
+        const expectedCompanyOrder = [...data.experience].sort((a, b) => b.period.start.localeCompare(a.period.start)).map(company => 'experience-' + company.id);
+        const actualCompanyOrder = await page.locator('#experience > .company').evaluateAll(companies => companies.map(company => company.id));
+        if (actualCompanyOrder.join(',') !== expectedCompanyOrder.join(',')) throw new Error('Experience entries are not in reverse chronological order');
+        if (await page.locator('#experience-pagebites .role-details').count()) throw new Error('Unexpected PageBites project contributions');
+        const pagebitesRadius = await page.locator('#experience-pagebites .organization-mark').evaluate(mark => getComputedStyle(mark).borderRadius);
+        if (pagebitesRadius !== '6px') throw new Error('PageBites app icon should have rounded corners');
         for (const company of data.experience) {
           await verifyOrganizationHeading(page.locator('#experience-' + company.id + ' > div:first-child > h3'), company.name, employerOrganizations[company.id]);
         }
@@ -194,12 +200,17 @@ try {
         if (heroInsets.some(([left, right]) => left !== inset || right !== inset)) {
           throw new Error('Hero content should use the same horizontal inset as other sections');
         }
-        for (const { url, label } of data.profile.links.filter(link => new URL(link.url).hostname === 'github.com')) {
+        for (const { url, label } of data.profile.links.filter(link => ['github.com', 'linkedin.com', 'www.linkedin.com'].includes(new URL(link.url).hostname))) {
           const link = page.locator('.profile-links').getByRole('link', { name: label, exact: true });
           if (await link.count() !== 1 || await link.getAttribute('href') !== url ||
-              (await link.innerText()).trim() || await link.locator('svg').count() !== 1) {
-            throw new Error('GitHub profile link should be an accessible icon-only link');
+              (await link.innerText()).trim() || await link.getAttribute('title') !== label || await link.locator('svg[fill="currentColor"]').count() !== 1) {
+            throw new Error(label + ' profile link should be an accessible icon-only link');
           }
+          const size = await link.locator('svg').evaluate(icon => {
+            const bounds = icon.getBoundingClientRect();
+            return [bounds.width, bounds.height];
+          });
+          if (size.some(dimension => dimension !== 24)) throw new Error(label + ' profile icon has incorrect dimensions');
         }
         const institutionGroups = page.locator('#education > .education-institution');
         if (await institutionGroups.count() !== institutions.length) throw new Error('Incorrect education institution grouping');

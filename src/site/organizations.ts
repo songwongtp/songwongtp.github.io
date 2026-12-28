@@ -23,6 +23,10 @@ export const employerOrganizations: Readonly<Partial<Record<string, Organization
     url: 'https://www.bandprotocol.com/',
     mark: { src: '/organization-marks/band-protocol.svg', halfMarkClearance: true },
   },
+  pagebites: {
+    url: 'https://imo.im/',
+    mark: { src: '/organization-marks/pagebites.jpg' },
+  },
 };
 
 export const institutionOrganizations: Readonly<Partial<Record<string, OrganizationPresentation>>> = {

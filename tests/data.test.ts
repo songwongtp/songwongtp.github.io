@@ -33,7 +33,26 @@ test('validates references, duplicate IDs and unreviewed data', () => {
   assert.deepEqual(validateCareerData(pending,true), ['sample']);
 });
 test('repository default content works independently',()=> {
-  assert.ok(loadCareerData(join(root,'content'),false).profile.name);
+  const { profile } = loadCareerData(join(root,'content'),false);
+  assert.ok(profile.name);
+  assert.deepEqual(profile.links.map(link => [link.label, link.url]), [
+    ['GitHub', 'https://github.com/songwongtp'], ['LinkedIn', 'https://www.linkedin.com/in/songwong'],
+  ]);
+});
+test('PageBites internship is a reviewed experience entry without project contributions', () => {
+  const data = loadCareerData(join(root, 'content'), false);
+  const company = data.experience.find(item => item.id === 'pagebites')!;
+  assert.equal(company.name, 'PageBites, Inc.');
+  assert.equal(formatPeriod(company.period), 'Jun 2018 – Aug 2018');
+  assert.equal(company.review, 'reviewed');
+  assert.equal(company.roles.length, 1);
+  const role = company.roles[0];
+  assert.equal(role.title, 'Software Engineering Intern');
+  assert.equal(formatPeriod(role.period), formatPeriod(company.period));
+  assert.equal(role.review, 'reviewed');
+  assert.equal(role.summary, 'I spent a summer in Palo Alto building Android features for imo, a messaging app, including file sharing and a download manager. I also worked on a neural network that detects inappropriate content in live streams.');
+  assert.deepEqual(role.responsibilities, []);
+  assert.ok(data.projects.every(project => project.contributions.every(contribution => contribution.roles.every(ref => ref.company !== company.id))));
 });
 test('Deposit case study keeps the CI comparisons before the final reflection', () => {
   const study = loadCareerData(join(root, 'content'), false).projects.find(project => project.id === 'transaction-workflows')!.caseStudy!;

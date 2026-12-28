@@ -1,0 +1,19 @@
+id: pagebites
+name: PageBites, Inc.
+period:
+  start: 2018-06
+  end: 2018-08
+  approximate: true
+review: reviewed
+roles:
+  - id: software-engineering-intern
+    title: Software Engineering Intern
+    summary: I spent a summer in Palo Alto building Android features for imo, a
+      messaging app, including file sharing and a download manager. I also worked on
+      a neural network that detects inappropriate content in live streams.
+    period:
+      start: 2018-06
+      end: 2018-08
+      approximate: true
+    review: reviewed
+    responsibilities: []

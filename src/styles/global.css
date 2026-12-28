@@ -30,8 +30,8 @@ p { margin: 0 0 12px; }
 .hero h1:has(+ .profile-links) { margin-bottom: 12px; }
 .profile-links, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .profile-links { margin: 0 0 20px; }
-.profile-links .github-link { min-height: 28px; }
-.profile-links .github-link svg { width: 24px; height: 24px; }
+.profile-links .social-icon-link { min-height: 28px; }
+.profile-links .social-icon-link svg { width: 24px; height: 24px; }
 .actions { margin-top: 20px; }
 .hero-aside { display: grid; gap: 24px; }
 .hero-aside a { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: center; color: var(--ink); }
@@ -75,6 +75,7 @@ details + .more { margin-top: 4px; }
 .section-head p { font-size: 15px; color: var(--muted); margin: 0; }
 .company { --company-indent: 0px; display: grid; grid-template-columns: minmax(190px, .8fr) minmax(0, 2fr); gap: 36px; padding: 20px 0; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
 .company-with-mark { --company-indent: calc(var(--organization-mark-size) + var(--organization-mark-gap)); }
+#experience-pagebites .organization-mark { border-radius: 6px; }
 .company:first-of-type { border-top: 0; padding-top: 0; }
 .company:last-of-type { padding-bottom: 0; }
 .date { font-size: 13px; color: var(--muted); font-weight: 500; margin-top: 5px; }
@@ -196,7 +197,7 @@ details > .secondary-grid { margin-inline-start: calc(-1 * var(--entry-inset)); 
   .nav-links a:hover, .detail .back:hover, .footer a:hover, .project-neighbors a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
   .button:hover { background: var(--accent); color: var(--white); text-decoration: none; }
   .button.primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
-  .github-link:hover { background: var(--hover-surface); border-radius: 4px; }
+  .social-icon-link:hover { background: var(--hover-surface); border-radius: 4px; }
   .project-tabs button:not([aria-selected="true"]):hover { color: var(--accent); background: var(--hover-surface); }
   .project-tabs:has(button[aria-selected="true"]:hover)::before { background: var(--accent-dark); }
   .project:hover { border-color: var(--hover-line); box-shadow: 0 4px 16px #1825290d; }
