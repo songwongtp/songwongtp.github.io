@@ -9,7 +9,7 @@
   venue: CVPR
   date: "2022"
   locator: pp. 406–416
-  url: https://doi.org/10.1109/CVPR52688.2022.00050
+  url: https://openaccess.thecvf.com/content/CVPR2022/html/Nazarovs_Understanding_Uncertainty_Maps_in_Vision_With_Statistical_Testing_CVPR_2022_paper.html
   review: reviewed
 - id: uai-2021-panel-data
   title: A variational approximation for analyzing the dynamics of panel data
