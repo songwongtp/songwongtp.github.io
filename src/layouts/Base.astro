@@ -1,9 +1,11 @@
 ---
 import '../styles/global.css';
 import { preview } from '../data/load.ts';
+import type { Profile } from '../data/schema.ts';
 import Arrow from '../components/Arrow.astro';
-interface Props { title: string; description: string; name: string; hasExperience?: boolean; hasProjects?: boolean; hasEducation?: boolean; hasResearch?: boolean; hasSkills?: boolean }
-const {title, description, name, hasExperience, hasProjects, hasEducation, hasResearch, hasSkills} = Astro.props;
+import ExternalLink from '../components/ExternalLink.astro';
+interface Props { title: string; description: string; name: string; profileLinks: Profile['links']; hasExperience?: boolean; hasProjects?: boolean; hasEducation?: boolean; hasResearch?: boolean; hasSkills?: boolean }
+const {title, description, name, profileLinks, hasExperience, hasProjects, hasEducation, hasResearch, hasSkills} = Astro.props;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const socialImage = new URL('/social-preview.png', Astro.site).href;
 const socialImageAlt = 'Songwong Tasneeyapant, backend engineer and technical lead';
@@ -36,7 +38,13 @@ const socialImageAlt = 'Songwong Tasneeyapant, backend engineer and technical le
   {preview() && <div class="preview-banner"><div class="shell">Private preview · Awaiting review</div></div>}
   <header class="site-header">
     <nav class="shell nav" aria-label="Main navigation">
-      <a class="brand" href="/">songwongtp</a>
+      <div class="nav-identity">
+        <a class="brand" href="/" data-scroll-top><img src="/favicon.svg" alt="" width="24" height="24" />songwongtp</a>
+        {profileLinks.length > 0 && <>
+          <span class="nav-separator" aria-hidden="true">·</span>
+          {profileLinks.map(link => <ExternalLink url={link.url} label={link.label} />)}
+        </>}
+      </div>
       <div class="nav-links">
         {hasProjects && <a href="/#projects">Projects</a>}
         {hasExperience && <a href="/#experience">Experience</a>}
@@ -47,7 +55,7 @@ const socialImageAlt = 'Songwong Tasneeyapant, backend engineer and technical le
     </nav>
   </header>
   <main id="main" class="shell"><slot /></main>
-  <footer class="shell footer"><span>{name}</span><a href="#main">Back to top <Arrow direction="up" /></a></footer>
+  <footer class="shell footer"><span>{name}</span><a href="#" data-scroll-top>Back to top <Arrow direction="up" /></a></footer>
 </body>
 </html>
 <script>
@@ -57,14 +65,23 @@ const socialImageAlt = 'Songwong Tasneeyapant, backend engineer and technical le
   for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'popstate']) {
     window.addEventListener(event, cancelScroll, { passive: true });
   }
+  // Re-align direct fragments after the page scripts, leaving history restoration to the browser.
+  window.addEventListener('load', () => {
+    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    if (navigation?.type !== 'navigate' || !location.hash) return;
+    requestAnimationFrame(() => {
+      document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ block: 'start' });
+    });
+  }, { once: true });
 
   document.addEventListener('click', event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
     if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
     const url = new URL(link.href);
-    if (!url.hash || url.origin !== location.origin || url.pathname !== location.pathname) return;
-    const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+    const scrollTop = link.hasAttribute('data-scroll-top');
+    if ((!url.hash && !scrollTop) || url.origin !== location.origin || url.pathname !== location.pathname) return;
+    const target = scrollTop ? document.querySelector<HTMLElement>('.brand') : document.getElementById(decodeURIComponent(url.hash.slice(1)));
     if (!target) return;
 
     event.preventDefault();
@@ -76,8 +93,9 @@ const socialImageAlt = 'Songwong Tasneeyapant, backend engineer and technical le
     }
     const start = window.scrollY;
     const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+    const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const end = Math.max(0, Math.min(maxScroll, start + target.getBoundingClientRect().top - margin));
+    const end = scrollTop ? 0 : Math.max(0, Math.min(maxScroll, start + target.getBoundingClientRect().top - margin - padding));
     const focusTarget = () => {
       if (target.tabIndex < 0 && !target.hasAttribute('tabindex')) target.tabIndex = -1;
       target.focus({ preventScroll: true });

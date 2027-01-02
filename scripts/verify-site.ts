@@ -3,7 +3,7 @@ import { extname, join, resolve, relative, sep } from 'node:path';
 import { root, loadCareerData, formatDate, portfolioProjects } from '../src/data/load.ts';
 import { employerOrganizations, institutionOrganizations, type OrganizationPresentation } from '../src/site/organizations.ts';
 import { existsSync } from 'node:fs';
-import { chromium, type Locator } from 'playwright';
+import { chromium, type Locator, type Page } from 'playwright';
 
 const directory = resolve(process.argv[2] || join(root, 'dist'));
 const origin = 'https://portfolio-preview.invalid';
@@ -41,6 +41,151 @@ async function verifyOrganizationHeading(heading: Locator, name: string, organiz
   }
 }
 
+async function verifyHeader(page: Page) {
+  const brand = page.getByRole('link', { name: 'songwongtp', exact: true });
+  if (await brand.getAttribute('href') !== '/') throw new Error('Incorrect home link');
+  const icon = brand.locator('img');
+  if (await icon.getAttribute('src') !== '/favicon.svg' || await icon.getAttribute('alt') !== '') throw new Error('Incorrect home icon');
+  await icon.evaluate(async element => {
+    const image = element as HTMLImageElement;
+    await image.decode();
+    if (image.width !== 24 || image.height !== 24) throw new Error('Incorrect home icon size');
+  });
+  const identity = page.locator('.nav-identity');
+  const expected = ['songwongtp', '·', ...data.profile.links.map(link => link.label)];
+  const actual = await identity.locator(':scope > *').evaluateAll(elements => elements.map(element => element.getAttribute('aria-label') ?? element.textContent!.trim()));
+  if (actual.join(',') !== expected.join(',') || await identity.locator('.nav-separator[aria-hidden="true"]:not(a)').count() !== 1) {
+    throw new Error('Incorrect header identity order or separator');
+  }
+  for (const { url, label } of data.profile.links) {
+    const link = identity.getByRole('link', { name: label, exact: true });
+    if (await link.count() !== 1 || await link.getAttribute('href') !== url || (await link.innerText()).trim() ||
+        await link.getAttribute('title') !== label || await link.locator('svg[fill="currentColor"]').count() !== 1) {
+      throw new Error(label + ' profile link should be an accessible icon-only link');
+    }
+    const size = await link.evaluate(element => {
+      const hit = element.getBoundingClientRect();
+      const icon = element.querySelector('svg')!.getBoundingClientRect();
+      return { hitWidth: hit.width, hitHeight: hit.height, width: icon.width, height: icon.height, color: getComputedStyle(element).color };
+    });
+    if (size.width !== 20 || size.height !== 20 || size.hitWidth < 24 || size.hitHeight < 24 || size.color !== 'rgb(40, 91, 145)') {
+      throw new Error(label + ' header icon dimensions, hit area or color are incorrect');
+    }
+  }
+  const layout = await identity.evaluate(element => {
+    const header = element.closest('header')!;
+    const bounds = [...element.children].map(child => child.getBoundingClientRect());
+    const sectionLinks = [...header.querySelectorAll('.nav-links a')].map(link => link.getBoundingClientRect());
+    return {
+      oneRow: bounds.every(rect => Math.abs(rect.top + rect.height / 2 - bounds[0].top - bounds[0].height / 2) < 1),
+      sectionsOneRow: sectionLinks.length === 5 && sectionLinks.every(rect => Math.abs(rect.top - sectionLinks[0].top) < 1),
+      height: header.getBoundingClientRect().height,
+      sticky: getComputedStyle(header).position === 'sticky',
+    };
+  });
+  const { width, height } = page.viewportSize()!;
+  if (!layout.oneRow || layout.sticky !== (width >= 360 && height >= 500) ||
+      ([360, 390].includes(width) && (layout.height > 80 || !layout.sectionsOneRow)) ||
+      (width === 1440 && Math.abs(layout.height - 60) > 2)) {
+    throw new Error(`Incorrect header layout at ${width}×${height}`);
+  }
+  if (await page.locator('.hero .social-icon-link').count()) throw new Error('Profile icons still appear under the name');
+}
+
+async function verifyAnchorVisible(page: Page, id: string) {
+  await page.waitForFunction(id => {
+    const target = document.getElementById(id)!;
+    const header = document.querySelector('.site-header')!;
+    const top = getComputedStyle(header).position === 'sticky' ? header.getBoundingClientRect().bottom : 0;
+    const bounds = target.getBoundingClientRect();
+    return bounds.top >= top - 1 && bounds.top < innerHeight;
+  }, id, { timeout: 5000 }).catch(async () => {
+    const position = await page.locator('#' + id).evaluate(target => ({ top: target.getBoundingClientRect().top, scrollY }));
+    throw new Error(`Anchor #${id} is obscured or outside the viewport at ${page.viewportSize()!.width}px (${JSON.stringify(position)})`);
+  });
+}
+
+async function verifyScrollRestoration(page: Page) {
+  await page.goto(origin + '/');
+  await page.getByRole('link', { name: 'View projects' }).click();
+  await page.waitForFunction(() => document.activeElement?.id === 'projects');
+  const sectionPosition = await page.evaluate(() => scrollY);
+  const project = page.locator('#projects-selected a[href*="/projects/multisig/"] h4');
+  await project.evaluate(element => element.scrollIntoView({ block: 'center' }));
+  const position = await page.evaluate(() => scrollY);
+  if (position <= sectionPosition + 100) throw new Error('Scroll restoration test did not scroll beyond the section anchor');
+  const verifyRestored = async (action: string) => {
+    await page.waitForFunction(expected => Math.abs(scrollY - expected) <= 2, position, { timeout: 5000 });
+    // Let any load-event animation frames run before checking the restored position.
+    await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+    if (Math.abs(await page.evaluate(() => scrollY) - position) > 2 || new URL(page.url()).hash !== '#projects') {
+      throw new Error(`Scroll position changed after ${action} at ${page.viewportSize()!.width}px`);
+    }
+  };
+  await page.reload();
+  await verifyRestored('refresh');
+  await project.click();
+  await page.waitForURL('**/projects/multisig/?from=selected');
+  await page.goBack();
+  await verifyRestored('back navigation');
+}
+
+async function verifyHeaderNavigation(page: Page) {
+  const home = page.getByRole('link', { name: 'songwongtp', exact: true });
+  const navLinks = await page.locator('.nav-links a').evaluateAll(links => links.map(link => (link as HTMLAnchorElement).hash.slice(1)));
+  for (const id of navLinks) {
+    await page.locator(`.nav-links a[href="/#${id}"]`).click();
+    await page.waitForFunction(id => document.activeElement?.id === id, id);
+    await verifyAnchorVisible(page, id);
+  }
+  // Modifier clicks on the home link must remain native navigations.
+  const modifierClicks = await home.evaluate(link => ['ctrlKey', 'metaKey'].map(modifier => {
+    let intercepted = false;
+    document.addEventListener('click', event => { intercepted = event.defaultPrevented; event.preventDefault(); }, { once: true });
+    link.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, [modifier]: true }));
+    return intercepted;
+  }));
+  if (modifierClicks.some(Boolean)) throw new Error('Home link intercepted a modified click');
+  await home.click();
+  await page.waitForFunction(() => scrollY === 0 && !location.hash);
+  for (const link of await page.locator('.hero-aside a, .hero .actions a').all()) {
+    const id = (await link.getAttribute('href'))!.slice(1);
+    await link.click();
+    await page.waitForFunction(id => document.activeElement?.id === id, id);
+    await verifyAnchorVisible(page, id);
+    await home.click();
+    await page.waitForFunction(() => scrollY === 0 && !location.hash);
+  }
+  for (const id of ['experience', 'experience-alles-labs', 'projects-backend', 'achievements']) {
+    await page.goto(origin + '/projects/core-indexer/');
+    await page.goto(origin + '/#' + id);
+    await verifyAnchorVisible(page, id);
+  }
+  await verifyScrollRestoration(page);
+  await page.getByRole('link', { name: 'Back to top' }).click();
+  await page.waitForFunction(() => scrollY === 0);
+  await page.goto(origin + '/');
+  await page.keyboard.press('Tab');
+  const skip = page.getByRole('link', { name: 'Skip to content' });
+  if (!await skip.evaluate(element => document.activeElement === element && element.getBoundingClientRect().top >= 0)) {
+    throw new Error('Skip link is not visible on keyboard focus');
+  }
+  await page.keyboard.press('Enter');
+  await page.waitForFunction(() => document.activeElement?.id === 'main');
+  await verifyAnchorVisible(page, 'main');
+  await page.goto(origin + '/projects/core-indexer/');
+  await page.evaluate(() => scrollTo(0, 500));
+  const header = await page.locator('.site-header').evaluate(element => ({ top: element.getBoundingClientRect().top, sticky: getComputedStyle(element).position === 'sticky' }));
+  if (header.sticky ? Math.abs(header.top) > 1 : header.top >= 0) throw new Error('Project header scroll behavior is incorrect');
+  await page.locator('.nav-links a[href="/#experience"]').click();
+  await page.waitForURL(origin + '/#experience');
+  await verifyAnchorVisible(page, 'experience');
+  await page.goto(origin + '/projects/core-indexer/');
+  await home.click();
+  await page.waitForURL(origin + '/');
+  await page.waitForFunction(() => scrollY === 0);
+}
+
 const types: Record<string, string> = { '.html':'text/html', '.css':'text/css', '.js':'text/javascript', '.svg':'image/svg+xml', '.png':'image/png', '.jpg':'image/jpeg', '.webp':'image/webp' };
 async function localPath(url: URL) {
   const path = resolve(directory, '.' + decodeURIComponent(url.pathname));
@@ -76,7 +221,7 @@ try {
       await route.fulfill({ status: 404, body: 'Missing local asset' });
     }
   });
-  for (const viewport of [{width:1440,height:1000},{width:390,height:844},{width:320,height:780}]) {
+  for (const viewport of [{width:1440,height:1000},{width:390,height:844},{width:360,height:780},{width:320,height:780}]) {
     await page.setViewportSize(viewport);
     for (const file of files) {
       const path = '/' + relative(directory, join(file.parentPath, file.name)).split(sep).join('/');
@@ -89,6 +234,7 @@ try {
         anchors: [...document.querySelectorAll('[id]')].map(element => element.id),
       }));
       if (!result.heading || result.overflow) throw new Error('Invalid page layout at ' + url + ' (' + viewport.width + 'px)');
+      await verifyHeader(page);
       const metadata = await page.evaluate(() => {
         const meta = Object.fromEntries([...document.querySelectorAll('meta[name],meta[property]')].map(element =>
           [element.getAttribute('name') ?? element.getAttribute('property'), element.getAttribute('content')]));
@@ -123,6 +269,7 @@ try {
         }
       }
       if (url === origin + '/') {
+        await verifyHeaderNavigation(page);
         for (const project of portfolioProjects(data).filter(project => project.feature)) {
           const card = page.locator(`#projects-selected a[href*="/projects/${project.id}/"]`);
           if (await card.locator('h4').textContent() !== project.feature!.title ||
@@ -197,18 +344,6 @@ try {
         const inset = sectionInsets[0]?.[0];
         if (heroInsets.some(([left, right]) => left !== inset || right !== inset)) {
           throw new Error('Hero content should use the same horizontal inset as other sections');
-        }
-        for (const { url, label } of data.profile.links.filter(link => ['github.com', 'linkedin.com', 'www.linkedin.com'].includes(new URL(link.url).hostname))) {
-          const link = page.locator('.profile-links').getByRole('link', { name: label, exact: true });
-          if (await link.count() !== 1 || await link.getAttribute('href') !== url ||
-              (await link.innerText()).trim() || await link.getAttribute('title') !== label || await link.locator('svg[fill="currentColor"]').count() !== 1) {
-            throw new Error(label + ' profile link should be an accessible icon-only link');
-          }
-          const size = await link.locator('svg').evaluate(icon => {
-            const bounds = icon.getBoundingClientRect();
-            return [bounds.width, bounds.height];
-          });
-          if (size.some(dimension => dimension !== 24)) throw new Error(label + ' profile icon has incorrect dimensions');
         }
         const institutionGroups = page.locator('#education > .education-institution');
         if (await institutionGroups.count() !== institutions.length) throw new Error('Incorrect education institution grouping');
@@ -351,6 +486,18 @@ try {
       anchors.set(await localPath(new URL(url)), new Set(result.anchors));
     }
   }
+  await page.setViewportSize({ width: 844, height: 450 });
+  await page.goto(origin + '/');
+  await verifyHeader(page);
+  await page.evaluate(() => scrollTo(0, 500));
+  if (await page.locator('.site-header').evaluate(header => header.getBoundingClientRect().bottom > 0)) {
+    throw new Error('Header stays onscreen in a short viewport');
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(origin + '/#experience');
+  await page.locator('.brand').evaluate(link => (link as HTMLAnchorElement).click());
+  if (!await page.evaluate(() => scrollY === 0 && !location.hash)) throw new Error('Reduced-motion home jump is not immediate');
   for (const link of links) {
     const url = new URL(link);
     if (url.origin !== origin) continue;

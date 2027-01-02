@@ -6,7 +6,6 @@ import Base from '../layouts/Base.astro';
 import { root, loadCareerData, formatPeriod, formatDate, projectCompanies, groupRoles, screenshotUrl, portfolioProjects, featuredProjects } from '../data/load.ts';
 import type { Project, Role } from '../data/schema.ts';
 import PublicationCitation from '../components/PublicationCitation.astro';
-import ExternalLink from '../components/ExternalLink.astro';
 import Arrow from '../components/Arrow.astro';
 import OrganizationName from '../components/OrganizationName.astro';
 import { employerOrganizations, institutionOrganizations } from '../site/organizations.ts';
@@ -69,15 +68,12 @@ const projectAreas = [
 const tabs = featured.length ? [{ id: 'selected', name: 'Selected' }, ...projectAreas] : projectAreas;
 ---
 <Base title={profile.name + ' | Engineering Portfolio'} description={`${profile.name} is a backend engineer and technical lead who builds Go and TypeScript services for transactions, billing and data processing.`} name={profile.name}
-  hasExperience={experience.length > 0} hasProjects={projects.length > 0} hasEducation={education.length + coursework.length + teaching.length > 0} hasResearch={publications.length + research.length > 0}
+  profileLinks={profile.links} hasExperience={experience.length > 0} hasProjects={projects.length > 0} hasEducation={education.length + coursework.length + teaching.length > 0} hasResearch={publications.length + research.length > 0}
   hasSkills={skills.length > 0}>
   <section class="hero">
     <div>
       {profile.headline && <p class="eyebrow">{profile.headline}</p>}
       <h1>{profile.name}</h1>
-      {profile.links.length > 0 && <div class="profile-links">
-        {profile.links.map(link => <ExternalLink url={link.url} label={link.label} />)}
-      </div>}
       <div class="hero-summary">{intro.map(paragraph => <p>{paragraph}</p>)}</div>
       {projects.length > 0 && <div class="actions">
         <a class="button primary" href="#projects">View projects <Arrow direction="down" /></a>
